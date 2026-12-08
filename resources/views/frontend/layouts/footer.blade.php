@@ -128,6 +128,7 @@
                         <li><a href="#"><img src="{{asset('/')}}frontend/assets/images/paypal.png" alt="paypal"></a></li>
                         <li><a href="#"><img src="{{asset('/')}}frontend/assets/images/amarican_express.png" alt="amarican_express"></a></li>
                     </ul>
+                    <p class="text-center text-lg-end mb-0" style="font-size:12px;">Designed & Developed By <a href="https://mif.withbd.com/">Rokibul Alam</a></p>
                 </div>
             </div>
         </div>
