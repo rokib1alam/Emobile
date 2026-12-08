@@ -149,6 +149,41 @@
                                     </div>
                                 </div>
 
+                                <strong class="text-center text-success"> -- Bank Account -- </strong> <br>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Bank Name</label>
+                                        <div class="input-group">
+                                            <input id="bank_name" type="text" name="bank_name" value="{{ $website->bank_name ?? '' }}" class="form-control" placeholder="Bank Name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Account Name</label>
+                                        <div class="input-group">
+                                            <input id="account_name" type="text" name="account_name" value="{{ $website->account_name ?? '' }}" class="form-control" placeholder="Account Name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Account Number</label>
+                                        <div class="input-group">
+                                            <input id="account_number" type="text" name="account_number" value="{{ $website->account_number ?? '' }}" class="form-control" placeholder="Account Number">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Branch</label>
+                                        <div class="input-group">
+                                            <input id="branch" type="text" name="branch" value="{{ $website->branch ?? '' }}" class="form-control" placeholder="Branch">
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <strong class="text-center text-success"> -- Logo and Favicon -- </strong> <br>
                                 <div class="col-md-6">
                                     @if(isset($website) && $website->logo)

@@ -95,6 +95,7 @@
                                         <tr>
                                             <th>SL</th>
                                             <th>Transaction ID</th>
+                                            <th>Bank TrxID</th>
                                             <th>Customer Name</th>
                                             <th>Mobile</th>
                                             <th>Email</th>
@@ -111,6 +112,16 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>
                                                     <span class="fw-bold text-primary">{{ $order->transaction_id }}</span>
+                                                </td>
+                                                <td>
+                                                    @if ($order->bank_trx_id)
+                                                        <span class="badge bg-info text-dark">{{ $order->bank_trx_id }}</span>
+                                                        @if ($order->customer_bank_name)
+                                                            <br><small class="text-muted">{{ $order->customer_bank_name }}</small>
+                                                        @endif
+                                                    @else
+                                                        <span class="text-muted">—</span>
+                                                    @endif
                                                 </td>
                                                 <td>{{ $order->name }}</td>
                                                 <td>{{ $order->phone }}</td>
@@ -160,6 +171,7 @@
                                         <tr>
                                             <th>SL</th>
                                             <th>Transaction ID</th>
+                                            <th>Bank TrxID</th>
                                             <th>Customer Name</th>
                                             <th>Mobile</th>
                                             <th>Email</th>

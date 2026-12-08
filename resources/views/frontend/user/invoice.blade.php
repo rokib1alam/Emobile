@@ -75,6 +75,51 @@
                                 </div>
                             @endif
 
+                            <!-- BANK TRANSFER PAYMENT BOX -->
+                            @if($order->payment_method === 'Bank Transfer')
+                                <div class="alert alert-warning border-warning my-3 p-3" style="background-color: #fff8e1; border-radius: 8px;">
+                                    <h6 class="font-weight-bold mb-2" style="color: #856404;">
+                                        <i class="fas fa-university me-2"></i> ব্যাংক ট্রান্সফার পেমেন্ট
+                                    </h6>
+                                    @if($order->bank_trx_id)
+                                        <p class="mb-1"><strong>আপনার ট্রানজেকশন আইডি:</strong> <span class="badge bg-dark fs-6">{{ $order->bank_trx_id }}</span></p>
+                                        @if($order->customer_bank_name)
+                                            <p class="mb-1"><strong>আপনার ব্যাংক:</strong> {{ $order->customer_bank_name }}</p>
+                                        @endif
+                                        @if($order->payment_status === 'paid')
+                                            <p class="mb-0 text-success">পেমেন্ট যাচাই সম্পন্ন হয়েছে। ধন্যবাদ!</p>
+                                        @else
+                                            <p class="mb-0 text-muted">আপনার ট্রানজেকশন আইডি জমা দেওয়া হয়েছে। পেমেন্ট যাচাই করে অর্ডারটি কনফার্ম করা হবে।</p>
+                                        @endif
+                                    @elseif($order->payment_status === 'pending')
+                                        @if($setting->account_number)
+                                            <p class="mb-2">নিচের ব্যাংক অ্যাকাউন্টে <strong>{{ number_format($order->amount, 2) }} ৳</strong> পাঠান, তারপর ট্রানজেকশন আইডিটি নিচে জমা দিন।</p>
+                                            <p class="mb-1"><strong>ব্যাংক:</strong> {{ $setting->bank_name }}</p>
+                                            <p class="mb-1"><strong>অ্যাকাউন্টের নাম:</strong> {{ $setting->account_name }}</p>
+                                            <p class="mb-1"><strong>অ্যাকাউন্ট নম্বর:</strong> {{ $setting->account_number }}</p>
+                                            <p class="mb-2"><strong>শাখা:</strong> {{ $setting->branch }}</p>
+                                        @else
+                                            <p class="mb-2 text-muted">ব্যাংক অ্যাকাউন্টের তথ্য এখনো দেওয়া হয়নি। অনুগ্রহ করে {{ $setting->phone_one }} নম্বরে যোগাযোগ করুন।</p>
+                                        @endif
+                                        <form action="{{ route('order.bank-trx', $order->transaction_id) }}" method="POST" class="mt-2">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-md-6 mb-2">
+                                                    <input type="text" name="bank_trx_id" class="form-control" placeholder="ব্যাংক ট্রানজেকশন আইডি লিখুন *" value="{{ old('bank_trx_id') }}" required>
+                                                    @error('bank_trx_id')
+                                                        <span class="text-danger small">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-md-6 mb-2">
+                                                    <input type="text" name="customer_bank_name" class="form-control" placeholder="আপনার ব্যাংকের নাম (যদি থাকে)" value="{{ old('customer_bank_name') }}">
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-sm" style="background:#FF324D; color:#fff;">ট্রানজেকশন আইডি জমা দিন</button>
+                                        </form>
+                                    @endif
+                                </div>
+                            @endif
+
                             <hr>
 
                             <!-- CUSTOMER INFO -->
@@ -137,7 +182,7 @@
                                         </tr>
                                         <tr>
                                             <th colspan="3" class="text-end">Delivery Charge</th>
-                                            <td class="text-end">150.00 ৳</td>
+                                            <td class="text-end">{{ number_format($order->amount - $subtotal, 2) }} ৳</td>
                                         </tr>
                                         <tr>
                                             <th colspan="3" class="text-end">Grand Total</th>

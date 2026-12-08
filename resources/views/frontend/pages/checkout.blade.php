@@ -189,7 +189,7 @@
                                                     <label class="form-check-label fw-bold ms-2" for="paymentBank">
                                                         <i class="fas fa-university text-primary me-2"></i> ব্যাংক ট্রান্সফার (Bank Transfer)
                                                     </label>
-                                                    <p class="text-muted small mb-0 mt-1 ms-4">সরাসরি আমাদের ব্যাংক অ্যাকাউন্টে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন।</p>
+                                                    <p class="text-muted small mb-0 mt-1 ms-4">আগে অর্ডার কনফার্ম করুন, তারপর আমাদের ব্যাংক অ্যাকাউন্টে টাকা পাঠিয়ে ইনভয়েস পেজে ট্রানজেকশন আইডি দিন।</p>
                                                 </div>
                                             </div>
                                         </div>

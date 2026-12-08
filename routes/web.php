@@ -62,6 +62,8 @@ Route::group([], function () {
     Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('checkout.submit');
         // Invoice page after payment success
     Route::get('/order/invoice/{transaction_id}', [CheckoutController::class, 'invoice'])->name('order.invoice');
+    // Submit bank transaction ID for Bank Transfer orders
+    Route::post('/order/bank-trx/{transaction_id}', [CheckoutController::class, 'submitBankTrxId'])->name('order.bank-trx');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 
     // SSLCommerz Callback Routes (No auth middleware)

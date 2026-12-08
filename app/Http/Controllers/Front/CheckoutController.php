@@ -135,4 +135,35 @@ class CheckoutController extends Controller
 
         return view('frontend.user.invoice', compact('order'));
     }
+
+    /**
+     * Save bank transaction ID for a Bank Transfer order
+     */
+    public function submitBankTrxId(Request $request, $transactionId)
+    {
+        $order = Order::where('transaction_id', $transactionId)->firstOrFail();
+
+        // নিরাপত্তা যাচাই: অন্য কেউ যাতে অন্যের অর্ডারে ট্রানজেকশন আইডি দিতে না পারে
+        if ($order->user_id !== null && auth()->check() && auth()->id() !== $order->user_id) {
+            abort(403, 'Unauthorized access to invoice.');
+        }
+
+        // শুধু ব্যাংক ট্রান্সফার অর্ডারের ক্ষেত্রেই ট্রানজেকশন আইডি দেওয়া যাবে
+        if ($order->payment_method !== 'Bank Transfer') {
+            return back()->with('error', 'এই অর্ডারের জন্য ব্যাংক ট্রানজেকশন আইডি দেওয়া যাবে না।');
+        }
+
+        $request->validate([
+            'bank_trx_id'       => 'required|string|max:100',
+            'customer_bank_name' => 'nullable|string|max:100',
+        ]);
+
+        $order->update([
+            'bank_trx_id'        => $request->bank_trx_id,
+            'customer_bank_name' => $request->customer_bank_name,
+        ]);
+
+        return redirect()->route('order.invoice', $order->transaction_id)
+                         ->with('success', 'আপনার ব্যাংক ট্রানজেকশন আইডি জমা দেওয়া হয়েছে! পেমেন্ট যাচাই করে অর্ডারটি কনফার্ম করা হবে।');
+    }
 }

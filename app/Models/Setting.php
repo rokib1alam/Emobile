@@ -16,7 +16,8 @@ class Setting extends Model
     protected $fillable = [
         'currency', 'phone_one', 'phone_two', 'main_email',
         'support_email', 'logo', 'favicon', 'address','opening_time',
-        'facebook', 'twitter', 'instragram', 'linkedin', 'youtube'
+        'facebook', 'twitter', 'instragram', 'linkedin', 'youtube',
+        'bank_name', 'account_name', 'account_number', 'branch'
     ];
 
     private static function getImageUrl($imageFile, $directory, $resizeWidth = null, $resizeHeight = null)
@@ -89,6 +90,10 @@ class Setting extends Model
         $setting->instragram = $request->instragram;
         $setting->linkedin = $request->linkedin;
         $setting->youtube = $request->youtube;
+        $setting->bank_name = $request->bank_name;
+        $setting->account_name = $request->account_name;
+        $setting->account_number = $request->account_number;
+        $setting->branch = $request->branch;
 
         $setting->save();
     }
