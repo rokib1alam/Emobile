@@ -242,6 +242,9 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
                 toastr.success(data.message);
                 updateCart(); // refresh the mini cart
             },
+            error: function () {
+                toastr.error('Something went wrong!');
+            },
             complete: function () {
                 button.prop('disabled', false).html('<i class="icon-basket-loaded"></i> Add To Cart');
             }
