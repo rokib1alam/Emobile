@@ -36,4 +36,25 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    // কাস্টমারের WhatsApp-এ ট্র্যাকিং মেসেজ পাঠানোর লিংক (টোকেন লাগে না, wa.me)
+    public function whatsappTrackingUrl()
+    {
+        $phone = preg_replace('/\D+/', '', (string) $this->phone);
+
+        if (str_starts_with($phone, '880')) {
+            // আগেই 880 আছে
+        } elseif (str_starts_with($phone, '0')) {
+            $phone = '880' . substr($phone, 1);
+        } elseif (strlen($phone) === 10 && str_starts_with($phone, '1')) {
+            $phone = '880' . $phone;
+        }
+
+        $message = 'আসসালামু আলাইকুম, আপনার অর্ডারটি কনফার্ম হয়েছে। অর্ডার: ' . $this->transaction_id
+            . '। ট্র্যাকিং কোড: ' . $this->steadfast_tracking_code
+            . '। ট্র্যাক করুন: ' . route('order.invoice', $this->transaction_id)
+            . ' — ' . config('app.name');
+
+        return 'https://wa.me/' . $phone . '?text=' . urlencode($message);
+    }
+
 }

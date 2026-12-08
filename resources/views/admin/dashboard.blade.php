@@ -162,6 +162,9 @@
                                                         </div>
                                                     @else
                                                         <span class="text-muted">Already Booked</span>
+                                                        <a href="{{ $order->whatsappTrackingUrl() }}" target="_blank" class="btn btn-success btn-sm mt-1">
+                                                            <i class="fa fa-whatsapp"></i> WhatsApp
+                                                        </a>
                                                     @endif
                                                 </td>
                                             </tr>

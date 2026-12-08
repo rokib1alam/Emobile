@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OrderTrackingMail;
 use App\Models\Admin;
 use App\Models\Order;
 use App\Models\Steadfast;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 
 use Flasher\Toastr\Prime\ToastrInterface;
@@ -147,6 +149,8 @@ public function update(Request $request)
                     'status'                   => 'processing',
                 ]);
 
+                $this->sendTrackingEmail($order);
+
                 return back()->with('success', '[Test Mode] অর্ডারটি সফলভাবে এপ্রুভ হয়েছে এবং ডামি ট্র্যাকিং কোড যুক্ত হয়েছে!');
             } else {
                 // ২. টেস্ট মোড ফলস হলে মেইন/রিয়েল Steadfast API কল করবে
@@ -175,6 +179,8 @@ public function update(Request $request)
                             'status'                   => 'processing',
                         ]);
 
+                        $this->sendTrackingEmail($order);
+
                         return back()->with('success', 'অর্ডারটি সফলভাবে Steadfast-এ পাঠানো হয়েছে এবং ট্র্যাকিং কোড যুক্ত হয়েছে!');
                     }
                 }
@@ -185,6 +191,20 @@ public function update(Request $request)
         } catch (\Exception $e) {
             \Log::error('Steadfast Exception: ' . $e->getMessage());
             return back()->with('error', 'Exception: ' . $e->getMessage());
+        }
+    }
+
+    // অর্ডার বুকিং হলে কাস্টমারকে ট্র্যাকিং কোডসহ ইমেইল পাঠানো (মেইল না গেলেও বুকিং আটকাবে না)
+    protected function sendTrackingEmail(Order $order)
+    {
+        if (empty($order->email)) {
+            return;
+        }
+
+        try {
+            Mail::to($order->email)->send(new OrderTrackingMail($order));
+        } catch (\Exception $e) {
+            \Log::error('Order tracking mail failed for ' . $order->transaction_id . ': ' . $e->getMessage());
         }
     }
 
