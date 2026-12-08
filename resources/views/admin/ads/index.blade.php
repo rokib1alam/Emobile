@@ -168,7 +168,7 @@
         $.get(url, function(data) {
             $('#edit_modal_body').html(data);
         }).fail(function(xhr) {
-            alert('Data load failed! Check route or console.');
+            toastr.error('Data load failed! Check route or console.');
         });
     });
 

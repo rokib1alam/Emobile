@@ -412,7 +412,11 @@
           let color = $('#product-color').val();
           if ($('.color_option').length > 0 && !color) {
               e.preventDefault();
-              alert('Please select a color.');
+              if (typeof toastr !== 'undefined') {
+                  toastr.warning('Please select a color.');
+              } else {
+                  alert('Please select a color.');
+              }
               return false;
           }
       });

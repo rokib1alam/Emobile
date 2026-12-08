@@ -15,11 +15,6 @@
                             <h3>Login</h3>
                         </div>
                         @guest
-                            @if (session('error'))
-                                <div class="alert alert-danger">
-                                    {{ session('error') }}
-                                </div>
-                            @endif
                             <form action="{{ route('login.submit') }}" method="post">
                                 @csrf
                                 <div class="form-group mb-3">

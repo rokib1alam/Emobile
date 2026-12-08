@@ -52,7 +52,7 @@ $(document).ready(function() {
                 // যদি তোমার পেজের অন্য কিছু আপডেট করতে হয় এখানে করতে পারো
             },
             error: function() {
-                alert('Something went wrong. Please try again.');
+                toastr.error('Something went wrong. Please try again.');
             }
         });
     });
@@ -120,11 +120,6 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
             type: 'POST',
             data: request,
             success: function(data) {
-                toastr.options = {
-                    "positionClass": "toast-top-right",
-                    "zIndex": 99999
-                };
-
                 if (data.status === 'success') {
                     toastr.success(data.message);
                     $('#add_cart_form')[0].reset();
@@ -418,19 +413,45 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
                         id: itemId
                     },
                     success: function (response) {
-                        Swal.fire('Removed!', response.message, 'success');
+                        toastr.success(response.message);
                         // Optionally remove row from DOM
                         location.reload(); // or use $('#row-' + itemId).remove();
                     },
                     error: function () {
-                        Swal.fire('Error!', 'Something went wrong!', 'error');
+                        toastr.error('Something went wrong!');
                     }
                 });
             }
         });
     });
 </script>
+
+
+
+
+<script src="{{asset('/')}}admin/assets/js/plugins/sweetalert2.all.min.js"></script>
+<script src="{{ asset('/') }}frontend/assets/js/script.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script>
+    // সব toast একই রকম দেখাবে — একটাই global সেটিং (position, সময়, close বাটন, z-index)
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true,
+        "positionClass": "toast-top-right",
+        "preventDuplicates": false,
+        "showDuration": "300",
+        "hideDuration": "1000",
+        "timeOut": "5000",
+        "extendedTimeOut": "1000",
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut",
+        "zIndex": 99999
+    };
+
+    // Session flash মেসেজও একই toast-এ দেখাবে
     @if(session('success'))
         toastr.success({!! json_encode(session('success')) !!});
     @endif
@@ -439,13 +460,6 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
         toastr.error({!! json_encode(session('error')) !!});
     @endif
 </script>
-
-
-
-<script src="{{asset('/')}}admin/assets/js/plugins/sweetalert2.all.min.js"></script>
-<script src="{{ asset('/') }}frontend/assets/js/script.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <!-- End of StatCounter Code -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 

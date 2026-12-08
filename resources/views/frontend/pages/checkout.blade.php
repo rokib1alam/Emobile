@@ -24,14 +24,6 @@
 <div class="main_content">
     <div class="section">
         <div class="container-fluid px-md-5">
-            {{-- Flash Messages --}}
-            @if(session('success'))
-                <div class="alert alert-success mt-3">{{ session('success') }}</div>
-            @endif
-            @if(session('error'))
-                <div class="alert alert-danger mt-3">{{ session('error') }}</div>
-            @endif
-
             <form method="POST" action="{{ route('checkout.submit') }}" id="checkoutForm">
                 @csrf
                 {{-- Hidden inputs for Direct Buy Now Product --}}
