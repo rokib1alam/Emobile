@@ -20,6 +20,12 @@ PAGE JS
 		}, 800);
 	});
 
+	/* Preloader fallback: কোনো external resource (AdSense/StatCounter/font) আটকে গেলে
+	   window load না আসলেও নির্দিষ্ট সময় পর preloader লুকাবে, পেজ সাদা আটকে থাকবে না */
+	setTimeout(function () {
+		$(".preloader").fadeOut(700).addClass('loaded');
+	}, 6000);
+
 	/*===================================*
 	02. BACKGROUND IMAGE JS
 	*===================================*/
