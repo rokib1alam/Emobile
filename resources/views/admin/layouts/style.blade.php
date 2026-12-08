@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="{{asset('/')}}admin/assets/css/style-preset.css">
 <link rel="stylesheet" href="{{asset('/')}}admin/assets/css/custom.css">
 {{-- <link rel="stylesheet" href="{{asset('/')}}admin/assets/css/plugins/sweetalert.css"> --}}
-{{-- <link rel="stylesheet" href="{{asset('/')}}admin/assets/css/plugins/toastr.min.css"> --}}
+<link rel="stylesheet" href="{{asset('/')}}admin/assets/css/plugins/toastr.min.css">
 <!-- Icon Font CSS -->
 <link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/all.min.css">
 <link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/ionicons.min.css">
