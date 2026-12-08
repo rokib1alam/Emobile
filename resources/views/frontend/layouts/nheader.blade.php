@@ -162,6 +162,33 @@
                     </li>
                 </ul> --}}
 
+                {{-- ACCOUNT: অ্যাডমিন লগইন থাকলে অ্যাডমিনের নাম, ইউজার লগইন থাকলে ইউজারের নাম --}}
+                <ul class="navbar-nav attr-nav align-items-center">
+                    <li>
+                        @if(Auth::guard('admin')->check())
+                            <a href="{{ url('/admin/dashboard') }}" class="nav-link">
+                                <i class="linearicons-user"></i>
+                                <span style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;">{{ Auth::guard('admin')->user()->name }}</span>
+                            </a>
+                        @elseif(Auth::check())
+                            <a href="{{ route('dashboard') }}" class="nav-link">
+                                @if(Auth::user()->image)
+                                    <img src="{{ asset(Auth::user()->image) }}"
+                                         alt="{{ Auth::user()->name }}"
+                                         style="width:30px;height:30px;border-radius:50%;object-fit:cover;">
+                                @else
+                                    <i class="linearicons-user"></i>
+                                @endif
+                                <span style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;">{{ Auth::user()->name }}</span>
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="nav-link">
+                                <i class="linearicons-user"></i>
+                            </a>
+                        @endif
+                    </li>
+                </ul>
+
             </div>
         </div>
     </div>
