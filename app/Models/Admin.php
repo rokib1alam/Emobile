@@ -115,8 +115,20 @@ class Admin extends Authenticatable
             'division' => $request->division,
             'district' => $request->district,
             'upazila' => $request->upazila,
-            'is_approved' => $request->is_approved, // Optional, based on your form
         ]);
+
+        // is_approved শুধু তখনই বদলাবে যখন ফর্মে সেটা পাঠানো হয়েছে —
+        // নাহলে আগের মানই থাকবে। আগে ফর্মে is_approved না থাকায় প্রতিবার
+        // প্রোফাইল/পাসওয়ার্ড বদলালে is_approved null হয়ে যেত, আর লগইনে
+        // "অ্যাকাউন্ট অনুমোদিত নয়" আসত — ডাটাবেজে গিয়ে ১ করতে হতো।
+
+        // is_approved শুধু তখনই বদলাবে যখন ফর্মে সেটা পাঠানো হয়েছে —
+        // নাহলে আগের মানই থাকবে। আগে ফর্মে is_approved না থাকায় প্রতিবার
+        // প্রোফাইল/পাসওয়ার্ড বদলালে is_approved null হয়ে যেত, আর লগইনে
+        // "অ্যাকাউন্ট অনুমোদিত নয়" আসত — ডাটাবেজে গিয়ে ১ করতে হতো।
+        if ($request->has('is_approved')) {
+            $admin->is_approved = $request->is_approved;
+        }
 
         // Optional: Update password if provided
         if ($request->filled('password')) {
