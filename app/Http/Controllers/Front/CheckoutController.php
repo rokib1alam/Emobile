@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\Product;
+use App\Library\Bkash\BkashPayment;
 use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
@@ -24,7 +25,7 @@ class CheckoutController extends Controller
     }
 
     /**
-     * Place order (Cash on Delivery) - Admin Approval Mode
+     * Place order - Admin Approval Mode
      */
     public function placeOrder(Request $request)
     {
@@ -36,6 +37,8 @@ class CheckoutController extends Controller
             'billing_address' => 'required|string',
             'product_id'      => 'required|exists:products,id',
             'quantity'        => 'required|integer|min:1',
+            'shipping_area'   => 'required|in:inside,outside',
+            'payment_method'  => 'required|in:cod,bkash,bank_transfer',
         ], [
             'billing_phone.regex'    => 'দয়া করে একটি সঠিক বাংলাদেশী ফোন নম্বর দিন (যেমন: 017XXXXXXXX)।',
             'billing_email.required' => 'ইমেইল অ্যাড্রেস প্রদান করা বাধ্যতামূলক।',
@@ -44,14 +47,26 @@ class CheckoutController extends Controller
 
         $product = Product::findOrFail($request->product_id);
 
-        // মূল্য ও ডেলিভারি চার্জ হিসাব (ডেলিভারি চার্জ ১৫০ টাকা)
+        // মূল্য ও ডেলিভারি চার্জ হিসাব (ঢাকার ভেতরে ১০০ টাকা, বাইরে ১৫০ টাকা)
         $unitPrice = $product->discount_price ?? $product->selling_price;
         $productTotal = $unitPrice * $request->quantity;
-        $deliveryCharge = 150; 
+        $deliveryCharge = $request->shipping_area === 'inside' ? 100 : 150;
         $totalAmount = $productTotal + $deliveryCharge;
 
         // ইউনিক ইনভয়েস কোড জেনারেট
         $invoice = 'ORD-' . strtoupper(Str::random(6));
+
+        // পেমেন্ট মাধ্যম অনুযায়ী ট্রানজেকশন আইডি ও নাম
+        if ($request->payment_method === 'bkash') {
+            $transactionId = 'BKASH-' . strtoupper(Str::random(10));
+            $paymentMethodLabel = 'bKash';
+        } elseif ($request->payment_method === 'bank_transfer') {
+            $transactionId = 'BANK-' . strtoupper(Str::random(10));
+            $paymentMethodLabel = 'Bank Transfer';
+        } else {
+            $transactionId = 'COD-' . strtoupper(Str::random(10));
+            $paymentMethodLabel = 'Cash on Delivery';
+        }
 
         // ডাটাবেজে অর্ডার তৈরি (প্রাথমিক স্ট্যাটাস pending থাকবে)
         $order = Order::create([
@@ -62,9 +77,9 @@ class CheckoutController extends Controller
             'address'          => $request->billing_address,
             'amount'           => $totalAmount,
             'currency'         => 'BDT',
-            'transaction_id'   => 'COD-' . strtoupper(Str::random(10)), // সিকিউর ট্রানজেকশন আইডি
+            'transaction_id'   => $transactionId, // সিকিউর ট্রানজেকশন আইডি
             'status'           => 'pending', // অ্যাডমিন এপ্রুভ করার আগ পর্যন্ত পেন্ডিং থাকবে
-            'payment_method'   => 'Cash on Delivery',
+            'payment_method'   => $paymentMethodLabel,
             'payment_status'   => 'pending',
         ]);
 
@@ -81,6 +96,26 @@ class CheckoutController extends Controller
 
         // নোট: কাস্টমার অর্ডার করার সাথে সাথে Steadfast API কল হবে না। 
         // অ্যাডমিন প্যানেল থেকে এপ্রুভ করার পর Steadfast-এ পার্সেল বুকিং হবে।
+
+        // bKash সিলেক্ট করলে bKash পেমেন্ট গেটওয়েতে পাঠানো হবে
+        if ($request->payment_method === 'bkash') {
+            $bkash = new BkashPayment();
+            $response = $bkash->createPayment($order, route('bkash.callback'));
+
+            if (($response['statusCode'] ?? '') === '0000' && !empty($response['bkashURL'])) {
+                $order->update(['bkash_payment_id' => $response['paymentID']]);
+
+                return redirect()->away($response['bkashURL']);
+            }
+
+            $order->update([
+                'payment_status' => 'failed',
+                'status' => 'failed',
+                'ipn_response' => json_encode($response),
+            ]);
+
+            return back()->with('error', 'bKash পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।');
+        }
 
         return redirect()->route('order.invoice', $order->transaction_id)
                          ->with('success', 'আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!');

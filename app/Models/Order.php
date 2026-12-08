@@ -18,6 +18,7 @@ class Order extends Model
         'status',
         'payment_method',
         'payment_status',
+        'bkash_payment_id',
         'ipn_response',
         'steadfast_consignment_id',
         'steadfast_tracking_code'

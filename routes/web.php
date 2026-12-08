@@ -17,6 +17,9 @@ use App\Http\Controllers\User\OrderController;
 // SSLCommerz Payment Controller
 use App\Http\Controllers\SslcommerzController;
 
+// bKash Payment Controller
+use App\Http\Controllers\BkashController;
+
 // Sitemap Package
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -70,6 +73,14 @@ Route::group([], function () {
             Route::post('failure', 'failure')->name('failure');
             Route::post('cancel', 'cancel')->name('cancel');
             Route::post('ipn', 'ipn')->name('ipn');
+        });
+
+    // bKash Callback Route (No auth middleware)
+    Route::controller(BkashController::class)
+        ->prefix('bkash')
+        ->name('bkash.')
+        ->group(function () {
+            Route::get('callback', 'callback')->name('callback');
         });
 
     // Search & Compare

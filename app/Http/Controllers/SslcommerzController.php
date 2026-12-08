@@ -46,7 +46,7 @@ class SslcommerzController extends Controller
         Cart::destroy();
 
         // Send the invoice page 
-        return redirect()->route('order.invoice', $order->id)
+        return redirect()->route('order.invoice', $order->transaction_id)
                          ->with('success', 'Payment successful!');
     }
 
