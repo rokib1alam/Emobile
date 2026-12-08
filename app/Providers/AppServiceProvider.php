@@ -12,6 +12,8 @@ use App\Models\Seo;
 use App\Models\Faq;
 use App\Models\Product;
 use App\Models\Smtp;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -80,6 +82,22 @@ class AppServiceProvider extends ServiceProvider
         // Categories ডেটা শেয়ার (with relations)
         $categories = Category::with('subcategories.childCategories')->withCount('products')->get();
         view()->share('categories', $categories);
+
+        // Super-admin অটো সব permission পাবে — নতুন permission বানালেই super-admin role-এ যোগ হয়ে যাবে,
+        // আলাদা করে Role Permission পেজে গিয়ে টিক দিতে হবে না
+        Permission::created(function (Permission $permission) {
+            try {
+                $role = Role::where('name', 'super-admin')
+                    ->where('guard_name', $permission->guard_name)
+                    ->first();
+
+                if ($role && ! $role->hasPermissionTo($permission)) {
+                    $role->givePermissionTo($permission);
+                }
+            } catch (\Throwable $e) {
+                // Observer-এর ভুলে permission বানানো আটকাবে না
+            }
+        });
     }
 
     
