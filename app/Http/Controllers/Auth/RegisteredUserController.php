@@ -17,8 +17,13 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        // অ্যাডমিন লগইন থাকলে রেজিস্টার পেজ না দেখিয়ে অ্যাডমিন ড্যাশবোর্ডে পাঠাও
+        if (Auth::guard('admin')->check()) {
+            return redirect('/admin/dashboard');
+        }
+
         return view('auth.register');
     }
 

@@ -15,8 +15,13 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        // অ্যাডমিন লগইন থাকলে কাস্টমার লগইন পেজ না দেখিয়ে অ্যাডমিন ড্যাশবোর্ডে পাঠাও
+        if (Auth::guard('admin')->check()) {
+            return redirect('/admin/dashboard');
+        }
+
         $abouts= About::all();
         return view('auth.login', compact('abouts'));
     }
