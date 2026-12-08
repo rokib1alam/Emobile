@@ -432,11 +432,11 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
 </script>
 <script>
     @if(session('success'))
-        toastr.success("{{ session('success') }}");
+        toastr.success({!! json_encode(session('success')) !!});
     @endif
 
     @if(session('error'))
-        toastr.error("{{ session('error') }}");
+        toastr.error({!! json_encode(session('error')) !!});
     @endif
 </script>
 
