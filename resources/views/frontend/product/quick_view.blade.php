@@ -202,6 +202,12 @@
                                 <i class="icon-bag"></i> Stock Out
                             </button>
                         @else
+                            <button type="button" class="btn btn-fill-out add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="var q=this.closest('.cart_extra').querySelector('.qty'); if(q) this.setAttribute('data-qty', q.value||1); var c=document.getElementById('selected-color'); if(c) this.setAttribute('data-color', c.value||''); var sc=document.getElementById('selected-size'); if(sc) this.setAttribute('data-size', sc.value||'');">
+                                <i class="icon-basket-loaded"></i> Add To Cart
+                            </button>
+                            <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="Compare">
+                                <i class="icon-shuffle"></i> Compare
+                            </a>
                             <a href="{{ route('checkout', ['product_id' => $product->id]) }}" id="buy_now_btn" class="btn btn-fill-out buy-now-btn" title="Buy Now">
                                 <i class="icon-bag"></i> Buy Now
                             </a>

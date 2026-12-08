@@ -200,6 +200,12 @@
                       <i class="icon-bag"></i> Stock Out
                     </button> 
                   @else 
+                    <button type="button" class="btn btn-fill-out add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : ''); this.setAttribute('data-size', document.getElementById('product-size') ? document.getElementById('product-size').value : '');">
+                      <i class="icon-basket-loaded"></i> Add To Cart
+                    </button>
+                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="Compare">
+                      <i class="icon-shuffle"></i> Compare
+                    </a>
                     <button class="btn btn-fill-out buy-now-btn" type="submit" id="buy_now_btn">
                       <i class="icon-bag"></i> Buy Now
                     </button> 

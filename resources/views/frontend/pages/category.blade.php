@@ -95,6 +95,12 @@
                             </a>
                             <div class="product_action_box">
                                 <ul class="list_none pr_action_btn">
+                                    <!-- Compare Action -->
+                                    <li>
+                                        <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" title="Compare">
+                                            <i class="icon-shuffle"></i>
+                                        </a>
+                                    </li>
                                     {{-- Quick View Button --}}
                                     <li>
                                         <a href="#" id="{{ $featur->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">
@@ -130,9 +136,15 @@
                                 <p>{{ Str::limit($featur->short_description ?? 'No description available', 100) }}</p>
                             </div>
 
-                            {{-- Buy Now Button (Class changed from add-to-cart to buy-now-wrapper) --}}
-                            <div class="buy-now-wrapper mt-3">
-                                <a href="{{ route('checkout', ['product_id' => $featur->id, 'qty' => 1]) }}" class="btn btn-fill-out btn-radius w-100">
+                            {{-- Add to Cart + Buy Now Buttons --}}
+                            <div class="d-flex gap-2 mt-3">
+                                <button class="btn btn-fill-out btn-radius add-to-cart flex-fill"
+                                    data-id="{{ $featur->id }}"
+                                    data-price="{{ $featur->discount_price ?? $featur->selling_price }}"
+                                    data-qty="1">
+                                    <i class="icon-basket-loaded me-1"></i> Add To Cart
+                                </button>
+                                <a href="{{ route('checkout', ['product_id' => $featur->id, 'qty' => 1]) }}" class="btn btn-fill-out btn-radius flex-fill">
                                     <i class="icon-bag me-1"></i> Buy Now
                                 </a>
                             </div>
