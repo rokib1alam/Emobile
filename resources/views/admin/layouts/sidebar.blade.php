@@ -149,6 +149,7 @@
                         <li class="pc-item"><a class="pc-link" href="{{ route('page.index') }}">Page Management</a></li>
                         <li class="pc-item"><a class="pc-link" href="{{ route('smtp.index') }}">SMTP Setting</a></li>
                         <li class="pc-item"><a class="pc-link" href="{{ route('bkash.index') }}">bKash Setting</a></li>
+                        <li class="pc-item"><a class="pc-link" href="{{ route('steadfast.index') }}">Steadfast Setting</a></li>
                         <li class="pc-item"><a class="pc-link" href="{{ route('registered-admins.index') }}">Registred Admin</a></li>
                     </ul>
                 </li>

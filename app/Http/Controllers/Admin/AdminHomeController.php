@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use App\Models\Order;
+use App\Models\Steadfast;
 use Illuminate\Support\Facades\Log;
 
 use Flasher\Toastr\Prime\ToastrInterface;
@@ -112,8 +113,30 @@ public function update(Request $request)
             return back()->with('error', 'এই অর্ডারটি ইতিপূর্বেই Steadfast-এ পাঠানো হয়েছে!');
         }
 
+        // Steadfast credential: Admin setting (DB) theke thakle seta age pabe, na thakle .env/config theke nibe
+        $steadfastApiKey = config('steadfast.api_key');
+        $steadfastSecretKey = config('steadfast.secret_key');
+
         // টেস্ট মোড কন্ট্রোল (true থাকলে ডামি ডাটা কাজ করবে, false হলে রিয়েল API কল হবে)
-        $isTesting = true; // লাইভে যাওয়ার সময় শুধু এটি false করে দেবেন
+        $isTesting = config('steadfast.is_testing', true);
+
+        try {
+            $steadfastSettings = Steadfast::first();
+
+            if ($steadfastSettings) {
+                if ($steadfastSettings->api_key) {
+                    $steadfastApiKey = $steadfastSettings->api_key;
+                }
+                if ($steadfastSettings->secret_key) {
+                    $steadfastSecretKey = $steadfastSettings->secret_key;
+                }
+                if (!is_null($steadfastSettings->is_testing)) {
+                    $isTesting = (bool) $steadfastSettings->is_testing;
+                }
+            }
+        } catch (\Exception $e) {
+            // steadfasts table na thakle .env/config thekei cholbe
+        }
 
         try {
             if ($isTesting) {
@@ -128,8 +151,8 @@ public function update(Request $request)
             } else {
                 // ২. টেস্ট মোড ফলস হলে মেইন/রিয়েল Steadfast API কল করবে
                 $response = Http::withHeaders([
-                    'Api-Key'      => env('STEADFAST_API_KEY'),
-                    'Secret-Key'   => env('STEADFAST_SECRET_KEY'),
+                    'Api-Key'      => $steadfastApiKey,
+                    'Secret-Key'   => $steadfastSecretKey,
                     'Content-Type' => 'application/json',
                 ])->withoutVerifying()
                 ->post('https://portal.packzy.com/api/v1/create_order', [

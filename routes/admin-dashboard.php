@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SmtpController;
 use App\Http\Controllers\Admin\BkashController;
+use App\Http\Controllers\Admin\SteadfastController;
 use App\Http\Controllers\Admin\NotificationController;
 
 // Accessible by all authenticated admins (superadmin, admin, mistri)
@@ -109,6 +110,7 @@ Route::middleware(['auth:admin', 'role:super-admin|admin'])->prefix('setting')->
     Route::resource('seo', SeoController::class)->only(['index', 'update']);
     Route::resource('smtp', SmtpController::class)->only(['index', 'update']);
     Route::resource('bkash', BkashController::class)->only(['index', 'update']);
+    Route::resource('steadfast', SteadfastController::class)->only(['index', 'update']);
     Route::resource('website', SettingController::class)->only(['index', 'update']);
     Route::resource('page', PageController::class);
 });
