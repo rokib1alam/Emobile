@@ -27,6 +27,11 @@
 <script src="{{asset('/')}}frontend/assets/js/jquery.elevatezoom.js"></script>
 <!-- scripts js -->
 <script src="{{asset('/')}}frontend/assets/js/scripts.js"></script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-106310707-1"></script>
+
+
+
 <script>
 $(document).ready(function() {
     $(document).on('click', '#pagination-links a', function(e) {
@@ -52,6 +57,23 @@ $(document).ready(function() {
         });
     });
 });
+</script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+ gtag('config', 'UA-106310707-1', { 'anonymize_ip': true });
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6MPNF0KNC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G6MPNF0KNC');
 </script>
 
 
