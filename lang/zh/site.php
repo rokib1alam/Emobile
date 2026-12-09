@@ -57,6 +57,8 @@ return [
         'shipping' => '运费',
         'total' => '合计',
         'place_order' => '提交订单',
+        'bank_note' => '请先确认订单，然后将款项汇入我们的银行账户，并在发票页面输入交易编号。',
+        'confirm_order' => '确认订单',
         'payment_method' => '付款方式',
         'cash_on_delivery' => '货到付款',
         'delivery_charge' => '配送费',

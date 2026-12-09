@@ -18,12 +18,12 @@
     <div class="row align-items-center">
       <div class="col-md-6">
         <div class="page-title">
-          <h1>Product Detail</h1>
+          <h1>{{ __('site.product.product_detail') }}</h1>
         </div>
       </div>
       <div class="col-md-6">
         <ol class="breadcrumb justify-content-md-end">
-          <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
+          <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('site.common.home') }}</a></li>
           <li class="breadcrumb-item"><a href="#">{{ $product->category->category_name }}</a></li>
           <li class="breadcrumb-item"><a href="#">{{ $product->subcategory->subcategory_name }}</a></li>
         </ol>
@@ -86,7 +86,7 @@
                   </a>
                 </div> 
               @else 
-                <p>No images available for this product.</p> 
+                <p>{{ __('site.product.no_images') }}</p> 
               @endif 
             </div>
           </div>
@@ -148,7 +148,7 @@
 
               <!-- PRODUCT COLORS -->
               <div class="pr_switch_wrap">
-                <span class="switch_lable">Color</span>
+                <span class="switch_lable">{{ __('site.product.color') }}</span>
                 <div class="product_color_switch"> 
                   @if($product->colors->count() > 0) 
                     @foreach ($product->colors as $productColor) 
@@ -162,7 +162,7 @@
                       </span> 
                     @endforeach 
                   @else 
-                    <p>No Color available for this product.</p> 
+                    <p>{{ __('site.product.no_color') }}</p> 
                   @endif 
                 </div>
               </div>
@@ -170,7 +170,7 @@
               <!-- SIZE -->
               @if (!empty($size) && is_array($size)) 
                 <div class="pr_switch_wrap">
-                  <span class="switch_lable">Size</span>
+                  <span class="switch_lable">{{ __('site.product.size') }}</span>
                   <div class="product_size_switch"> 
                     @foreach ($size as $key => $sizes) 
                       <span class="{{ $key == 0 ? 'active' : '' }}" data-size="{{ $sizes }}" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; margin-right: 5px; display: inline-block;">
@@ -203,17 +203,17 @@
                 <div class="cart_btn"> 
                   @if($product->stock_quantity < 1) 
                     <button class="btn btn-fill-outline-danger" disabled>
-                      <i class="icon-bag"></i> Stock Out
+                      <i class="icon-bag"></i> {{ __('site.product.stock_out') }}
                     </button> 
                   @else 
                     <button type="button" class="btn btn-fill-out add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : ''); this.setAttribute('data-size', document.getElementById('product-size') ? document.getElementById('product-size').value : '');">
-                      <i class="icon-basket-loaded"></i> Add To Cart
+                      <i class="icon-basket-loaded"></i> {{ __('site.product.add_to_cart') }}
                     </button>
-                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="Compare">
+                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="{{ __('site.product.compare') }}">
                       <i class="icon-shuffle"></i> Compare
                     </a>
                     <button class="btn btn-fill-out buy-now-btn" type="submit" id="buy_now_btn">
-                      <i class="icon-bag"></i> Buy Now
+                      <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
                     </button> 
                   @endif 
                 </div>
@@ -224,15 +224,15 @@
 
             <!-- PRODUCT META -->
             <ul class="product-meta">
-              <li>Product Code: <a href="#">{{ $product->product_code }}</a></li>
-              <li>Category: <a href="#">{{ optional($product->category)->category_name }}</a></li>
-              <li>Tags: 
+              <li>{{ __('site.product.product_code') }}: <a href="#">{{ $product->product_code }}</a></li>
+              <li>{{ __('site.product.category') }}: <a href="#">{{ optional($product->category)->category_name }}</a></li>
+              <li>{{ __('site.product.tags') }}: 
                 @if(!empty($tags) && is_array($tags)) 
                   @foreach ($tags as $tag) 
                     <a href="#" rel="tag">{{ $tag }}</a>@if (!$loop->last), @endif 
                   @endforeach 
                 @else 
-                  <span>No Tags available.</span> 
+                  <span>{{ __('site.product.no_tags') }}</span> 
                 @endif 
               </li>
             </ul>
@@ -263,10 +263,10 @@
           <div class="tab-style3">
             <ul class="nav nav-tabs" role="tablist">
               <li class="nav-item">
-                <a class="nav-link active" id="Description-tab" data-bs-toggle="tab" href="#Description" role="tab" aria-controls="Description" aria-selected="true">Description</a>
+                <a class="nav-link active" id="Description-tab" data-bs-toggle="tab" href="#Description" role="tab" aria-controls="Description" aria-selected="true">{{ __('site.product.description') }}</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" id="Additional-info-tab" data-bs-toggle="tab" href="#Additional-info" role="tab" aria-controls="Additional-info" aria-selected="false">Additional info</a>
+                <a class="nav-link" id="Additional-info-tab" data-bs-toggle="tab" href="#Additional-info" role="tab" aria-controls="Additional-info" aria-selected="false">{{ __('site.product.additional_info') }}</a>
               </li>
             </ul>
             <div class="tab-content shop_info_tab">

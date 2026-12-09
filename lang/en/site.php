@@ -57,6 +57,8 @@ return [
         'shipping' => 'Shipping',
         'total' => 'Total',
         'place_order' => 'Place Order',
+        'bank_note' => 'First confirm the order, then send money to our bank account and enter the transaction ID on the invoice page.',
+        'confirm_order' => 'Confirm Order',
         'payment_method' => 'Payment Method',
         'cash_on_delivery' => 'Cash on Delivery',
         'delivery_charge' => 'Delivery Charge',

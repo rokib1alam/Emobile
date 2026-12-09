@@ -17,9 +17,9 @@
             <div class="row justify-content-center">
                 <div class="col-md-6">
                     <div class="heading_s4 text-center">
-                        <h2>Top Categories</h2>
+                        <h2>{{ __('site.home.top_categories') }}</h2>
                     </div>
-                    <p class="text-center leads">Explore our top categories with trending products.</p>
+                    <p class="text-center leads">{{ __('site.home.top_categories_desc') }}</p>
                 </div>
             </div>
             <div class="row align-items-center">
@@ -84,7 +84,7 @@
                         <div class="col-12">
                             <div class="heading_tab_header">
                                 <div class="heading_s2">
-                                    <h4>Exclusive Products</h4>
+                                    <h4>{{ __('site.home.exclusive_products') }}</h4>
                                 </div>
                                 <div class="tab-style2" style="position: relative;">
                                     <button class="navbar-toggler" type="button" id="menuToggleBtn" style="border: none; background: transparent; cursor: pointer; padding: 5px;"> 
@@ -93,10 +93,10 @@
                                     
                                     <ul class="nav nav-tabs justify-content-center justify-content-md-end" id="tabmenubar" role="tablist">
                                         <li class="nav-item">
-                                            <a class="nav-link active" id="featured-tab" data-bs-toggle="tab" href="#featured" role="tab" aria-controls="featured" aria-selected="true">Featured</a>
+                                            <a class="nav-link active" id="featured-tab" data-bs-toggle="tab" href="#featured" role="tab" aria-controls="featured" aria-selected="true">{{ __('site.home.featured') }}</a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link" id="most-popular-tab" data-bs-toggle="tab" href="#mostpopular" role="tab" aria-controls="mostpopular" aria-selected="false">Most Popular</a>
+                                            <a class="nav-link" id="most-popular-tab" data-bs-toggle="tab" href="#mostpopular" role="tab" aria-controls="mostpopular" aria-selected="false">{{ __('site.home.most_popular') }}</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -152,25 +152,25 @@
                                                             <ul class="list_none pr_action_btn">
                                                                 <!-- Add to Cart Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $featur->id }}" data-price="{{ $featur->discount_price ?? $featur->selling_price }}" data-qty="1" title="Add To Cart">
+                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $featur->id }}" data-price="{{ $featur->discount_price ?? $featur->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                         <i class="icon-basket-loaded"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Compare Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" title="Compare">
+                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" title="{{ __('site.product.compare') }}">
                                                                         <i class="icon-shuffle"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Buy Now Action -->
                                                                 <li>
-                                                                    <a href="{{ route('checkout', ['product_id' => $featur->id]) }}" class="buy-now-btn" title="Buy Now">
-                                                                        <i class="icon-bag"></i> Buy Now
+                                                                    <a href="{{ route('checkout', ['product_id' => $featur->id]) }}" class="buy-now-btn" title="{{ __('site.product.buy_now') }}">
+                                                                        <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
                                                                     </a>
                                                                 </li>
                                                                 <!-- Quick View Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" id="{{$featur->id}}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">
+                                                                    <a href="javascript:void(0)" id="{{$featur->id}}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="{{ __('site.product.quick_view') }}">
                                                                         <i class="icon-magnifier-add"></i>
                                                                     </a>
                                                                 </li>
@@ -231,26 +231,26 @@
                                                             <ul class="list_none pr_action_btn">
                                                                 <!-- Add to Cart Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="Add To Cart">
+                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                         <i class="icon-basket-loaded"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Compare Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="Compare">
+                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
                                                                         <i class="icon-shuffle"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Buy Now Action -->
                                                                 
                                                                 <li>
-                                                                    <a href="{{ route('checkout', ['product_id' => $product->id]) }}" class="buy-now-btn" title="Buy Now">
-                                                                        <i class="icon-bag"></i> Buy Now
+                                                                    <a href="{{ route('checkout', ['product_id' => $product->id]) }}" class="buy-now-btn" title="{{ __('site.product.buy_now') }}">
+                                                                        <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
                                                                     </a>
                                                                 </li>
                                                                 <!-- Quick View Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" id="{{$product->id}}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">
+                                                                    <a href="javascript:void(0)" id="{{$product->id}}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="{{ __('site.product.quick_view') }}">
                                                                         <i class="icon-magnifier-add"></i>
                                                                     </a>
                                                                 </li>
@@ -709,7 +709,7 @@
                                 </div>
                             @endif
 
-                            <h1>New Collection</h1>
+                            <h1>{{ __('site.home.new_collection') }}</h1>
                             
                             {{-- Shop Now Link --}}
                             <a href="{{ route('product.details', $trendy_product_new->product_slug ?? '#') }}" class="shop-now">
@@ -741,11 +741,11 @@
                         <div class="col-12">
                             <div class="heading_tab_header">
                                 <div class="heading_s2">
-                                    <h4>Trending products</h4>
+                                    <h4>{{ __('site.home.trending_products') }}</h4>
                                 </div>
                                 <div class="view_all">
                                     <a href="{{ route('trending.products') }}" class="text_default">
-                                        <i class="linearicons-power"></i> <span>View All</span>
+                                        <i class="linearicons-power"></i> <span>{{ __('site.home.view_all') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -782,25 +782,25 @@
                                                             {{-- Buy Now Direct Link (No JS Loading Class) --}}
                                                             <!-- Add to Cart Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="Add To Cart">
+                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                     <i class="icon-basket-loaded"></i>
                                                                 </a>
                                                             </li>
                                                             <!-- Compare Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="Compare">
+                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
                                                                     <i class="icon-shuffle"></i>
                                                                 </a>
                                                             </li>
                                                             <li class="buy-now-item">
                                                                 <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now">
-                                                                    <i class="icon-bag"></i> Buy Now
+                                                                    <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
                                                                 </a>
                                                             </li>
                                                             
                                                             {{-- Quick View Button --}}
                                                             <li>
-                                                                <a href="#" id="{{ $product->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">
+                                                                <a href="#" id="{{ $product->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="{{ __('site.product.quick_view') }}">
                                                                     <i class="icon-magnifier-add"></i>
                                                                 </a>
                                                             </li>
@@ -824,7 +824,7 @@
                                     @endforeach
                                 </div>
                             @else
-                                <p class="text-center p-3">No Trending Products Found</p>
+                                <p class="text-center p-3">{{ __('site.home.no_trending') }}</p>
                             @endif
                         </div>
                     </div>
@@ -860,7 +860,7 @@
                                     </div>
                                     <div class="view_all">
                                         <a href="{{ route('slug.handler', $home->category_slug) }}" class="text_default">
-                                            <i class="linearicons-power"></i> <span>View All</span>
+                                            <i class="linearicons-power"></i> <span>{{ __('site.home.view_all') }}</span>
                                         </a>
                                     </div>
                                 </div>
@@ -899,25 +899,25 @@
                                                             {{-- Buy Now Button (Direct Link, No JS Loading Class) --}}
                                                             <!-- Add to Cart Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="Add To Cart">
+                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                     <i class="icon-basket-loaded"></i>
                                                                 </a>
                                                             </li>
                                                             <!-- Compare Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="Compare">
+                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
                                                                     <i class="icon-shuffle"></i>
                                                                 </a>
                                                             </li>
                                                             <li class="buy-now-item">
                                                                 <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now">
-                                                                    <i class="icon-bag"></i> Buy Now
+                                                                    <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
                                                                 </a>
                                                             </li>
                                                             
                                                             {{-- Quick View Button --}}
                                                             <li>
-                                                                <a href="#" id="{{ $product->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">
+                                                                <a href="#" id="{{ $product->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="{{ __('site.product.quick_view') }}">
                                                                     <i class="icon-magnifier-add"></i>
                                                                 </a>
                                                             </li>
@@ -967,7 +967,7 @@
                 <div class="col-md-12">
                     <div class="heading_tab_header">
                         <div class="heading_s2">
-                            <h4>Our Brands</h4>
+                            <h4>{{ __('site.home.our_brands') }}</h4>
                         </div>
                     </div>
                 </div>
@@ -1001,11 +1001,11 @@
                         <div class="col-12">
                             <div class="heading_tab_header">
                                 <div class="heading_s2">
-                                    <h4>Featured Products</h4>
+                                    <h4>{{ __('site.home.featured_products') }}</h4>
                                 </div>
                                 <div class="view_all">
                                     <a href="{{ route('featured.products') }}" class="text_default">
-                                        <span>View All</span>
+                                        <span>{{ __('site.home.view_all') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -1062,11 +1062,11 @@
                         <div class="col-12">
                             <div class="heading_tab_header">
                                 <div class="heading_s2">
-                                    <h4>Top Rated Products</h4>
+                                    <h4>{{ __('site.home.top_rated_products') }}</h4>
                                 </div>
                                 <div class="view_all">
                                     <a href="{{ route('top.rated.products') }}" class="text_default">
-                                        <span>View All</span>
+                                        <span>{{ __('site.home.view_all') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -1122,11 +1122,11 @@
                         <div class="col-12">
                             <div class="heading_tab_header">
                                 <div class="heading_s2">
-                                    <h4>Popular Products</h4>
+                                    <h4>{{ __('site.home.popular_products') }}</h4>
                                 </div>
                                 <div class="view_all">
                                     <a href="{{ route('popular.products') }}" class="text_default">
-                                        <span>View All</span>
+                                        <span>{{ __('site.home.view_all') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -1188,7 +1188,7 @@
             <div class="row align-items-center">	
                 <div class="col-md-6">
                     <div class="newsletter_text text_white">
-                        <h3>Join Our Newsletters Now</h3>
+                        <h3>{{ __('site.home.join_newsletter') }}</h3>
                         <p> Register now to get updates on promotions. </p>
                     </div>
                 </div>
@@ -1196,7 +1196,7 @@
                     <div class="newsletter_form2 rounded_input">
                         <form>
                             <input type="text" required="" class="form-control" placeholder="Enter Email Address">
-                            <button type="submit" class="btn btn-dark btn-radius" name="submit" value="Submit">Subscribe</button>
+                            <button type="submit" class="btn btn-dark btn-radius" name="submit" value="Submit">{{ __('site.home.subscribe') }}</button>
                         </form>
                     </div>
                 </div>

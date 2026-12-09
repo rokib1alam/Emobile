@@ -11,12 +11,12 @@
         <div class="row align-items-center">
         	<div class="col-md-6">
                 <div class="page-title">
-            		<h1>Shopping Cart</h1>
+            		<h1>{{ __('site.cart.shopping_cart') }}</h1>
                 </div>
             </div>
             <div class="col-md-6">
                 <ol class="breadcrumb justify-content-md-end">
-                    <li class="breadcrumb-item"><a href="{{url('/')}}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{url('/')}}">{{ __('site.common.home') }}</a></li>
                     {{-- <li class="breadcrumb-item"><a href="#">{{$product->category->category_name}}</a></li>
                     <li class="breadcrumb-item"><a href="#">{{$product->subcategory->subcategory_name}}</a></li>
                     <li class="breadcrumb-item active">{{$product->childcategory->childcategory_name}}</li> --}}
@@ -40,13 +40,13 @@
                             <thead>
                                 <tr>
                                     <th class="product-thumbnail">&nbsp;</th>
-                                    <th class="product-name">Product</th>
-                                    <th class="product-price">Price</th>
-                                    <th class="product-color">Color</th>
-                                    <th class="product-size">Size</th>
-                                    <th class="product-quantity">Quantity</th>
-                                    <th class="product-subtotal">Total</th>
-                                    <th class="product-remove">Remove</th>
+                                    <th class="product-name">{{ __('site.cart.product') }}</th>
+                                    <th class="product-price">{{ __('site.cart.price') }}</th>
+                                    <th class="product-color">{{ __('site.cart.color') }}</th>
+                                    <th class="product-size">{{ __('site.cart.size') }}</th>
+                                    <th class="product-quantity">{{ __('site.cart.quantity') }}</th>
+                                    <th class="product-subtotal">{{ __('site.cart.total') }}</th>
+                                    <th class="product-remove">{{ __('site.cart.remove') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -54,7 +54,7 @@
 
                                 @if($products->isEmpty())
                                     <tr>
-                                        <td colspan="8" class="text-center">No items in cart.</td>
+                                        <td colspan="8" class="text-center">{{ __('site.cart.empty') }}</td>
                                     </tr>
                                 @else
                                     @foreach($products as $key => $product)
@@ -155,37 +155,37 @@
                 <div class="col-md-6">
                     <div class="border p-3 p-md-4">
                         <div class="heading_s1 mb-3">
-                            <h6>Cart Totals</h6>
+                            <h6>{{ __('site.cart.cart_totals') }}</h6>
                         </div>
                         <div class="table-responsive">
                             <table class="table">
                                 <tbody>
                                     <tr>
-                                        <td>Subtotal</td>
+                                        <td>{{ __('site.cart.subtotal') }}</td>
                                         <td id="cart-subtotal" data-currency="{{ $setting->currency }}">
                                             {{-- {{ $setting->currency }}{{ $cartSubtotal }} --}}
 {{ $setting->currency }}{{ Cart::subtotal() }}
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>Tax</td>
+                                        <td>{{ __('site.cart.tax') }}</td>
                                         <td id="cart-tax" data-currency="{{ $setting->currency }}">
                                             {{-- {{ $setting->currency }}{{ $cartTax }} --}}
 {{ $setting->currency }}{{ Cart::tax() }}
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>Shipping</td>
+                                        <td>{{ __('site.cart.shipping') }}</td>
                                         <td id="cart-shipping" data-currency="{{ $setting->currency }}">
                                             @if((float) $shipping == 0)
-                                                <strong>Free Shipping</strong>
+                                                <strong>{{ __('site.cart.free_shipping') }}</strong>
                                             @else
                                                 {{ $setting->currency }}{{ $shipping }}
                                             @endif
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Total</strong></td>
+                                        <td><strong>{{ __('site.cart.total') }}</strong></td>
                                         <td class="cart_total_amount" data-currency="{{ $setting->currency }}">
                                             <strong><span id="cart-amount">
                                                 {{-- {{ $setting->currency }}{{ $cartTotal }} --}}
@@ -197,7 +197,7 @@
                             </table>
                         </div>
                         <a href="{{ Auth::check() ? route('checkout') : route('login') }}" class="btn btn-fill-out">
-                            Proceed To Checkout
+                            {{ __('site.cart.proceed_checkout') }}
                         </a>
                     </div>
                 </div>

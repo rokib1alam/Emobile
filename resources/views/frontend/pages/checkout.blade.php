@@ -8,13 +8,13 @@
         <div class="row align-items-center">
             <div class="col-md-6">
                 <div class="page-title">
-                    <h1>Checkout</h1>
+                    <h1>{{ __('site.checkout.checkout') }}</h1>
                 </div>
             </div>
             <div class="col-md-6">
                 <ol class="breadcrumb justify-content-md-end">
-                    <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                    <li class="breadcrumb-item active">Checkout</li>
+                    <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('site.common.home') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('site.checkout.checkout') }}</li>
                 </ol>
             </div>
         </div>
@@ -43,7 +43,7 @@
                             
                             {{-- Card Header --}}
                             <div class="card-header d-flex justify-content-between align-items-center py-3 px-4" style="background:#FF324D; color:#fff;">
-                                <h4 class="mb-0 text-white">Billing & Order Details</h4>
+                                <h4 class="mb-0 text-white">{{ __('site.checkout.billing_order_details') }}</h4>
                                 <button type="button" onclick="window.print()" class="btn btn-light btn-sm fw-bold">
                                     <i class="ti-printer me-1"></i> Print
                                 </button>
@@ -53,11 +53,11 @@
                                 <div class="row">
                                     {{-- Billing Details --}}
                                     <div class="col-md-6 border-end pe-md-5">
-                                        <div class="heading_s1 mb-4"><h4>Billing details</h4></div>
+                                        <div class="heading_s1 mb-4"><h4>{{ __('site.checkout.billing_details') }}</h4></div>
                                         
                                         <div class="form-group mb-3">
-                                            <label class="fw-bold">নাম *</label>
-                                            <input type="text" name="billing_fname" placeholder="আপনার সম্পূর্ণ নাম লিখুন"
+                                            <label class="fw-bold">{{ __('site.checkout.name') }} *</label>
+                                            <input type="text" name="billing_fname" placeholder="{{ __('site.checkout.name_placeholder') }}"
                                                 value="{{ old('billing_fname', auth()->user()->name ?? '') }}"
                                                 class="form-control @error('billing_fname') is-invalid @enderror" required>
                                             @error('billing_fname')
@@ -67,7 +67,7 @@
 
                                         {{-- Delivery Location Area Selection --}}
                                         <div class="form-group mb-3">
-                                            <label class="fw-bold">ডেলিভারি এলাকা নির্বাচন করুন *</label>
+                                            <label class="fw-bold">{{ __('site.checkout.delivery_area') }} *</label>
                                             <select name="shipping_area" id="shippingArea" class="form-control" required>
                                                 <option value="outside" selected>ঢাকার বাইরে (১৫০ টাকা)</option>
                                                 <option value="inside">ঢাকার ভেতরে (১০০ টাকা)</option>
@@ -75,8 +75,8 @@
                                         </div>
 
                                         <div class="form-group mb-3">
-                                            <label class="fw-bold">ঠিকানা *</label>
-                                            <textarea name="billing_address" placeholder="বাসার নম্বর, রোড, এলাকা, থানা, জেলা" rows="3"
+                                            <label class="fw-bold">{{ __('site.checkout.address') }} *</label>
+                                            <textarea name="billing_address" placeholder="{{ __('site.checkout.address_placeholder') }}" rows="3"
                                                 class="form-control @error('billing_address') is-invalid @enderror" required>{{ old('billing_address', auth()->user()->address_details ?? '') }}</textarea>
                                             @error('billing_address')
                                                 <span class="text-danger">{{ $message }}</span>
@@ -84,8 +84,8 @@
                                         </div>
 
                                         <div class="form-group mb-3">
-                                            <label class="fw-bold">ফোন নম্বর *</label>
-                                            <input type="tel" name="billing_phone" placeholder="017XXXXXXXX"
+                                            <label class="fw-bold">{{ __('site.checkout.phone') }} *</label>
+                                            <input type="tel" name="billing_phone" placeholder="{{ __('site.checkout.phone_placeholder') }}"
                                                 value="{{ old('billing_phone', auth()->user()->phone ?? '') }}"
                                                 maxlength="14"
                                                 oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
@@ -96,7 +96,7 @@
                                         </div>
 
                                         <div class="form-group mb-3">
-                                            <label class="fw-bold">ইমেইল অ্যাড্রেস *</label>
+                                            <label class="fw-bold">{{ __('site.checkout.email') }} *</label>
                                             <input type="email" name="billing_email" placeholder="example@domain.com"
                                                 value="{{ old('billing_email', auth()->user()->email ?? '') }}"
                                                 class="form-control @error('billing_email') is-invalid @enderror" required>
@@ -114,13 +114,13 @@
                                     {{-- Order Summary + Payment Method --}}
                                     <div class="col-md-6 ps-md-5">
                                         <div class="order_review mb-4">
-                                            <div class="heading_s1 mb-4"><h4>Your order</h4></div>
+                                            <div class="heading_s1 mb-4"><h4>{{ __('site.checkout.your_order') }}</h4></div>
                                             <div class="table-responsive order_table">
                                                 <table class="table align-middle">
                                                     <thead>
                                                         <tr>
-                                                            <th>Product</th>
-                                                            <th class="text-end">Subtotal</th>
+                                                            <th>{{ __('site.checkout.product') }}</th>
+                                                            <th class="text-end">{{ __('site.checkout.subtotal') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -139,15 +139,15 @@
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
-                                                            <th>Subtotal</th>
+                                                            <th>{{ __('site.checkout.subtotal') }}</th>
                                                             <td class="text-end fw-bold">৳{{ number_format($unitPrice, 2) }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <th>Shipping</th>
+                                                            <th>{{ __('site.checkout.shipping') }}</th>
                                                             <td class="text-end fw-bold" id="shippingDisplay">৳150</td>
                                                         </tr>
                                                         <tr>
-                                                            <th>Total</th>
+                                                            <th>{{ __('site.checkout.total') }}</th>
                                                             <td class="text-end text-danger fw-bold fs-5"><strong id="totalDisplay">৳{{ number_format($unitPrice + 150, 2) }}</strong></td>
                                                         </tr>
                                                     </tfoot>
@@ -181,13 +181,13 @@
                                                     <label class="form-check-label fw-bold ms-2" for="paymentBank">
                                                         <i class="fas fa-university text-primary me-2"></i> ব্যাংক ট্রান্সফার (Bank Transfer)
                                                     </label>
-                                                    <p class="text-muted small mb-0 mt-1 ms-4">আগে অর্ডার কনফার্ম করুন, তারপর আমাদের ব্যাংক অ্যাকাউন্টে টাকা পাঠিয়ে ইনভয়েস পেজে ট্রানজেকশন আইডি দিন।</p>
+                                                    <p class="text-muted small mb-0 mt-1 ms-4">{{ __('site.checkout.bank_note') }}</p>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <button type="submit" class="btn btn-fill-out btn-addtocart w-100 py-3">
-                                            <i class="fas fa-lock me-2"></i> অর্ডার কনফার্ম করুন (<span id="buttonTotalText">৳{{ number_format($unitPrice + 150, 2) }}</span>)
+                                            <i class="fas fa-lock me-2"></i> {{ __('site.checkout.confirm_order') }} (<span id="buttonTotalText">৳{{ number_format($unitPrice + 150, 2) }}</span>)
                                         </button>
                                     </div>
                                 </div>

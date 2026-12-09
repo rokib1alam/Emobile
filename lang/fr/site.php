@@ -57,6 +57,8 @@ return [
         'shipping' => 'Livraison',
         'total' => 'Total',
         'place_order' => 'Passer la commande',
+        'bank_note' => 'Confirmez d'abord la commande, puis envoyez l'argent sur notre compte bancaire et saisissez l'identifiant de transaction sur la page de la facture.',
+        'confirm_order' => 'Confirmer la commande',
         'payment_method' => 'Mode de paiement',
         'cash_on_delivery' => 'Paiement à la livraison',
         'delivery_charge' => 'Frais de livraison',
