@@ -1,0 +1,12 @@
+.btn-reduced {
+    font-size: 12px;
+    padding: 2px 5px;
+}
+
+/* Flasher/toastr নোটিফিকেশন যাতে fixed header/sidebar-এর পেছনে না যায়
+   (Flasher wrapper z-index 1000 < .pc-header 1025, তাই Accept-এর মেসেজ পেছনে যেত) */
+.fl-wrapper,
+.flasher-container,
+#toast-container {
+    z-index: 99999 !important;
+}

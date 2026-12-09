@@ -88,7 +88,7 @@
                      <a class="dropdown-toggle nav-link" href="#" data-bs-toggle="dropdown">Pages</a>
                      <div class="dropdown-menu">
                          <ul>
-                             <li><a class="dropdown-item nav-link nav_item" href="{{ url('about') }}">About Us</a></li>
+                             <li><a class="dropdown-item nav-link nav_item" href="about.html">About Us</a></li>
                              <li><a class="dropdown-item nav-link nav_item" href="contact.html">Contact Us</a></li>
                              <li><a class="dropdown-item nav-link nav_item" href="faq.html">Faq</a></li>
                              <li><a class="dropdown-item nav-link nav_item" href="404.html">404 Error Page</a></li>
