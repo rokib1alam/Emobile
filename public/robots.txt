@@ -1,5 +1,8 @@
 User-agent: *
-Disallow:
+Disallow: /admin/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /compare
+Disallow: /wishlist
 
-
-Sitemap: https://mistrilimited.com//sitemap.xml
+Sitemap: https://emobile.withbd.com/sitemap.xml
