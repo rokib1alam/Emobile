@@ -9,6 +9,8 @@ use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\ReviewController;
 use App\Http\Controllers\Front\CompareController;
 use App\Http\Controllers\Admin\AdminHomeController;
+use App\Models\Category;
+use App\Models\Product;
 
 // User Controller
 use App\Http\Controllers\User\SellController;
@@ -105,6 +107,41 @@ Route::group([], function () {
     Route::get('/featured-products', [FrontendController::class,'featuredProducts'])->name('featured.products');
     Route::get('/top-rated-products', [FrontendController::class, 'topRatedProducts'])->name('top.rated.products');
     Route::get('/popular-products', [FrontendController::class, 'popularProducts'])->name('popular.products');
+    // Sitemap বানানো (পণ্য + ক্যাটাগরি সহ) — /sitemap.xml আর /generate-sitemap দুই রাউটেই একইটা
+    $buildSitemap = function () {
+        $sitemap = Sitemap::create()
+            ->add(Url::create('/')->setLastModificationDate(now())->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setPriority(1.0))
+            ->add(Url::create('/about')->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)->setPriority(0.8))
+            ->add(Url::create('/contact')->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)->setPriority(0.8))
+            ->add(Url::create('/new')->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7))
+            ->add(Url::create('/trending-products')->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7))
+            ->add(Url::create('/featured-products')->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7))
+            ->add(Url::create('/top-rated-products')->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7))
+            ->add(Url::create('/popular-products')->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7));
+
+        foreach (Category::all() as $category) {
+            $sitemap->add(Url::create('/'.$category->category_slug)->setLastModificationDate($category->updated_at)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.8));
+        }
+
+        foreach (Product::where('status', 1)->get() as $product) {
+            $sitemap->add(Url::create('/products/'.$product->product_slug)->setLastModificationDate($product->updated_at)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)->setPriority(0.7));
+        }
+
+        return $sitemap;
+    };
+
+    // Sitemap XML — Google এখান থেকে পড়ে (catch-all slug রাউটের আগে থাকতে হবে)
+    Route::get('/sitemap.xml', function () use ($buildSitemap) {
+        return $buildSitemap()->toResponse(request());
+    });
+
+    // Sitemap ফাইল বানানো (হাতে চালানোর জন্য)
+    Route::get('/generate-sitemap', function () use ($buildSitemap) {
+        $buildSitemap()->writeToFile(public_path('sitemap.xml'));
+
+        return 'Sitemap generated!';
+    });
+
     // Catch-all slug route (must be last)
     Route::get('{slug}', [FrontendController::class, 'slugHandler'])->name('slug.handler');
 });
@@ -120,22 +157,4 @@ Route::group([], function () {
 // Route::get('/projects/{project}', [FrontendController::class, 'project_details'])->name('projects.details');
 
 
-/*
-|--------------------------------------------------------------------------
-| Sitemap Generator (Optional)
-|--------------------------------------------------------------------------
-*/
-Route::get('/generate-sitemap', function () {
-    Sitemap::create()
-        ->add(Url::create('/'))
-        ->add(Url::create('/about'))
-        ->add(Url::create('/service'))
-        ->add(Url::create('/team'))
-        ->add(Url::create('/projects'))
-        ->add(Url::create('/contact'))
-        ->add(Url::create('/projects/{id}'))
-        ->writeToFile(public_path('sitemap.xml'));
-
-    return 'Sitemap generated!';
-});
 
