@@ -1,4 +1,7 @@
 @extends('layouts.app')
+@section('meta_title'){{ $title ?? 'Products' }} - {{ $seo->meta_title ?? config('app.name') }}@endsection
+@section('meta_description'){{ $title ?? '' }} - {{ $seo->meta_description ?? '' }}@endsection
+@section('og_title'){{ $title ?? 'Products' }}@endsection
 @section('title','Product')
 @section('content')
 <!-- START HEADER -->
