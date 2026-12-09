@@ -1,8 +1,0 @@
-User-agent: *
-Disallow: /admin/
-Disallow: /cart
-Disallow: /checkout
-Disallow: /compare
-Disallow: /wishlist
-
-Sitemap: https://emobile.withbd.com/sitemap.xml
