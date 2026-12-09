@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\FrontendController;
 use App\Http\Controllers\Front\CheckoutController;
+use App\Http\Controllers\Front\LanguageController;
 use App\Http\Controllers\Front\ReviewController;
 use App\Http\Controllers\Front\CompareController;
 use App\Http\Controllers\Admin\AdminHomeController;
@@ -35,6 +36,9 @@ require __DIR__.'/auth.php';
 require __DIR__.'/admin-auth.php';
 require __DIR__.'/admin-dashboard.php';
 require __DIR__.'/user.php';
+
+// ভাষা বদলানো — হেডারের ভাষা সিলেক্টর থেকে (সেশনে সেভ হবে)
+Route::get('/language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
 
 /*
 |--------------------------------------------------------------------------

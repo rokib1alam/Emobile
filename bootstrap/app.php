@@ -20,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
             // Your custom middleware
             'role.custom' => \App\Http\Middleware\RoleMiddleware::class,  // <-- Add your custom middleware here
         ]);
+        // ভাষা ঠিক করা — সেশন + ব্রাউজারের ভাষা দিয়ে অটো (সেশনের পরে চলবে)
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+        ]);
             $middleware->statefulApi();
             $middleware->validateCsrfTokens(except: [
                 'sslcommerz/*',
