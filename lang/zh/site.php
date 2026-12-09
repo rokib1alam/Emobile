@@ -37,6 +37,7 @@ return [
         'total' => '合计',
         'remove' => '删除',
         'empty' => '购物车中没有商品。',
+        'no_items' => '购物车中没有商品。',
         'subtotal' => '小计',
         'tax' => '税费',
         'shipping' => '运费',

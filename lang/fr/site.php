@@ -37,6 +37,7 @@ return [
         'total' => 'Total',
         'remove' => 'Supprimer',
         'empty' => 'Aucun article dans le panier.',
+        'no_items' => 'Aucun article dans le panier.',
         'subtotal' => 'Sous-total',
         'tax' => 'Taxe',
         'shipping' => 'Livraison',

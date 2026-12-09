@@ -37,6 +37,7 @@ return [
         'total' => 'Total',
         'remove' => 'Remove',
         'empty' => 'No items in cart.',
+        'no_items' => 'No items in cart.',
         'subtotal' => 'Subtotal',
         'tax' => 'Tax',
         'shipping' => 'Shipping',
