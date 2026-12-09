@@ -157,14 +157,6 @@
                 @endrole
 
             </ul>
-            {{-- <div class="card nav-action-card">
-                <div class="card-body">
-                    <h5 class="text-white">Help Center</h5>
-                    <p class="text-white text-opacity-75">Please contact us for more questions.</p><a
-                        target="_blank" href="https://phoenixcoded.authordesk.app/" class="btn btn-primary">Go to
-                        help Center</a>
-                </div>
-            </div> --}}
         </div>
     </div>
 </nav>
