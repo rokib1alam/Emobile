@@ -64,7 +64,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
-                    <p class="mb-md-0 text-center text-md-start">© {{ date('Y') }} All Rights Reserved by Bestwebcreator</p>
+                    <p class="mb-md-0 text-center text-md-start">&copy; {{ date('Y') }} <a href="{{ route('index') }}">{{ $seo->meta_author }} Limited</a>, All Right Reserved.</p>
                 </div>
                 <div class="col-md-6">
                     <ul class="footer_payment text-center text-lg-end">
@@ -74,6 +74,7 @@
                         <li><a href="#"><img src="{{asset('/')}}frontend/assets/images/paypal.png" alt="paypal"></a></li>
                         <li><a href="#"><img src="{{asset('/')}}frontend/assets/images/amarican_express.png" alt="amarican_express"></a></li>
                     </ul>
+                    <p class="text-center text-lg-end mb-0" style="font-size:12px;">Designed & Developed By <a href="https://mif.withbd.com/">Rokibul Alam</a></p>
                 </div>
             </div>
         </div>

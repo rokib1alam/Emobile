@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title','Shopwise|Login')
+@section('title','Login')
 @section('content')
 <!-- START HEADER -->
 @include('frontend.layouts.nheader')

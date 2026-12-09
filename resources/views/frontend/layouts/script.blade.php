@@ -77,27 +77,6 @@ $(document).ready(function() {
 </script>
 
 
-<!-- Hotjar Tracking Code for bestwebcreator.com -->
-<script>
-    (function(h,o,t,j,a,r){
-        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-        h._hjSettings={hjid:2073024,hjsv:6};
-        a=o.getElementsByTagName('head')[0];
-        r=o.createElement('script');r.async=1;
-        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-        a.appendChild(r);
-    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-</script>
-
-<!-- Start of StatCounter Code -->
-<script>
-	// var sc_project=11921154; var sc_security="6c07f98b";
-	// 	var scJsHost = (("https:" == document.location.protocol) ?
-	// 	"https://secure." : "http://www.");
-document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js'></"+"script>");
-</script>
-
-
 <script>
     $('#add_cart_form').submit(function(e) {
         e.preventDefault();
@@ -460,7 +439,6 @@ document.write("<sc"+"ript src='" +scJsHost +"statcounter.com/counter/counter.js
         toastr.error({!! json_encode(session('error')) !!});
     @endif
 </script>
-<!-- End of StatCounter Code -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <script>
