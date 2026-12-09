@@ -15,8 +15,8 @@
                     <div class="dropdown-menu pc-h-dropdown drp-search">
                         <form class="px-1">
                             <div class="form-group mb-0 d-flex align-items-center"><input type="search"
-                                    class="form-control border-0 shadow-none" placeholder="Search here. . .">
-                                <button class="btn btn-light-secondary btn-search">Search</button></div>
+                                    class="form-control border-0 shadow-none" placeholder="{{ __('admin.search') }}">
+                                <button class="btn btn-light-secondary btn-search">{{ __('admin.search') }}</button></div>
                         </form>
                     </div>
                 </li>
@@ -30,11 +30,11 @@
                         <i class="ph-duotone ph-sun-dim"></i>
                     </a>
                     <div class="dropdown-menu dropdown-menu-end pc-h-dropdown"><a href="#!" class="dropdown-item"
-                            onclick="layout_change('dark')"><i class="ph-duotone ph-moon"></i> <span>Dark</span>
+                            onclick="layout_change('dark')"><i class="ph-duotone ph-moon"></i> <span>{{ __('admin.dark') }}</span>
                         </a><a href="#!" class="dropdown-item" onclick="layout_change('light')"><i
-                                class="ph-duotone ph-sun-dim"></i> <span>Light</span> </a><a href="#!"
+                                class="ph-duotone ph-sun-dim"></i> <span>{{ __('admin.light') }}</span> </a><a href="#!"
                             class="dropdown-item" onclick="layout_change_default()"><i
-                                class="ph-duotone ph-cpu"></i> <span>Default</span></a></div>
+                                class="ph-duotone ph-cpu"></i> <span>{{ __('admin.default') }}</span></a></div>
                 </li>
                 {{-- <li class="dropdown pc-h-item">
                     <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
@@ -44,7 +44,7 @@
                     <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown"
                          style="max-height: calc(100vh - 235px);" data-simplebar>
                         <div class="dropdown-header d-flex align-items-center justify-content-between">
-                            <h4 class="m-0">Notifications</h4>
+                            <h4 class="m-0">{{ __('admin.notifications') }}</h4>
                         </div>
 
                         <div class="dropdown-body text-wrap header-notification-scroll">
@@ -71,7 +71,7 @@
                                         </div>
                                     </li>
                                 @empty
-                                    <li class="list-group-item text-center text-muted">No new notifications</li>
+                                    <li class="list-group-item text-center text-muted">{{ __('admin.no_notifications') }}</li>
                                 @endforelse
                             </ul>
                         </div>
@@ -80,7 +80,7 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <div class="d-grid">
-                                        <a href="{{ route('notifications.markAllAsRead') }}" class="btn btn-outline-secondary w-100">Mark all as read</a>
+                                        <a href="{{ route('notifications.markAllAsRead') }}" class="btn btn-outline-secondary w-100">{{ __('admin.mark_all_read') }}</a>
                                     </div>
                                 </div>
                             </div>
@@ -99,7 +99,7 @@
 
                         <div class="dropdown-header d-flex align-items-center justify-content-between"
                              style="padding: 15px;">
-                            <h4 class="m-0">Notifications</h4>
+                            <h4 class="m-0">{{ __('admin.notifications') }}</h4>
                             <a href="{{ route('notifications.clearAll') }}" class="text-danger small d-flex align-items-center">
                                 <i class="ti ti-x f-18"></i>
                             </a>
@@ -123,7 +123,7 @@
                                 {{-- New Notifications --}}
                                 @if($newNotifications->count())
                                     <li class="list-group-item" style="padding: 10px 15px; border-bottom: 1px solid #ddd; width: 100%; box-sizing: border-box;">
-                                        <h5 class="text-span mb-0">New</h5>
+                                        <h5 class="text-span mb-0">{{ __('admin.new') }}</h5>
                                     </li>
                                     @foreach($newNotifications as $notification)
                                         @php $image = $notification->data['image'] ?? null; @endphp
@@ -152,7 +152,7 @@
                                 {{-- Earlier Notifications --}}
                                 @if($earlierNotifications->count())
                                     <li class="list-group-item" style="padding: 10px 15px; border-bottom: 1px solid #ddd; width: 100%; box-sizing: border-box;">
-                                        <p class="text-muted mb-0 fw-semibold">Earlier</p>
+                                        <p class="text-muted mb-0 fw-semibold">{{ __('admin.earlier') }}</p>
                                     </li>
                                     @foreach($earlierNotifications as $notification)
                                         @php $image = $notification->data['image'] ?? null; @endphp
@@ -180,7 +180,7 @@
                                 @if($newNotifications->isEmpty() && $earlierNotifications->isEmpty())
                                     <li class="list-group-item text-center text-muted"
                                         style="padding: 10px 15px; border-bottom: 1px solid #ddd; width: 100%; box-sizing: border-box;">
-                                        No new notifications
+                                        {{ __('admin.no_notifications') }}
                                     </li>
                                 @endif
                             </ul>
@@ -189,7 +189,7 @@
                         <div class="dropdown-footer">
                             <div class="d-grid">
                                 {{-- Optional: Mark all as read --}}
-                                <a href="{{ route('notifications.index') }}" class="btn btn-outline-secondary w-100">Mark all as read</a>
+                                <a href="{{ route('notifications.index') }}" class="btn btn-outline-secondary w-100">{{ __('admin.mark_all_read') }}</a>
                             </div>
                         </div>
                     </div>
@@ -208,7 +208,7 @@
                         </a>
                     <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
                         <div class="dropdown-header d-flex align-items-center justify-content-between">
-                            <h4 class="m-0">Profile</h4>
+                            <h4 class="m-0">{{ __('admin.profile') }}</h4>
                         </div>
                         <div class="dropdown-body">
                             <div class="profile-notification-scroll position-relative"
@@ -228,13 +228,13 @@
                                     <li class="list-group-item">
                                         <a href="{{ route('admin.password.change') }}" class="dropdown-item">
                                             <span class="d-flex align-items-center"><i class="ph-duotone ph-key"></i>
-                                                <span>Change password</span>
+                                                <span>{{ __('admin.change_password') }}</span>
                                             </span>
                                         </a>
-                                        <a href="{{ route('admin.profile.edit') }}" class="dropdown-item"><span class="d-flex align-items-center"><i class="ph-duotone ph-user-circle"></i> <span>Edit profile</span> </span></a>
+                                        <a href="{{ route('admin.profile.edit') }}" class="dropdown-item"><span class="d-flex align-items-center"><i class="ph-duotone ph-user-circle"></i> <span>{{ __('admin.edit_profile') }}</span> </span></a>
                                         {{-- <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center"><i class="ph-duotone ph-envelope-simple"></i>
-                                                <span>Recently mail</span>
+                                                <span>{{ __('admin.recent_mail') }}</span>
                                             </span>
                                                 <div class="user-group"><img src="{{asset('/')}}admin/assets/images/user/avatar-1.jpg" alt="user-image" class="avtar">
                                                     <img src="{{asset('/')}}admin/assets/images/user/avatar-2.jpg" alt="user-image" class="avtar">
@@ -244,7 +244,7 @@
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-calendar-blank"></i>
-                                                <span>Schedule meetings</span>
+                                                <span>{{ __('admin.schedule_meetings') }}</span>
                                             </span>
                                         </a>      --}}
                                     </li>
@@ -252,13 +252,13 @@
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-heart"></i>
-                                                <span>Favorite</span>
+                                                <span>{{ __('admin.favorite') }}</span>
                                             </span>
                                         </a>
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-arrow-circle-down"></i>
-                                                <span>Download</span>
+                                                <span>{{ __('admin.download') }}</span>
                                             </span>
                                             <span class="avtar avtar-xs rounded-circle bg-danger text-white">10</span></a>
                                     </li>
@@ -266,26 +266,24 @@
                                         <div class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-globe-hemisphere-west"></i>
-                                                <span>Languages</span>
+                                                <span>{{ __('admin.languages') }}</span>
                                             </span>
                                             <span class="flex-shrink-0">
-                                                <select class="form-select bg-transparent form-select-sm border-0 shadow-none">
-                                                    <option value="1">English</option>
-                                                    <option value="2">Spain</option>
-                                                    <option value="3">Arbic</option>
-                                                </select>
+                                                @foreach(config('app.available_locales', ['en' => 'English']) as $code => $name)
+                                                        <a class="dropdown-item {{ $code === app()->getLocale() ? 'active' : '' }}" href="{{ route('language.switch', $code) }}">{{ $name }}</a>
+                                                    @endforeach
                                             </span>
                                         </div>
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-flag"></i>
-                                                <span>Country</span>
+                                                <span>{{ __('admin.country') }}</span>
                                             </span>
                                         </a>
                                         <div class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-moon"></i>
-                                                <span>Dark mode</span>
+                                                <span>{{ __('admin.dark_mode') }}</span>
                                             </span>
                                             <div class="form-check form-switch form-check-reverse m-0">
                                                 <input class="form-check-input f-18" id="dark-mode" type="checkbox" onclick="dark_mode()" role="switch">
@@ -296,26 +294,26 @@
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-user-circle"></i>
-                                                <span>Edit profile</span>
+                                                <span>{{ __('admin.edit_profile') }}</span>
                                             </span>
                                         </a>
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-star text-warning"></i>
-                                                <span>Upgrade account</span>
+                                                <span>{{ __('admin.upgrade_account') }}</span>
                                                 <span class="badge bg-light-success border border-success ms-2">NEW</span>
                                             </span>
                                         </a>
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-bell"></i>
-                                                <span>Notifications</span>
+                                                <span>{{ __('admin.notifications') }}</span>
                                             </span>
                                         </a>
                                         <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-gear-six"></i>
-                                                <span>Settings</span>
+                                                <span>{{ __('admin.settings') }}</span>
                                             </span>
                                         </a>
                                     </li> --}}
@@ -323,13 +321,13 @@
                                         {{-- <a href="#" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-plus-circle"></i>
-                                                <span>Add account</span>
+                                                <span>{{ __('admin.add_account') }}</span>
                                             </span>
                                         </a> --}}
                                         <a href="{{ route('admin.logout') }}" id="logout" class="dropdown-item">
                                             <span class="d-flex align-items-center">
                                                 <i class="ph-duotone ph-power"></i>
-                                                <span>Logout</span>
+                                                <span>{{ __('admin.logout') }}</span>
                                             </span>
                                         </a>
                                     </li>
