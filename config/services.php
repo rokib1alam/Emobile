@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+    // Google Login (Laravel Socialite) — Client ID/Secret .env থেকে আসবে
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    // Facebook Login (Laravel Socialite) — App ID/Secret .env থেকে আসবে
+    'facebook' => [
+        'client_id' => env('FACEBOOK_CLIENT_ID'),
+        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        'redirect' => env('FACEBOOK_REDIRECT_URI'),
+    ],
+
 ];
