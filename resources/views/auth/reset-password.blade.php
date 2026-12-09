@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reset Password</title>
+    <title>{{ __('auth.reset.title') }}</title>
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -18,8 +18,8 @@
         </div>
 
         <div class="text-left-side">
-          <h2>Reset Password <br /><span style="font-size: 30px;">For {{$seo->meta_title}}!</span></h2>
-          <p>Please create a new password to regain access to your account.</p>
+          <h2>{{ __('auth.reset.title') }} <br /><span style="font-size: 30px;">{{$seo->meta_title}}!</span></h2>
+          <p>{{ __('auth.reset.create_new') }}</p>
         </div>
 
         <div class="social-icons">
@@ -40,7 +40,7 @@
           @csrf
           @method('PUT')
             
-          <h1>Reset Password</h1>
+          <h1>{{ __('auth.reset.title') }}</h1>
 
           <!-- Token (Hidden Input) -->
           <input type="hidden" name="token" value="{{ $request->route('token') }}">
@@ -50,7 +50,7 @@
             <input
               type="email"
               name="email"
-              placeholder="Enter your email"
+              placeholder="{{ __('auth.reset.email') }}"
               required
               value="{{ old('email', $request->email) }}"
             />
@@ -64,7 +64,7 @@
             <input
               type="password"
               name="password"
-              placeholder="New Password"
+              placeholder="{{ __('auth.reset.new_password') }}"
               required
             />
             @error('password')
@@ -77,17 +77,17 @@
             <input
               type="password"
               name="password_confirmation"
-              placeholder="Confirm Password"
+              placeholder="{{ __('auth.reset.confirm_password') }}"
               required
             />
           </div>
 
           <!-- Submit Button -->
-          <button type="submit" class="btn">Reset Password</button>
+          <button type="submit" class="btn">{{ __('auth.reset.reset_button') }}</button>
 
           <!-- Back to Login Link -->
           <div class="register-link">
-            <p>Remember your password? <a href="{{ route('login') }}">Go back to Login</a></p>
+            <p>{{ __('auth.reset.remember_password') }} <a href="{{ route('login') }}">{{ __('auth.reset.back_login') }}</a></p>
           </div>
         </form>
       </div>

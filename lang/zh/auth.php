@@ -39,6 +39,8 @@ return [
         'passwords_mismatch' => '两次输入的密码不一致。',
     ],
     'forgot' => [
+        'reset_link_info' => '我们会向您的邮箱发送重置链接。',
+        'no_worries' => '别担心！',
         'title' => '忘记密码？',
         'email' => '请输入您的邮箱',
         'send_link' => '发送重置链接',
@@ -46,6 +48,7 @@ return [
         'remember_password' => '还记得密码吗？',
     ],
     'reset' => [
+        'create_new' => '请创建新密码以重新访问您的账户。',
         'title' => '重置密码',
         'email' => '请输入您的邮箱',
         'new_password' => '新密码',

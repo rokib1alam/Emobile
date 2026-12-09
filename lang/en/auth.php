@@ -39,6 +39,8 @@ return [
         'passwords_mismatch' => 'Passwords do not match.',
     ],
     'forgot' => [
+        'reset_link_info' => 'We\'ll send a reset link to your email.',
+        'no_worries' => 'No Worries!',
         'title' => 'Forgot Password?',
         'email' => 'Enter your email',
         'send_link' => 'Send Reset Link',
@@ -46,6 +48,7 @@ return [
         'remember_password' => 'Remember your password?',
     ],
     'reset' => [
+        'create_new' => 'Please create a new password to regain access to your account.',
         'title' => 'Reset Password',
         'email' => 'Enter your email',
         'new_password' => 'New Password',

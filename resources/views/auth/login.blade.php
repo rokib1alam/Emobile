@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login</title>
+    <title>{{ __('auth.login.title') }}</title>
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -27,7 +27,7 @@
         </div>
 
         <div class="text-left-side" style="margin-top: 20px;">
-        <h2>Welcome! <br /><span style="font-size: 30px;">To Our </span> {{$seo->meta_title}}</h2>
+        <h2>{{ __('auth.login.welcome') }} <br /><span style="font-size: 30px;">{{ __('auth.login.to_our') }} </span> {{$seo->meta_title}}</h2>
         <p>{{$seo->	meta_description}}</p>
         </div>
 
@@ -47,14 +47,14 @@
 
         <form method="POST" action="{{ route('login') }}">
           @csrf
-          <h1>Login</h1>
+          <h1>{{ __('auth.login.title') }}</h1>
 
           <!-- Email Input -->
           <div class="input-box">
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder="{{ __('auth.login.email') }}"
               required
               value="{{ old('email') }}"
             />
@@ -68,7 +68,7 @@
             <input
               type="password"
               name="password"
-              placeholder="Password"
+              placeholder="{{ __('auth.login.password') }}"
               required
             />
             @error('password')
@@ -79,15 +79,15 @@
           <!-- Remember Me & Forgot Password -->
           <div class="remember-forgot">
             <label>
-              <input type="checkbox" name="remember" /> Remember me
+              <input type="checkbox" name="remember" /> {{ __('auth.login.remember_me') }}
             </label>
             @if (Route::has('password.request'))
-              <a href="{{ route('password.request') }}">Forgot password?</a>
+              <a href="{{ route('password.request') }}">{{ __('auth.login.forgot_password') }}</a>
             @endif
           </div>
 
           <!-- Submit Button -->
-          <button type="submit" class="btn">Login</button>
+          <button type="submit" class="btn">{{ __('auth.login.login_button') }}</button>
 
           <!-- Social Login -->
           <div class="social-login">
@@ -103,7 +103,7 @@
 
           <!-- Register Link -->
           <div class="register-link">
-            <p>Don't have an account? <a href="{{ route('register') }}">Register here!</a></p>
+            <p>{{ __('auth.login.no_account') }} <a href="{{ route('register') }}">{{ __('auth.login.register_here') }}</a></p>
           </div>
         </form>
       </div>

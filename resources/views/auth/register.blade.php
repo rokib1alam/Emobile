@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Register</title>
+    <title>{{ __('auth.register.title') }}</title>
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -43,7 +43,7 @@
         </div>
 
         <div class="text-left-side" style="margin-top: 20px;">
-            <h2>Join Us! {{$seo->meta_title}} <br /><span>Create Your Account</span></h2>
+            <h2>{{ __('auth.register.join_us') }} {{$seo->meta_title}} <br /><span>{{ __('auth.register.create_account') }}</span></h2>
             <p>{{$seo->	meta_description}}</p>
         </div>
   
@@ -57,14 +57,14 @@
       <div class="right-side">
         <form method="POST" action="{{ route('register') }}" id="register-form">
           @csrf
-          <h1>Register</h1>
+          <h1>{{ __('auth.register.title') }}</h1>
 
           <!-- Full Name -->
           <div class="input-box">
             <input
               type="text"
               name="name"
-              placeholder="Full Name"
+              placeholder="{{ __('auth.register.full_name') }}"
               required
               value="{{ old('name') }}"
             />
@@ -75,7 +75,7 @@
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder="{{ __('auth.register.email') }}"
               required
               value="{{ old('email') }}"
             />
@@ -87,7 +87,7 @@
               type="password"
               id="password"
               name="password"
-              placeholder="Password"
+              placeholder="{{ __('auth.register.password') }}"
               required
             />
             <div id="password-error-container" class="error-container">
@@ -101,7 +101,7 @@
               type="password"
               id="confirm-password"
               name="password_confirmation"
-              placeholder="Confirm Password"
+              placeholder="{{ __('auth.register.confirm_password') }}"
               required
             />
             <div id="confirm-password-error-container" class="error-container">
@@ -109,7 +109,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn">Register</button>
+          <button type="submit" class="btn">{{ __('auth.register.register_button') }}</button>
 
           <!-- Social Login -->
           <div class="social-login">
@@ -124,7 +124,7 @@
 
 
           <div class="register-link">
-            <p>Already have an account? <a href="{{ route('login') }}">Login here!</a></p>
+            <p>{{ __('auth.register.have_account') }} <a href="{{ route('login') }}">{{ __('auth.register.login_here') }}</a></p>
           </div>
         </form>
       </div>
@@ -147,7 +147,7 @@
 
         if (!regex.test(password)) {
           passwordError.textContent =
-            "Password must be at least 8 characters long, include a capital letter, a number, and a special character.";
+            "{{ __('auth.register.password_rules') }}";
           passwordErrorContainer.style.display = "block";
           passwordField.parentElement.classList.add("invalid");
           confirmPasswordContainer.classList.add("gap-added"); // Add gap
@@ -166,7 +166,7 @@
         const confirmPassword = confirmPasswordField.value;
 
         if (password !== confirmPassword) {
-          confirmPasswordError.textContent = "Passwords do not match.";
+          confirmPasswordError.textContent = "{{ __('auth.register.passwords_mismatch') }}";
           confirmPasswordErrorContainer.style.display = "block";
           confirmPasswordField.parentElement.classList.add("invalid");
           return false;

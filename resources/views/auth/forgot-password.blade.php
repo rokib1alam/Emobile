@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Forgot Password</title>
+    <title>{{ __('auth.forgot.title') }}</title>
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -18,8 +18,8 @@
         </div>
 
         <div class="text-left-side">
-          <h2>Forgot Password? <br /><span style="font-size: 30px;">No Worries!</span></h2>
-          <p>We’ll send a reset link to your email.</p>
+          <h2>{{ __('auth.forgot.title') }} <br /><span style="font-size: 30px;">{{ __('auth.forgot.no_worries') }}</span></h2>
+          <p>{{ __('auth.forgot.reset_link_info') }}</p>
         </div>
 
         <div class="social-icons">
@@ -38,14 +38,14 @@
 
         <form method="POST" action="{{ route('password.email') }}">
           @csrf
-          <h1>Forgot Password</h1>
+          <h1>{{ __('auth.forgot.title') }}</h1>
 
           <!-- Email Input -->
           <div class="input-box">
             <input
               type="email"
               name="email"
-              placeholder="Enter your email"
+              placeholder="{{ __('auth.forgot.email') }}"
               required
               value="{{ old('email') }}"
             />
@@ -55,11 +55,11 @@
           </div>
 
           <!-- Submit Button -->
-          <button type="submit" class="btn">Send Reset Link</button>
+          <button type="submit" class="btn">{{ __('auth.forgot.send_link') }}</button>
 
           <!-- Back to Login Link -->
           <div class="register-link">
-            <p>Remember your password? <a href="{{ route('login') }}">Go back to Login</a></p>
+            <p>{{ __('auth.forgot.remember_password') }} <a href="{{ route('login') }}">{{ __('auth.forgot.back_login') }}</a></p>
           </div>
         </form>
       </div>

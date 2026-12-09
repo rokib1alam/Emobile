@@ -39,6 +39,8 @@ return [
         'passwords_mismatch' => 'Les mots de passe ne correspondent pas.',
     ],
     'forgot' => [
+        'reset_link_info' => 'Nous vous enverrons un lien de réinitialisation par e-mail.',
+        'no_worries' => 'Pas de souci !',
         'title' => 'Mot de passe oublié ?',
         'email' => 'Entrez votre e-mail',
         'send_link' => 'Envoyer le lien de réinitialisation',
@@ -46,6 +48,7 @@ return [
         'remember_password' => 'Vous vous souvenez de votre mot de passe ?',
     ],
     'reset' => [
+        'create_new' => 'Veuillez créer un nouveau mot de passe pour retrouver l\'accès à votre compte.',
         'title' => 'Réinitialiser le mot de passe',
         'email' => 'Entrez votre e-mail',
         'new_password' => 'Nouveau mot de passe',
