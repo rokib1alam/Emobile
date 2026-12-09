@@ -47,7 +47,7 @@
                                                             <li>
                                                                 <a class="dropdown-item nav-link nav_item"
                                                                     href="{{ route('slug.handler', $sub->subcategory_slug) }}">
-                                                                    View All {{ $sub->subcategory_name }}
+                                                                    {{ __('site.nav.view_all') }} {{ $sub->subcategory_name }}
                                                                 </a>
                                                             </li>
                                                         @endif
@@ -61,11 +61,11 @@
                         @endforeach
 
                         <li class="dropdown">
-                            <a class="dropdown-toggle nav-link" href="#" data-bs-toggle="dropdown">More</a>
+                            <a class="dropdown-toggle nav-link" href="#" data-bs-toggle="dropdown">{{ __('site.nav.more') }}</a>
                             <div class="dropdown-menu">
                                 <ul>
-                                    <li><a class="dropdown-item nav-link nav_item" href="{{ url('about') }}">About Us</a></li>
-                                    <li><a class="dropdown-item nav-link nav_item" href="{{ url('contact') }}">Contact Us</a></li>
+                                    <li><a class="dropdown-item nav-link nav_item" href="{{ url('about') }}">{{ __('site.nav.about_us') }}</a></li>
+                                    <li><a class="dropdown-item nav-link nav_item" href="{{ url('contact') }}">{{ __('site.nav.contact_us') }}</a></li>
                                 </ul>
                             </div>
                         </li>
@@ -82,7 +82,7 @@
                             <span class="close-search"><i class="ion-ios-close-empty"></i></span>
 
                             <form onsubmit="return redirectSearchURL(event)" autocomplete="off" style="position: relative;">
-                                <input type="text" placeholder="Search" class="form-control" id="search_input">
+                                <input type="text" placeholder="{{ __('site.nav.search') }}" class="form-control" id="search_input">
                                 <button type="submit" class="search_icon">
                                     <i class="ion-ios-search-strong"></i>
                                 </button>
@@ -98,6 +98,7 @@
                     @endphp
                     <li><a href="{{ route('compare.page') }}" class="nav-link"><i class="ti-control-shuffle"></i></a></li>
                     <li><a href="{{ route('wishlist') }}" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
+                    @include('frontend.layouts.language-selector')
                     <li class="dropdown cart_dropdown">
                         <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
                             <i class="linearicons-bag2"></i>
@@ -120,15 +121,15 @@
                                         <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
                                     </li>
                                 @empty
-                                    <li>No items in cart.</li>
+                                    <li>{{ __('site.cart.no_items') }}</li>
                                 @endforelse
                             </ul>
 
                             <div class="cart_footer">
-                                <p id="cart-total" style="text-align: center;"><strong >Subtotal:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
+                                <p id="cart-total" style="text-align: center;"><strong>{{ __('site.cart.subtotal') }}:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
                                 <p class="cart_buttons">
-                                    <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">View Cart</a>
-                                    <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">Checkout</a>
+                                    <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">{{ __('site.cart.view_cart') }}</a>
+                                    <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">{{ __('site.cart.checkout') }}</a>
                                 </p>
                             </div>
                         </div>

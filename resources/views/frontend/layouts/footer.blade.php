@@ -32,7 +32,7 @@
                 
                 <div class="col-lg-2 col-md-4 col-sm-6">
                 	<div class="widget">
-                        <h6 class="widget_title">Useful Links</h6>
+                        <h6 class="widget_title">{{ __('site.footer.useful_links') }}</h6>
                         <ul class="widget_links">
                             @foreach($categories as $category)
                                 <li class="nav-item">
@@ -41,14 +41,14 @@
                                     </a>
                                 </li>
                             @endforeach
-                            <li><a href="{{ route('about') }}">About Us</a></li>
-                            <li><a href="{{ route('contact') }}">Contact</a></li>
+                            <li><a href="{{ route('about') }}">{{ __('site.footer.about_us') }}</a></li>
+                            <li><a href="{{ route('contact') }}">{{ __('site.footer.contact') }}</a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div class="widget">
-                        <h6 class="widget_title">Product Image</h6>
+                        <h6 class="widget_title">{{ __('site.footer.product_image') }}</h6>
                         <ul class="widget_instafeed instafeed_col4">
                             @if(isset($featured) && $featured->count() > 0)
                                 @foreach ($featured as $featur)

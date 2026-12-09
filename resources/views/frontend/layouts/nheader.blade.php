@@ -27,7 +27,7 @@
                                             id="search_category"
                                             name="category">
                                         <option value="">
-                                            All Category
+                                            {{ __('site.nav.all_category') }}
                                         </option>
                                         @foreach($categories as $category)
                                             <option value="{{ route('slug.handler', $category->category_slug) }}">
@@ -40,12 +40,12 @@
                             <input class="form-control"
                                 id="search_input"
                                 name="search"
-                                placeholder="Search Product..."
+                                placeholder="{{ __('site.nav.search_product') }}"
                                 required
                                 type="text">
                             <button type="submit"
                                     class="search_btn3">
-                                Search
+                                {{ __('site.nav.search') }}
                             </button>
                         </div>
                         {{-- SEARCH RESULT --}}
@@ -147,15 +147,15 @@
                                             <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
                                         </li>
                                     @empty
-                                        <li>No items in cart.</li>
+                                        <li>{{ __('site.cart.no_items') }}</li>
                                     @endforelse
                                 </ul>
 
                                 <div class="cart_footer">
-                                    <p id="cart-total" style="text-align: center;"><strong>Subtotal:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
+                                    <p id="cart-total" style="text-align: center;"><strong>{{ __('site.cart.subtotal') }}:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
                                     <p class="cart_buttons">
-                                        <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">View Cart</a>
-                                        <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">Checkout</a>
+                                        <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">{{ __('site.cart.view_cart') }}</a>
+                                        <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">{{ __('site.cart.checkout') }}</a>
                                     </p>
                                 </div>
                             </div>
@@ -187,6 +187,7 @@
                             </a>
                         @endif
                     </li>
+                    @include('frontend.layouts.language-selector')
                 </ul>
 
             </div>
@@ -216,7 +217,7 @@
                                 aria-expanded="false"
                                 aria-controls="navCatContent">
 
-                            <span>All Categories</span>
+                            <span>{{ __('site.nav.all_categories') }}</span>
                             <i class="linearicons-menu"></i>
 
                         </button>
@@ -269,7 +270,7 @@
                                                                         <li>
                                                                             <a class="dropdown-item nav-link nav_item"
                                                                             href="{{ route('slug.handler', $subcategory->subcategory_slug ?? $subcategory->slug) }}">
-                                                                                View All {{ $subcategory->subcategory_name ?? $subcategory->name }}
+                                                                                {{ __('site.nav.view_all') }} {{ $subcategory->subcategory_name ?? $subcategory->name }}
                                                                             </a>
                                                                         </li>
                                                                     @endif
@@ -307,7 +308,7 @@
                                                                 </h4>
                                                                 
                                                                 <a href="{{ $categoryRoute }}" style="font-size: 12px; font-weight: bold; text-decoration: underline; display: inline-block;">
-                                                                    Shop Now
+                                                                    {{ __('site.nav.shop_now') }}
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -323,7 +324,7 @@
                                                                     {{ $category->category_name ?? $category->name }}
                                                                 </h4>
                                                                 <a href="{{ $categoryRoute }}" style="font-size: 12px; font-weight: bold; text-decoration: underline; display: inline-block;">
-                                                                    Shop Now
+                                                                    {{ __('site.nav.shop_now') }}
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -346,7 +347,7 @@
                                                                 </h4>
 
                                                                 <a href="{{ $categoryRoute }}" style="font-size: 12px; font-weight: bold; text-decoration: underline; display: inline-block;">
-                                                                    Shop Now
+                                                                    {{ __('site.nav.shop_now') }}
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -362,7 +363,7 @@
                                                                     {{ $category->category_name ?? $category->name }}
                                                                 </h4>
                                                                 <a href="{{ $categoryRoute }}" style="font-size: 12px; font-weight: bold; text-decoration: underline; display: inline-block;">
-                                                                    Shop Now
+                                                                    {{ __('site.nav.shop_now') }}
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -465,7 +466,7 @@
                                                                                             <a class="dropdown-item nav-link nav_item"
                                                                                             href="{{ route('slug.handler', $subcategory->subcategory_slug) }}">
 
-                                                                                                View All {{ $subcategory->subcategory_name }}
+                                                                                                {{ __('site.nav.view_all') }} {{ $subcategory->subcategory_name }}
 
                                                                                             </a>
 
