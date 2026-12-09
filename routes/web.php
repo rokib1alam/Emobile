@@ -131,8 +131,9 @@ Route::group([], function () {
     };
 
     // Sitemap XML — Google এখান থেকে পড়ে (catch-all slug রাউটের আগে থাকতে হবে)
+    // Content-Type স্পষ্টভাবে application/xml — Google-এর sitemap reader ভুল টাইপ পেলে পড়ে না
     Route::get('/sitemap.xml', function () use ($buildSitemap) {
-        return $buildSitemap()->toResponse(request());
+        return response($buildSitemap()->render(), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     });
 
     // Sitemap ফাইল বানানো (হাতে চালানোর জন্য)
