@@ -4,7 +4,6 @@
    <!-- Meta -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta content="Anil z" name="author">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="{{ $seo->meta_author ?? '' }}">
     <meta name="keywords" content="{{ $seo->meta_keyword ?? '' }}">
@@ -13,7 +12,29 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- SITE TITLE -->
-    <title>{{ $seo->meta_title ?? config('app.name') }}</title>
+    <title>@yield('meta_title', $seo->meta_title ?? config('app.name'))</title>
+    <!-- Canonical + Open Graph (Google/Facebook-এ সুন্দর দেখাবে) -->
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <meta property="og:title" content="@yield('og_title', $seo->meta_title ?? config('app.name'))">
+    <meta property="og:description" content="@yield('og_description', $seo->meta_description ?? '')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    @hasSection('og_image')
+        <meta property="og:image" content="@yield('og_image')">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', $seo->meta_title ?? config('app.name'))">
+    <meta name="twitter:description" content="@yield('og_description', $seo->meta_description ?? '')">
+    <!-- Structured data — Google-কে দোকানটা চেনায় -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{ config('app.name') }}",
+        "url": "{{ url('/') }}"
+    }
+    </script>
     <!-- Google Site Verification -->
     @if(!empty($seo->google_verification))
         <meta name="google-site-verification" content="{{ $seo->google_verification }}" />
