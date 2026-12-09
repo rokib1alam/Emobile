@@ -26,6 +26,12 @@
       .gap-added {
         margin-top: 20px;
       }
+      .social-login { margin-top: 20px; }
+      .social-login-divider { text-align: center; color: #fff; font-size: 13px; margin: 0 0 12px; }
+      .btn-social { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-top: 10px; }
+      .btn-social i { font-size: 20px; }
+      .btn-social .bxl-google { color: #db4437; }
+      .btn-social .bxl-facebook { color: #3b5998; }
     </style>
   </head>
   <body>
@@ -104,6 +110,18 @@
           </div>
 
           <button type="submit" class="btn">Register</button>
+
+          <!-- Social Login -->
+          <div class="social-login">
+            <p class="social-login-divider">{{ __('auth.social.or_continue_with') }}</p>
+            <a href="{{ route('social.redirect', 'google') }}" class="btn btn-social">
+              <i class="bx bxl-google"></i> {{ __('auth.social.google') }}
+            </a>
+            <a href="{{ route('social.redirect', 'facebook') }}" class="btn btn-social">
+              <i class="bx bxl-facebook"></i> {{ __('auth.social.facebook') }}
+            </a>
+          </div>
+
 
           <div class="register-link">
             <p>Already have an account? <a href="{{ route('login') }}">Login here!</a></p>
