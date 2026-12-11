@@ -18,6 +18,12 @@
     }
 @endphp
 
+<style>
+  /* কুইক ভিউ: ছোট আইকন বাটন — পাশাপাশি, ফাঁকা ফাঁকা */
+  .em-action-btns{display:flex !important;flex-wrap:wrap;gap:8px;align-items:center}
+  .em-action-btns .btn.em-icon-btn{width:40px;height:40px;min-width:0;margin:0 !important;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:8px}
+  .em-action-btns .btn.em-icon-btn i{font-size:17px;margin:0 !important}
+</style>
 <div class="modal-content" style="padding: 20px;">
     <div class="row">
         <!-- =========================================
@@ -163,21 +169,6 @@
                         </div>
                     </div>
 
-                    <!-- =====================================
-                        SIZE
-                    ====================================== -->
-                    @if (!empty($size) && is_array($size))
-                        <div class="pr_switch_wrap">
-                            <span class="switch_lable">Size</span>
-                            <div class="product_size_switch">
-                                @foreach ($size as $key => $sizes)
-                                    <span class="{{ $key == 0 ? 'active' : '' }}" data-size="{{ $sizes }}" style="cursor: pointer;">
-                                        {{ $sizes }}
-                                    </span>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
                 </div>
 
                 <hr />
@@ -196,20 +187,20 @@
                     </div>
 
                     <!-- Buy Now Button -->
-                    <div class="cart_btn">
+                    <div class="cart_btn em-action-btns">
                         @if($product->stock_quantity < 1)
                             <button class="btn btn-fill-outline-danger" disabled>
                                 <i class="icon-bag"></i> Stock Out
                             </button>
                         @else
-                            <button type="button" class="btn btn-fill-out add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="var q=this.closest('.cart_extra').querySelector('.qty'); if(q) this.setAttribute('data-qty', q.value||1); var c=document.getElementById('selected-color'); if(c) this.setAttribute('data-color', c.value||''); var sc=document.getElementById('selected-size'); if(sc) this.setAttribute('data-size', sc.value||'');">
-                                <i class="icon-basket-loaded"></i> Add To Cart
+                            <button type="button" class="btn btn-fill-out add-to-cart em-icon-btn" title="কার্টে যোগ করুন" aria-label="কার্টে যোগ করুন" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="var q=this.closest('.cart_extra').querySelector('.qty'); if(q) this.setAttribute('data-qty', q.value||1); var c=document.getElementById('selected-color'); if(c) this.setAttribute('data-color', c.value||'');">
+                                <i class="icon-basket-loaded"></i>
                             </button>
-                            <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="Compare">
-                                <i class="icon-shuffle"></i> Compare
+                            <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out em-icon-btn" title="তুলনা করুন" aria-label="তুলনা করুন">
+                                <i class="icon-shuffle"></i>
                             </a>
-                            <a href="{{ route('checkout', ['product_id' => $product->id]) }}" id="buy_now_btn" class="btn btn-fill-out buy-now-btn" title="Buy Now">
-                                <i class="icon-bag"></i> Buy Now
+                            <a href="{{ route('checkout', ['product_id' => $product->id]) }}" id="buy_now_btn" class="btn btn-fill-out buy-now-btn em-icon-btn" title="এখনই কিনুন" aria-label="এখনই কিনুন">
+                                <i class="icon-bag"></i>
                             </a>
                         @endif
                     </div>
@@ -250,7 +241,6 @@
 
 <!-- Hidden inputs for JS values -->
 <input type="hidden" id="selected-color" value="{{ optional($product->colors->first())->color ?? '' }}">
-<input type="hidden" id="selected-size" value="{{ $size[0] ?? '' }}">
 
 <!-- =========================================
     SCRIPTS & JAVASCRIPT LOGIC
@@ -274,20 +264,11 @@
             }
         });
 
-        // Size Selection
-        $('.product_size_switch span').on('click', function() {
-            var selectedSize = $(this).data('size') || $(this).text().trim();
-            $('#selected-size').val(selectedSize);
-            $('.product_size_switch span').removeClass('active');
-            $(this).addClass('active');
-        });
-
-        // Buy Now Button Click Action (Appending color, size, qty to URL)
+        // Buy Now Button Click Action (Appending color & qty to URL)
         $('#buy_now_btn').on('click', function(e) {
             e.preventDefault();
 
             let color = $('#selected-color').val();
-            let size = $('#selected-size').val();
             let qty = $('#product-qty').val();
             let baseCheckoutUrl = $(this).attr('href');
 
@@ -301,7 +282,7 @@
             }
 
             // Construct final URL with query parameters
-            let finalUrl = `${baseCheckoutUrl}?color=${encodeURIComponent(color || '')}&size=${encodeURIComponent(size || '')}&qty=${qty}`;
+            let finalUrl = `${baseCheckoutUrl}?color=${encodeURIComponent(color || '')}&qty=${qty}`;
             
             window.location.href = finalUrl;
         });

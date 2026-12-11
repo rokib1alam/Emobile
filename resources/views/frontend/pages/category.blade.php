@@ -110,6 +110,12 @@
                                             <i class="icon-magnifier-add"></i>
                                         </a>
                                     </li>
+                                    {{-- Buy Now (icon) --}}
+                                    <li>
+                                        <a href="{{ route('checkout', ['product_id' => $featur->id, 'qty' => 1]) }}" title="Buy Now">
+                                            <i class="icon-bag"></i>
+                                        </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -139,7 +145,7 @@
                                 <p>{{ Str::limit($featur->short_description ?? 'No description available', 100) }}</p>
                             </div>
 
-                            {{-- Add to Cart + Buy Now Buttons --}}
+                            {{-- Add to Cart Button --}}
                             <div class="d-flex gap-2 mt-3">
                                 <button class="btn btn-fill-out btn-radius add-to-cart flex-fill"
                                     data-id="{{ $featur->id }}"
@@ -147,9 +153,6 @@
                                     data-qty="1">
                                     <i class="icon-basket-loaded me-1"></i> Add To Cart
                                 </button>
-                                <a href="{{ route('checkout', ['product_id' => $featur->id, 'qty' => 1]) }}" class="btn btn-fill-out btn-radius flex-fill">
-                                    <i class="icon-bag me-1"></i> Buy Now
-                                </a>
                             </div>
 
                         </div>

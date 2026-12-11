@@ -60,10 +60,9 @@ $(document).ready(function() {
         e.preventDefault();
 
         let color = $('#product-color').val();
-        let size = $('#product-size').val();
 
-        if (!color || !size) {
-            toastr.warning('Please select color and size.');
+        if (!color) {
+            toastr.warning('Please select color.');
             return false;
         }
 
@@ -170,6 +169,7 @@ $(document).ready(function() {
         e.preventDefault();
 
         var button = $(this);
+        var originalHtml = button.html();
         var id = button.data('id');
         var price = button.data('price');
         var color = button.data('color');
@@ -198,7 +198,8 @@ $(document).ready(function() {
                 toastr.error('Something went wrong!');
             },
             complete: function () {
-                button.prop('disabled', false).html('<i class="icon-basket-loaded"></i> Add To Cart');
+                // আগের লেখা/আইকন ফিরিয়ে দাও — আইকন বাটন আইকনই থাকবে
+                button.prop('disabled', false).html(originalHtml);
             }
         });
     });
@@ -243,12 +244,6 @@ $(document).ready(function() {
         $('#product-color').val($(this).data('color'));
     });
 
-    // Size select
-    $(document).on('click', '.product_size_switch span', function () {
-        $('.product_size_switch span').removeClass('active');
-        $(this).addClass('active');
-        $('#product-size').val($(this).text());
-    });
 </script>
 
 

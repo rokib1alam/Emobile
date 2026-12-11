@@ -27,8 +27,7 @@
 <link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/slick-theme.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 <!-- Style CSS -->
-<link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/style.css">
-<link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/style.css">
+<link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/style.css?v=2">
 <link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/custom.css">
 <link rel="stylesheet" href="{{asset('/')}}frontend/assets/css/responsive.css">
 

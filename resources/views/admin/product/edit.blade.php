@@ -460,29 +460,6 @@
                                 </div>
 
 
-                                <!-- Size -->
-                                <div class="col-md-6">
-
-                                    <div class="form-group">
-
-                                        <label class="form-label">
-                                            Size
-                                        </label>
-
-                                        <input
-                                            id="size"
-                                            type="text"
-                                            name="size"
-                                            value="{{ $product->size }}"
-                                            class="form-control"
-                                            data-role="tagsinput"
-                                        >
-
-                                    </div>
-
-                                </div>
-
-
                                 <!-- Description -->
                                 <div class="col-md-12">
 

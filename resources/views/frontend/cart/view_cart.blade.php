@@ -43,7 +43,6 @@
                                     <th class="product-name">{{ __('site.cart.product') }}</th>
                                     <th class="product-price">{{ __('site.cart.price') }}</th>
                                     <th class="product-color">{{ __('site.cart.color') }}</th>
-                                    <th class="product-size">{{ __('site.cart.size') }}</th>
                                     <th class="product-quantity">{{ __('site.cart.quantity') }}</th>
                                     <th class="product-subtotal">{{ __('site.cart.total') }}</th>
                                     <th class="product-remove">{{ __('site.cart.remove') }}</th>
@@ -54,7 +53,7 @@
 
                                 @if($products->isEmpty())
                                     <tr>
-                                        <td colspan="8" class="text-center">{{ __('site.cart.empty') }}</td>
+                                        <td colspan="7" class="text-center">{{ __('site.cart.empty') }}</td>
                                     </tr>
                                 @else
                                     @foreach($products as $key => $product)
@@ -91,31 +90,6 @@
                                                     <span>N/A</span>
                                                 @endif
                                             </td>
-
-                                            <td class="product-size" data-title="Size">
-                                                @php
-                                                    $dbProduct = $product->db_product ?? null;
-                                                    $dbSizes = [];
-                                                    if ($dbProduct && !empty($dbProduct->size)) {
-                                                        $dbSizes = explode(',', $dbProduct->size);
-                                                        $dbSizes = array_filter(array_map('trim', $dbSizes));
-                                                    }
-                                                    $selectedSize = $product->options->size ?? '';
-                                                @endphp
-
-                                                @if(count($dbSizes) > 0)
-                                                    <select style="min-width: 60px; background-color: white; height: 38px; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px;">
-                                                        @foreach ($dbSizes as $size)
-                                                            <option value="{{ $size }}" {{ $size == $selectedSize ? 'selected' : '' }}>
-                                                                {{ strtoupper($size) }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                @else
-                                                    <span>N/A</span>
-                                                @endif
-                                            </td>
-
 
                                             <td class="product-quantity" data-title="Quantity">
                                                 <div class="quantity">

@@ -165,7 +165,7 @@
                                                                 <!-- Buy Now Action -->
                                                                 <li>
                                                                     <a href="{{ route('checkout', ['product_id' => $featur->id]) }}" class="buy-now-btn" title="{{ __('site.product.buy_now') }}">
-                                                                        <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
+                                                                        <i class="icon-bag"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Quick View Action -->
@@ -245,7 +245,7 @@
                                                                 
                                                                 <li>
                                                                     <a href="{{ route('checkout', ['product_id' => $product->id]) }}" class="buy-now-btn" title="{{ __('site.product.buy_now') }}">
-                                                                        <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
+                                                                        <i class="icon-bag"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Quick View Action -->
@@ -793,8 +793,8 @@
                                                                 </a>
                                                             </li>
                                                             <li class="buy-now-item">
-                                                                <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now">
-                                                                    <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
+                                                                <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now" title="{{ __('site.product.buy_now') }}">
+                                                                    <i class="icon-bag"></i>
                                                                 </a>
                                                             </li>
                                                             
@@ -910,8 +910,8 @@
                                                                 </a>
                                                             </li>
                                                             <li class="buy-now-item">
-                                                                <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now">
-                                                                    <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
+                                                                <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now" title="{{ __('site.product.buy_now') }}">
+                                                                    <i class="icon-bag"></i>
                                                                 </a>
                                                             </li>
                                                             

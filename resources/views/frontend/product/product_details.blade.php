@@ -167,19 +167,6 @@
                 </div>
               </div>
 
-              <!-- SIZE -->
-              @if (!empty($size) && is_array($size)) 
-                <div class="pr_switch_wrap">
-                  <span class="switch_lable">{{ __('site.product.size') }}</span>
-                  <div class="product_size_switch"> 
-                    @foreach ($size as $key => $sizes) 
-                      <span class="{{ $key == 0 ? 'active' : '' }}" data-size="{{ $sizes }}" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; margin-right: 5px; display: inline-block;">
-                        {{ $sizes }}
-                      </span> 
-                    @endforeach 
-                  </div>
-                </div> 
-              @endif
             </div>
 
             <hr />
@@ -195,27 +182,26 @@
                   </div>
                 </div>
 
-                <!-- Hidden Fields for Color, Size & Product ID -->
+                <!-- Hidden Fields for Color & Product ID -->
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                 <input type="hidden" name="color" value="{{ optional($product->colors->first())->color ?? '' }}" id="product-color">
-                <input type="hidden" name="size" value="{{ is_array($size) && count($size) > 0 ? $size[0] : '' }}" id="product-size">
 
-                <div class="cart_btn"> 
-                  @if($product->stock_quantity < 1) 
+                <div class="cart_btn em-action-btns">
+                  @if($product->stock_quantity < 1)
                     <button class="btn btn-fill-outline-danger" disabled>
                       <i class="icon-bag"></i> {{ __('site.product.stock_out') }}
-                    </button> 
-                  @else 
-                    <button type="button" class="btn btn-fill-out add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : ''); this.setAttribute('data-size', document.getElementById('product-size') ? document.getElementById('product-size').value : '');">
-                      <i class="icon-basket-loaded"></i> {{ __('site.product.add_to_cart') }}
                     </button>
-                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out" title="{{ __('site.product.compare') }}">
-                      <i class="icon-shuffle"></i> Compare
+                  @else
+                    <button type="button" class="btn btn-fill-out add-to-cart em-icon-btn" title="কার্টে যোগ করুন" aria-label="কার্টে যোগ করুন" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
+                      <i class="icon-basket-loaded"></i>
+                    </button>
+                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out em-icon-btn" title="তুলনা করুন" aria-label="তুলনা করুন">
+                      <i class="icon-shuffle"></i>
                     </a>
-                    <button class="btn btn-fill-out buy-now-btn" type="submit" id="buy_now_btn">
-                      <i class="icon-bag"></i> {{ __('site.product.buy_now') }}
-                    </button> 
-                  @endif 
+                    <button class="btn btn-fill-out buy-now-btn em-icon-btn" type="submit" id="buy_now_btn" title="এখনই কিনুন" aria-label="এখনই কিনুন">
+                      <i class="icon-bag"></i>
+                    </button>
+                  @endif
                 </div>
               </div>
             </form>
@@ -272,6 +258,10 @@
             <div class="tab-content shop_info_tab">
               <style>
                 #Description p { text-align: justify; }
+                /* সিঙ্গেল পেজ: ছোট আইকন বাটন — পাশাপাশি, ফাঁকা ফাঁকা */
+                .em-action-btns{display:flex !important;flex-wrap:wrap;gap:8px;align-items:center}
+                .em-action-btns .btn.em-icon-btn{width:40px;height:40px;min-width:0;margin:0 !important;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:8px}
+                .em-action-btns .btn.em-icon-btn i{font-size:17px;margin:0 !important}
               </style>
               <div class="tab-pane fade show active" id="Description" role="tabpanel" aria-labelledby="Description-tab">
                 <p>{!! $product->description !!}</p>
@@ -298,12 +288,6 @@
                       @endif
                     </td>
                   </tr> 
-                  @if (!empty($product->size)) 
-                    <tr>
-                      <td>Size:</td>
-                      <td>{{ $product->size }}</td>
-                    </tr> 
-                  @endif
                 </table>
               </div>
             </div>
@@ -327,7 +311,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 <!-- =====================================
-    COLOR, SIZE & GALLERY SCRIPT
+    COLOR & GALLERY SCRIPT
 ====================================== -->
 <script>
   $(document).ready(function() {
@@ -393,14 +377,6 @@
                   { breakpoint: 480, settings: { slidesToShow: 2 } }
               ]
           });
-      });
-
-      // Size Selection Handler
-      $('.product_size_switch span').on('click', function() {
-          let selectedSize = $(this).data('size') || $(this).text().trim();
-          $('#product-size').val(selectedSize);
-          $('.product_size_switch span').removeClass('active');
-          $(this).addClass('active');
       });
 
       // Gallery Image Click

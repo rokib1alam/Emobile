@@ -73,6 +73,8 @@
     .whatsapp-float-btn {
         background-color: #25d366 !important;
         color: #ffffff !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
         height: 50px !important;
         border-radius: 50px !important;
         text-decoration: none !important;
@@ -106,15 +108,17 @@
         transition: all 0.3s ease !important;
     }
 
-    /* Desktop View: Mouse hover korle text beriye ashbe */
+    /* Desktop View: hover korle bam theke dane slot-er moto khulbe — dui side round, majhkhane lomba, lekha purota dekhabe */
     @media (min-width: 769px) {
         .whatsapp-float-btn:hover {
             background-color: #20ba5a !important;
+            max-width: 280px !important;
         }
         .whatsapp-float-btn:hover .whatsapp-text {
             opacity: 1 !important;
-            max-width: 150px !important;
+            max-width: 200px !important;
             visibility: visible !important;
+            padding-right: 20px !important;
         }
     }
 
@@ -126,6 +130,24 @@
         }
         .whatsapp-text {
             display: none !important;
+        }
+    }
+
+    /* ডেস্কটপে নিচের মোবাইল আইকন বার (ফোন/হোম/মেসেঞ্জার/কার্ট) লুকানো — এই নিয়ম পেজের সাথেই আসে, style.css ফাইলের ক্যাশ আটকে থাকলেও কাজ করবে */
+    @media (min-width: 769px) {
+        .mobile-bottom-nav {
+            display: none !important;
+        }
+    }
+
+    /* মোবাইলে প্রোডাক্ট কার্ডের হোভার আইকন (Compare/Quick View/Buy) সবসময় দেখাবে */
+    @media (max-width: 767px) {
+        .product_action_box li {
+            opacity: 1 !important;
+            -webkit-transform: translate(0, 0) !important;
+            -ms-transform: translate(0, 0) !important;
+            -o-transform: translate(0, 0) !important;
+            transform: translate(0, 0) !important;
         }
     }
 </style>

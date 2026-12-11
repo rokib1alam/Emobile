@@ -172,12 +172,6 @@
                                             <input id="color" type="text" name="color" value="{{old('color')}}" class="form-control" data-role="tagsinput">
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Size</label>
-                                            <input id="size" type="text" name="size" value="{{old('size')}}" class="form-control" data-role="tagsinput">
-                                        </div>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-12">
