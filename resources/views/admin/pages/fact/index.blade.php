@@ -137,7 +137,7 @@
                 `
             },
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'icon_class', name: 'icon_class' },
                 { data: 'count_number', name: 'count_number' },
                 { data: 'title', name: 'title' },

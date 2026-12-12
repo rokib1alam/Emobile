@@ -123,7 +123,7 @@ $(function () {
         serverSide: true,
         ajax: "{{ route('about.index') }}",
         columns: [
-            { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'heading', name: 'heading' },
             { data: 'subheading', name: 'subheading' },
             { data: 'image', name: 'image' },

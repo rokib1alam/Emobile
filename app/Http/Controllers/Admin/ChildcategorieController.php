@@ -33,10 +33,10 @@ class ChildcategorieController extends BaseController
             return DataTables::of($childcategories)
             ->addIndexColumn()
             ->addColumn('subcategory_name', function ($row) {
-                return $row->subcategory->subcategory_name;
+                return $row->subcategory->subcategory_name ?? '';
             })
             ->addColumn('category_name', function ($row) {
-                return $row->subcategory->category->category_name;
+                return $row->subcategory->category->category_name ?? '';
             })
             ->addColumn('action', function ($row) {
                     $actionBtn = '';

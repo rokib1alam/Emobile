@@ -128,7 +128,7 @@
             serverSide: true,
             ajax: "{{ route('brand.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'brand_name', name: 'brand_name' },
                 { data: 'brand_slug', name: 'brand_slug' },
                 { data: 'brand_logo', name: 'brand_logo' },

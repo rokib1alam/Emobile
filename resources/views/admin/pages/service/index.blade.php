@@ -140,7 +140,7 @@
                     </div>`
             },
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'title', name: 'title' },
                 { data: 'description', name: 'description' },
                 { data: 'image', name: 'image', orderable: false, searchable: false },

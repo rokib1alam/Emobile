@@ -125,7 +125,7 @@
             serverSide: true,
             ajax: "{{ route('feature.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'title', name: 'title' },
                 { data: 'description', name: 'description' },
                 { data: 'icon_class', name: 'icon_class' },

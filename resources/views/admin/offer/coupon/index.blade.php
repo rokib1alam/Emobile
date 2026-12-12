@@ -141,7 +141,7 @@
             serverSide: true,
             ajax: "{{ route('coupon.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'coupon_code', name: 'coupon_code' },
                 { data: 'coupon_amount', name: 'coupon_amount' },
                 { data: 'valid_date', name: 'valid_date' },

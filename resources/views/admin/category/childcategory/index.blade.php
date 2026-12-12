@@ -124,7 +124,7 @@
             serverSide: true,
             ajax: "{{ route('childcategory.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'childcategory_name', name: 'childcategory_name' },
                 { data: 'category_name', name: 'category_name' },
                 { data: 'subcategory_name', name: 'subcategory_name' },

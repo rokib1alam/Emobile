@@ -135,7 +135,7 @@
             }
           },
           columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'thumbnail', name: 'thumbnail' },
                 { data: 'product_name', name: 'product_name' },
                 { data: 'product_code', name: 'product_code' },

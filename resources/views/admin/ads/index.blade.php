@@ -146,7 +146,7 @@
             serverSide: true,
             ajax: "{{ route('ads.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'category_name', name: 'category.name' },
                 { data: 'title', name: 'title' },
                 { data: 'discount_text', name: 'discount_text' },

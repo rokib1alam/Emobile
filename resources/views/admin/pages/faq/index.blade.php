@@ -131,7 +131,7 @@
                 `
             },
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'question', name: 'question' },
                 { data: 'answer', name: 'answer' },
                 { data: 'action', name: 'action', orderable: false, searchable: false }

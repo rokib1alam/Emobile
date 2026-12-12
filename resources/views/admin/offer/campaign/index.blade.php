@@ -146,7 +146,7 @@
             serverSide: true,
             ajax: "{{ route('campaing.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'start_date', name: 'start_date' },
                 { data: 'title', name: 'title' },
                 // { data: 'image', name: 'image', render:function(data, type, full,meta){

@@ -120,7 +120,7 @@
             serverSide: true,
             ajax: "{{ route('warehouse.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'warehouse_name', name: 'warehouse_name' },
                 { data: 'warehouse_address', name: 'warehouse_address' },
                 { data: 'warehouse_phone', name: 'warehouse_phone' },

@@ -130,7 +130,7 @@
             serverSide: true,
             ajax: "{{ route('pickuppoint.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'pickup_point_name', name: 'pickup_point_name' },
                 { data: 'pickup_point_address', name: 'pickup_point_address' },
                 { data: 'pickup_point_phone', name: 'pickup_point_phone' },

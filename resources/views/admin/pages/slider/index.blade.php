@@ -129,7 +129,7 @@
             serverSide: true,
             ajax: "{{ route('slider.index') }}",
             columns: [
-                { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'heading_text', name: 'heading_text' },
                 { data: 'caption_text', name: 'caption_text' },
                 { data: 'image_url', name: 'image_url'},
