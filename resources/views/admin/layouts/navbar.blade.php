@@ -201,7 +201,7 @@
                         class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
                         role="button" aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
                         <img
-                            src="{{ asset(Auth::user()->image) }}"
+                            src="{{ Auth::user()->image ? asset(Auth::user()->image) : asset('assets/images/default-avatar.png') }}"
                             alt="user-image"
                             class="user-avtar rounded-circle"
                         />
@@ -217,7 +217,7 @@
                                     <li class="list-group-item">
                                         <div class="d-flex align-items-center">
                                             <div class="flex-shrink-0">
-                                                <img src="{{ asset(Auth::user()->image) }}"alt="user-image" class="wid-50 rounded-circle">
+                                                <img src="{{ Auth::user()->image ? asset(Auth::user()->image) : asset('assets/images/default-avatar.png') }}"alt="user-image" class="wid-50 rounded-circle">
                                             </div>
                                             <div class="flex-grow-1 mx-3">
                                                 <h5 class="mb-0">{{Auth::user()->name}}</h5><a class="link-primary"

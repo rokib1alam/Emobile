@@ -14,7 +14,7 @@
                 <div class="nav-user-image">
                     <a data-bs-toggle="collapse" href="#navuserlink">
                         <img
-                            src="{{ asset(Auth::user()->image) }}"
+                            src="{{ Auth::user()->image ? asset(Auth::user()->image) : asset('assets/images/default-avatar.png') }}"
                             alt="user-image"
                             class="user-avtar rounded-circle"
                         />

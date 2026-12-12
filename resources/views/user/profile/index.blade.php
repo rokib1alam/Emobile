@@ -89,7 +89,7 @@
     <div class="sidebar-widget author-widget2">
         <div class="author-box clearfix">
             <div class="image-wrapper">
-                <img src="{{ asset($user->user_image) }}"
+                <img src="{{ $user->user_image ? asset($user->user_image) : asset('assets/images/default-avatar.png') }}"
                 alt="{{ $user->name ?? 'User Image' }}"
                 class="author__img">
 

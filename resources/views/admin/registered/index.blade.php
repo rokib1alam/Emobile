@@ -55,7 +55,7 @@
                                             <td>{{ $admin->mobile_number }}</td>
                                             <td>{{ ucfirst($admin->gender) }}</td>
                                             <td>
-                                                <img src="{{ asset($admin->image) }}" alt="profile" width="40" height="40" class="rounded-circle">
+                                                <img src="{{ $admin->image ? asset($admin->image) : asset('assets/images/default-avatar.png') }}" alt="profile" width="40" height="40" class="rounded-circle">
                                             </td>
                                             <td>
                                                 @if ($admin->is_approved === 1)

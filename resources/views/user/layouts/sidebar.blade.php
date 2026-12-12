@@ -8,7 +8,7 @@
                 <img src="{{ asset( Auth::user()->user_image) }}" alt="{{ Auth::user()->name }}" class="img-fluid profile-img">
             @else
                 <!-- Optional: You can add a default image here if there's no profile image -->
-                <img src="{{ asset('users/assets/images/default-profile.png') }}" alt="Default Profile" class="img-fluid profile-img">
+                <img src="{{ asset('assets/images/default-avatar.png') }}" alt="Default Profile" class="img-fluid profile-img">
             @endif
         </div>
 

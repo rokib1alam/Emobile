@@ -25,7 +25,7 @@
                 <div class="col-lg-4">
                     <div class="card text-center shadow-sm">
                         <div class="card-body">
-                            <img src="{{ asset($admin->image) }}" class="rounded-circle mb-3" width="120" height="120" alt="Admin Image">
+                            <img src="{{ $admin->image ? asset($admin->image) : asset('assets/images/default-avatar.png') }}" class="rounded-circle mb-3" width="120" height="120" alt="Admin Image">
                             <h4 class="card-title mb-0">{{ $admin->name }}</h4>
                             <small class="text-muted">{{ $admin->email }}</small>
                         </div>
