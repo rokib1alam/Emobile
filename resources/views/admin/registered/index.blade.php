@@ -41,8 +41,6 @@
                                         <th>Email</th>
                                         <th>Mobile</th>
                                         <th>Gender</th>
-                                        <th>Profession</th>
-                                        <th>Location</th>
                                         <th>Image</th>
                                         <th>Status</th>
                                         <th>Action</th>
@@ -56,8 +54,6 @@
                                             <td>{{ $admin->email }}</td>
                                             <td>{{ $admin->mobile_number }}</td>
                                             <td>{{ ucfirst($admin->gender) }}</td>
-                                            <td>{{ $admin->profession_type }}</td>
-                                            <td>{{ $admin->division ?? '' }}, {{ $admin->district ?? '' }}, {{ $admin->upazila ?? '' }}</td>
                                             <td>
                                                 <img src="{{ asset($admin->image) }}" alt="profile" width="40" height="40" class="rounded-circle">
                                             </td>
@@ -102,8 +98,6 @@
                                         <th>Email</th>
                                         <th>Mobile</th>
                                         <th>Gender</th>
-                                        <th>Profession</th>
-                                        <th>Location</th>
                                         <th>Image</th>
                                         <th>Status</th>
                                         <th>Action</th>

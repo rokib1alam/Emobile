@@ -25,10 +25,6 @@ class Admin extends Authenticatable
         'gender',
         'religion',
         'blood_group',
-        'profession_type',
-        'division',
-        'district',
-        'upazila',
         'image', // changed from profile_picture to image
         'is_approved', // Admin is not approved by default
     ];
@@ -82,10 +78,6 @@ class Admin extends Authenticatable
             'gender' => $request->gender,
             'religion' => $request->religion,
             'blood_group' => $request->blood_group,
-            'profession_type' => $request->profession_type,
-            'division' => $request->division,
-            'district' => $request->district,
-            'upazila' => $request->upazila,
             'image' => $imageUrl,
             'is_approved' => null,  // You can directly set 'is_approved' here if needed
         ]);
@@ -111,10 +103,6 @@ class Admin extends Authenticatable
             'gender' => $request->gender,
             'religion' => $request->religion,
             'blood_group' => $request->blood_group,
-            'profession_type' => $request->profession_type,
-            'division' => $request->division,
-            'district' => $request->district,
-            'upazila' => $request->upazila,
         ]);
 
         // is_approved শুধু তখনই বদলাবে যখন ফর্মে সেটা পাঠানো হয়েছে —

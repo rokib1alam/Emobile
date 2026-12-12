@@ -90,40 +90,9 @@
             </select>
           </div>
 
-          <!-- Profession -->
-          <div class="input">
-            <select name="profession_type" required>
-              <option value="">Select Profession Type</option>
-              <option value="electrician">Electrician</option>
-              <option value="plumber">Plumber</option>
-              <option value="tiles_worker">Tiles Worker</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
         </div>
 
-        <div class="two-column">
-          <!-- Division -->
-          <div class="input">
-            <select id="division" name="division" required>
-              <option value="">Select Division</option>
-            </select>
-          </div>
 
-          <!-- District -->
-          <div class="input">
-            <select id="district" name="district" required>
-              <option value="">Select District</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Upazila -->
-        <div class="input">
-          <select id="upazila" name="upazila" required>
-            <option value="">Select Upazila</option>
-          </select>
-        </div>
 
         <!-- Submit Button -->
         <button type="submit" class="btn">Register</button>
@@ -209,6 +178,5 @@
       }
     });
   </script>
-  <script src="{{ asset('/') }}frontend/assets/js/script.js"></script>
 </body>
 </html>

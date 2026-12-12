@@ -54,10 +54,6 @@ class RegisteredAdminController extends Controller
             'gender' => 'nullable|string|max:10',
             'religion' => 'nullable|string|max:255',
             'blood_group' => 'nullable|string|max:10',
-            'profession_type' => 'nullable|string|max:255',
-            'division' => 'nullable|string|max:255',
-            'district' => 'nullable|string|max:255',
-            'upazila' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 

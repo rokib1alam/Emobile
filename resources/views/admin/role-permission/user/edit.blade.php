@@ -37,7 +37,6 @@
               <div class="row">
                 @php
                   $bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-                  $professions = ['electrician' => 'Electrician', 'plumber' => 'Plumber', 'tiles_worker' => 'Tiles Worker', 'other' => 'Other'];
                   $religions = ['islam' => 'Islam', 'hinduism' => 'Hinduism', 'christianity' => 'Christianity', 'buddhism' => 'Buddhism', 'other' => 'Other'];
                 @endphp
 
@@ -92,43 +91,6 @@
                   </select>
                 </div>
 
-                <!-- Profession -->
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">Profession</label>
-                  <select name="profession_type" class="form-select">
-                    <option value="">Select Profession</option>
-                    @foreach ($professions as $key => $label)
-                      <option value="{{ $key }}" {{ $user->profession_type == $key ? 'selected' : '' }}>{{ $label }}</option>
-                    @endforeach
-                  </select>
-                </div>
-
-                <!-- Division -->
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">Division</label>
-                  <select name="division" id="division" class="form-select">
-                    <option value="">Select Division</option>
-                    <!-- Dynamic options via JS -->
-                  </select>
-                </div>
-
-                <!-- District -->
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">District</label>
-                  <select name="district" id="district" class="form-select">
-                    <option value="">Select District</option>
-                    <!-- Dynamic options via JS -->
-                  </select>
-                </div>
-
-                <!-- Upazila -->
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">Upazila</label>
-                  <select name="upazila" id="upazila" class="form-select">
-                    <option value="">Select Upazila</option>
-                    <!-- Dynamic options via JS -->
-                  </select>
-                </div>
 
                 <!-- Roles -->
                 <div class="col-md-6 mb-3">
@@ -179,5 +141,4 @@
 
   </div>
 </div>
-<script src="{{ asset('/') }}frontend/assets/js/script.js"></script>
 @endsection

@@ -62,36 +62,10 @@
                                     <th>Blood Group</th>
                                     <td>{{ $admin->blood_group ?? 'N/A' }}</td>
                                 </tr>
-                                <tr>
-                                    <th>Profession</th>
-                                    <td>{{ $admin->profession ?? 'N/A' }}</td>
-                                </tr>
                             </table>
                         </div>
                     </div>
 
-                    {{-- Address Info --}}
-                    <div class="card mb-3 shadow-sm">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> Address</h5>
-                        </div>
-                        <div class="card-body p-0">
-                            <table class="table table-borderless mb-0">
-                                <tr>
-                                    <th width="30%">Division</th>
-                                    <td>{{ $admin->division->name ?? 'N/A' }}</td>
-                                </tr>
-                                <tr>
-                                    <th>District</th>
-                                    <td>{{ $admin->district->name ?? 'N/A' }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Upazila</th>
-                                    <td>{{ $admin->upazila->name ?? 'N/A' }}</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
 
                 </div>
             </div>
