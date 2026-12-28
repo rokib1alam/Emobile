@@ -134,3 +134,28 @@
         </div>
     </div>
 </footer>
+{{-- Visitor log + AdSense slot (hidden until an ad fills) --}}
+@php
+try {
+    if (request()->isMethod('get') && !request()->is('admin*')) {
+        $logFile = storage_path('app/visitor-log.jsonl');
+        if (file_exists($logFile) && filesize($logFile) > 5242880) { @rename($logFile, $logFile . '.old'); }
+        $row = json_encode(['ip' => request()->ip(), 'page' => request()->path() === '/' ? '/' : '/' . request()->path(), 'date' => now('Asia/Dhaka')->toIso8601String()]);
+        @file_put_contents($logFile, $row . PHP_EOL, FILE_APPEND | LOCK_EX);
+    }
+} catch (\Throwable $e) {}
+$adCode = (string) (\App\Models\Setting::first()->google_adsense ?? '');
+$adClient = null; $adSlot = null;
+if (preg_match('/ca-pub-[0-9]+/', $adCode, $m)) { $adClient = $m[0]; }
+if (preg_match('/data-ad-slot=["\']([0-9]+)["\']/', $adCode, $m)) { $adSlot = $m[1]; }
+@endphp
+@if($adClient)
+<div id="rymos-ad-slot" style="display:none;text-align:center;padding:8px 0;overflow:hidden">
+<ins class="adsbygoogle" style="display:block" data-ad-client="{{ $adClient }}" @if($adSlot) data-ad-slot="{{ $adSlot }}" @endif data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<script>
+(function(){try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+var box=document.getElementById('rymos-ad-slot');if(!box)return;var ins=box.querySelector('ins');var n=0;
+var t=setInterval(function(){n++;if(ins&&(ins.getAttribute('data-ad-status')==='filled'||ins.querySelector('iframe'))){box.style.display='block';clearInterval(t);}else if(n>=10){clearInterval(t);}},1000);})();
+</script>
+@endif
