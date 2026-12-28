@@ -159,3 +159,26 @@ var box=document.getElementById('rymos-ad-slot');if(!box)return;var ins=box.quer
 var t=setInterval(function(){n++;if(ins&&(ins.getAttribute('data-ad-status')==='filled'||ins.querySelector('iframe'))){box.style.display='block';clearInterval(t);}else if(n>=10){clearInterval(t);}},1000);})();
 </script>
 @endif
+
+{{-- Product structured data (JSON-LD) --}}
+@if(isset($product) && $product instanceof \App\Models\Product)
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $product->product_name,
+    'image' => $product->product_thumbnail ? [asset($product->product_thumbnail)] : [],
+    'description' => \Illuminate\Support\Str::limit(strip_tags((string) ($product->meta_description ?? $product->short_description ?? '')), 300),
+    'sku' => (string) ($product->product_code ?? $product->id),
+    'brand' => ['@type' => 'Brand', 'name' => optional($product->brand)->name ?? 'Rymos'],
+    'offers' => [
+        '@type' => 'Offer',
+        'url' => url()->current(),
+        'priceCurrency' => 'BDT',
+        'price' => (string) ($product->discount_price ?? $product->selling_price),
+        'availability' => ($product->stock_quantity > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        'itemCondition' => 'https://schema.org/NewCondition',
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endif
