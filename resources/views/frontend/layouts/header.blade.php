@@ -132,7 +132,6 @@
                                 @else
                                     <i class="linearicons-user" style="font-size: 20px; margin-right: 6px;"></i>
                                 @endif
-                                <span style="font-size: 14px;">{{ Str::limit(Auth::user()->name, 12) }}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>

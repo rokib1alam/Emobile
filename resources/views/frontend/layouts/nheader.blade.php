@@ -104,7 +104,6 @@
                         @if(Auth::guard('admin')->check())
                             <a href="{{ url('/admin/dashboard') }}" class="nav-link">
                                 <i class="linearicons-user"></i>
-                                <span style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;">{{ Auth::guard('admin')->user()->name }}</span>
                             </a>
                         @elseif(Auth::check())
                             <a href="{{ route('dashboard') }}" class="nav-link">
@@ -115,7 +114,6 @@
                                 @else
                                     <i class="linearicons-user"></i>
                                 @endif
-                                <span style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;">{{ Auth::user()->name }}</span>
                             </a>
                         @else
                             <a href="{{ route('login') }}" class="nav-link">
