@@ -261,6 +261,8 @@
                 .em-big-btn{font-size:17px;font-weight:700;padding:14px 28px;border-radius:8px;letter-spacing:.5px}
                 .em-add-cart{background:#111 !important;border-color:#111 !important;color:#fff !important}
                 .em-order-now{background:#e51b23 !important;border-color:#e51b23 !important;color:#fff !important}
+                /* মূল দুটো button-এর hover-এ background black, লেখা সাদা */
+                .em-action-btns .em-add-cart:hover,.em-action-btns .em-order-now:hover{background:#000 !important;border-color:#000 !important;color:#fff !important}
                 /* Mobile sticky ADD TO CART / ORDER NOW bar (bottom nav-এর উপরে) */
                 .em-sticky-bar{display:none}
                 @media (max-width:767px){
