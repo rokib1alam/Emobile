@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
-use App\Models\Pickup;
 use App\Models\Product;
 use App\Models\ProductColor;
 use App\Models\Subcategory;
@@ -365,16 +364,12 @@ class ProductController extends BaseController
         $brands =
             Brand::all();
 
-        $pickuppoints =
-            Pickup::all();
-
 
         return view(
             'admin.product.create',
             compact(
                 'categories',
                 'brands',
-                'pickuppoints',
                 'subcategories',
             )
         );
@@ -529,9 +524,6 @@ class ProductController extends BaseController
         $brands =
             Brand::all();
 
-        $pickuppoints =
-            Pickup::all();
-
 
         /*
         |--------------------------------------------------------------------------
@@ -547,7 +539,6 @@ class ProductController extends BaseController
                 'product',
                 'categories',
                 'brands',
-                'pickuppoints',
                 'subcategories',
             )
         );

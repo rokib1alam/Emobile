@@ -133,15 +133,18 @@ class Product extends Model
 
         /*
         |--------------------------------------------------------------------------
-        | Brand & Pickup Point
+        | Brand
         |--------------------------------------------------------------------------
         */
 
         $product->brand_id =
             $request->brand_id;
 
-        $product->pickup_point_id =
-            $request->pickup_point_id;
+        // Pickup Point form থেকে বাদ — আগের database মান যেমন আছে থাকবে
+        if ($request->has('pickup_point_id')) {
+            $product->pickup_point_id =
+                $request->pickup_point_id ?: null;
+        }
 
 
         /*

@@ -205,41 +205,6 @@
                                 </div>
 
 
-                                <!-- Pickup Point -->
-                                <div class="col-md-6">
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Pickup Point
-                                        </label>
-
-                                        <div class="input-group">
-
-                                            <select
-                                                name="pickup_point_id"
-                                                class="form-control"
-                                            >
-
-                                                @foreach ($pickuppoints as $pickuppoint)
-
-                                                    <option
-                                                        value="{{ $pickuppoint->id }}"
-                                                        {{ old('pickup_point_id') == $pickuppoint->id ? 'selected' : '' }}
-                                                    >
-                                                        {{ $pickuppoint->pickup_point_name }}
-                                                    </option>
-
-                                                @endforeach
-
-                                            </select>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
 
                                 <!-- Purchase Price -->
                                 <div class="col-md-6">

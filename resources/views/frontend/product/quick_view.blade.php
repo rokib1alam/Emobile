@@ -143,9 +143,8 @@
                     @endif
 
                     <!-- PRODUCT SORT INFO -->
-                    <div class="product_sort_info">
+                    <div class="product_sort_info" style="clear: both;">
                         <ul>
-                            <li><i class="linearicons-map-marker"></i><strong>Pickup Point: </strong>{{ optional($product->pickuppoint)->pickup_point_name ?? 'N/A' }}</li>
                             <li><i class="linearicons-shield-check"></i> 1 Year Warranty</li>
                             <li><i class="linearicons-sync"></i> 30 Day Return Policy</li>
                             <li><i class="linearicons-bag-dollar"></i> Cash on Delivery available</li>

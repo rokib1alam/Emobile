@@ -149,8 +149,8 @@ class FrontendController extends Controller
 // Product Quick View
     public function productQuickView($id)
     {
-        // colors, brand, category, pickuppoint রিলেশনশিপসহ প্রোডাক্ট লোড করা
-        $product = Product::with(['colors', 'brand', 'category', 'pickuppoint'])->find($id);
+        // colors, brand, category রিলেশনশিপসহ প্রোডাক্ট লোড করা
+        $product = Product::with(['colors', 'brand', 'category'])->find($id);
 
         if (!$product) {
             return response()->json(['error' => 'Product not found'], 404);
