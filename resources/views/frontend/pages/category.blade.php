@@ -153,7 +153,7 @@
                             </div>
 
                             <div class="pr_desc">
-                                <p>{{ Str::limit($featur->short_description ?? 'No description available', 100) }}</p>
+                                <p>{{ strcasecmp(trim((string) $featur->short_description), trim((string) $featur->product_name)) === 0 ? '' : Str::limit($featur->short_description ?? '', 100) }}</p>
                             </div>
 
                             {{-- Add to Cart Button --}}

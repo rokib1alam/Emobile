@@ -130,9 +130,17 @@
                     <br>
 
                     <!-- SHORT DESCRIPTION -->
-                    <div class="pr_desc" style="text-align: justify">
-                        <p>{{ $product->short_description ?? Str::limit(strip_tags($product->description), 100) }}</p>
+                    @php
+                        $shortDesc = trim((string) $product->short_description);
+                        if ($shortDesc === '' || strcasecmp($shortDesc, trim((string) $product->product_name)) === 0) {
+                            $shortDesc = trim(Str::limit(strip_tags((string) $product->description), 100));
+                        }
+                    @endphp
+                    @if ($shortDesc !== '' && strcasecmp($shortDesc, trim((string) $product->product_name)) !== 0)
+                    <div class="pr_desc" style="text-align: justify; display: block; clear: both;">
+                        <p>{{ $shortDesc }}</p>
                     </div>
+                    @endif
 
                     <!-- PRODUCT SORT INFO -->
                     <div class="product_sort_info">

@@ -107,7 +107,7 @@
                             <span class="rating_num">({{ $featur->reviewCount }})</span>
                             </div>
                             <div class="pr_desc">
-                            <p>{{ Str::limit($featur->short_description ?? 'No description available', 100) }}</p>
+                            <p>{{ strcasecmp(trim((string) $featur->short_description), trim((string) $featur->product_name)) === 0 ? '' : Str::limit($featur->short_description ?? '', 100) }}</p>
                             </div>
                         @php
                             $sizes = explode(',', $featur->size);
@@ -238,7 +238,7 @@
                                         <span class="rating_num">({{ $product->reviewCount }})</span>
                                     </div>
                                     <div class="pr_desc">
-                                        <p>{{ Str::limit($product->short_description ?? 'No description available.', 100) }}</p>
+                                        <p>{{ strcasecmp(trim((string) $product->short_description), trim((string) $product->product_name)) === 0 ? '' : Str::limit($product->short_description ?? '', 100) }}</p>
                                     </div>
                                     <div class="add-to-cart">
                                         <button class="btn btn-fill-out btn-radius add-to-cart"

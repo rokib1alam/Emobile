@@ -132,9 +132,12 @@
               <br>
 
               <!-- SHORT DESCRIPTION -->
-              <div class="pr_desc" style="text-align: justify">
-                <p>{{ $product->short_description }}</p>
+              @php $shortDesc = trim((string) $product->short_description); @endphp
+              @if ($shortDesc !== '' && strcasecmp($shortDesc, trim((string) $product->product_name)) !== 0)
+              <div class="pr_desc" style="text-align: justify; display: block; clear: both;">
+                <p>{{ $shortDesc }}</p>
               </div>
+              @endif
 
               <!-- PRODUCT INFO -->
               <div class="product_sort_info">
