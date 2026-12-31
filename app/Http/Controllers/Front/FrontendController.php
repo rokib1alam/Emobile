@@ -31,9 +31,9 @@ class FrontendController extends Controller
         $brands = Brand::inRandomOrder()->where('front_page', 1)->limit(12)->get();
         $bannerproduct = Product::where('status', 1)->where('product_slider', 1)->latest()->first();
 
-        // Featured Products
+        // Featured Products (newest first; rating must not reorder them)
         $featured = Product::where('status', 1)->where('featured', 1)->with('colors')->orderBy('id', 'DESC')->limit(16)->get();
-        $featured = $this->calculateAndSortRatings($featured); // Assign Return Value
+        $featured = $this->calculateAndSortRatings($featured, false);
 
         $today_deal = Product::with(['colors','subcategory'])
             ->where('status', 1)
@@ -49,9 +49,9 @@ class FrontendController extends Controller
         $popular_product = Product::where('status', 1)->with('colors')->orderBy('product_views', 'DESC')->limit(16)->get();
         $popular_product = $this->calculateAndSortRatings($popular_product); // Assign Return Value
 
-        // Trendy Products
+        // Trendy Products (newest first; rating must not reorder them)
         $trendy_product = Product::where('status', 1)->where('trendy_product', 1)->with('colors')->orderBy('id', 'DESC')->limit(16)->get();
-        $trendy_product = $this->calculateAndSortRatings($trendy_product); // Assign Return Value
+        $trendy_product = $this->calculateAndSortRatings($trendy_product, false);
 
         $trendy_product_new = Product::where('status', 1)->where('trendy_product', 1)->with(['colors', 'category'])->orderBy('id', 'DESC')->first();
 
@@ -75,15 +75,16 @@ class FrontendController extends Controller
     }
 
     // Updated Helper Function
-    private function calculateAndSortRatings($products) {
+    private function calculateAndSortRatings($products, $sortByRating = true) {
         foreach ($products as $product) {
             $product->reviewCount = Review::where('product_id', $product->id)->count();
             $product->averageRating = Review::where('product_id', $product->id)->avg('rating') ?? 0;
             $product->highestRating = Review::where('product_id', $product->id)->max('rating') ?? 0;
         }
 
-        // Return the sorted collection
-        return $products->sortByDesc('averageRating');
+        // Sections ordered by newest product keep that order; only
+        // rating-based sections (Popular / Top Rated) are re-sorted here.
+        return $sortByRating ? $products->sortByDesc('averageRating') : $products;
     }
 
     //Single Page
@@ -582,7 +583,7 @@ class FrontendController extends Controller
         }
 
         $products = $query->paginate($perPage)->appends(request()->query());
-        $this->calculateAndSortRatings($products);
+        $this->calculateAndSortRatings($products, false);
 
         $title = 'Trending Products';
         $breadcrumb = [
@@ -629,7 +630,7 @@ class FrontendController extends Controller
             ->paginate(12)
             ->appends(request()->query());
 
-        $this->calculateAndSortRatings($products);
+        $this->calculateAndSortRatings($products, false);
 
         $title = 'Featured Products';
 
