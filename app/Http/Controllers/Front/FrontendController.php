@@ -225,7 +225,7 @@ class FrontendController extends Controller
         }
 
         if ($minPrice !== null && $maxPrice !== null) {
-            $query->whereBetween('selling_price', [$minPrice, $maxPrice]);
+            $query->whereRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) BETWEEN ? AND ?', [$minPrice, $maxPrice]);
         }
 
         if ($sort === 'popularity') {
@@ -233,9 +233,9 @@ class FrontendController extends Controller
         } elseif ($sort === 'newness') {
             $query->orderBy('created_at', 'DESC');
         } elseif ($sort === 'low_to_high') {
-            $query->orderBy('selling_price', 'ASC');
+            $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) ASC');
         } elseif ($sort === 'high_to_low') {
-            $query->orderBy('selling_price', 'DESC');
+            $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) DESC');
         } else {
             $query->orderBy('id', 'DESC');
         }
@@ -333,7 +333,7 @@ class FrontendController extends Controller
 
             // Apply price filtering
             if ($minPrice !== null && $maxPrice !== null) {
-                $query->whereBetween('selling_price', [$minPrice, $maxPrice]);
+                $query->whereRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) BETWEEN ? AND ?', [$minPrice, $maxPrice]);
             }
 
             // Sorting
@@ -342,9 +342,9 @@ class FrontendController extends Controller
             } elseif ($sort === 'newness') {
                 $query->orderBy('created_at', 'DESC');
             } elseif ($sort === 'low_to_high') {
-                $query->orderBy('selling_price', 'ASC');
+                $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) ASC');
             } elseif ($sort === 'high_to_low') {
-                $query->orderBy('selling_price', 'DESC');
+                $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) DESC');
             }
 
             $products = $query->paginate($perPage)->appends(request()->query());
@@ -566,15 +566,7 @@ class FrontendController extends Controller
         $this->applyBrandFilter($query);
 
         if ($minPrice !== null && $maxPrice !== null) {
-            $query->where(function($q) use ($minPrice, $maxPrice) {
-
-                $q->whereBetween('discount_price', [$minPrice, $maxPrice])
-
-                ->orWhere(function($subQ) use ($minPrice, $maxPrice) {
-                    $subQ->whereNull('discount_price')
-                        ->whereBetween('selling_price', [$minPrice, $maxPrice]);
-                });
-            });
+            $query->whereRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) BETWEEN ? AND ?', [$minPrice, $maxPrice]);
         }
 
         if ($sort === 'popularity') {
@@ -582,9 +574,9 @@ class FrontendController extends Controller
         } elseif ($sort === 'newness') {
             $query->orderBy('created_at', 'DESC');
         } elseif ($sort === 'low_to_high') {
-            $query->orderBy('selling_price', 'ASC');
+            $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) ASC');
         } elseif ($sort === 'high_to_low') {
-            $query->orderBy('selling_price', 'DESC');
+            $query->orderByRaw('(CASE WHEN discount_price IS NOT NULL AND discount_price > 0 AND discount_price < selling_price THEN discount_price ELSE selling_price END) DESC');
         } else {
             $query->orderBy('id', 'DESC');
         }

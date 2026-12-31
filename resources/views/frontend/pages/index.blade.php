@@ -113,7 +113,7 @@
                                         {{-- Calculate Variables for Price, Color & Size --}}
                                             @php
                                                 $sellingPrice = (float) $featur->selling_price;
-                                                $discountPrice = $featur->discount_price ? (float) $featur->discount_price : null;
+                                                $discountPrice = $featur->has_valid_discount ? (float) $featur->discount_price : null;
                                                 $finalPrice = $discountPrice ? $discountPrice : $sellingPrice;
                                                 $defaultColor = $featur->colors?->first()?->color_name ?? '';
                                                 $defaultSize  = $featur->sizes?->first()?->size_name ?? '';
@@ -152,7 +152,7 @@
                                                             <ul class="list_none pr_action_btn">
                                                                 <!-- Add to Cart Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $featur->id }}" data-price="{{ $featur->discount_price ?? $featur->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
+                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $featur->id }}" data-price="{{ $featur->final_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                         <i class="icon-basket-loaded"></i>
                                                                     </a>
                                                                 </li>
@@ -174,7 +174,7 @@
                                                     <div class="product_info">
                                                         <h6 class="product_title"><a href="{{ route('product.details', $featur->product_slug) }}">{{ $featur->product_name }}</a></h6>
                                                         <div class="product_price">
-                                                            @if ($featur->discount_price == null)
+                                                            @if (!$featur->has_valid_discount)
                                                                 <span class="price">{{ $setting->currency }}{{ number_format((float) $featur->selling_price, 2) }}</span>
                                                             @else
                                                                 <span class="price">{{ $setting->currency }}{{ number_format((float) $featur->discount_price, 2) }}</span>
@@ -203,7 +203,7 @@
                                         @foreach ($popular_product as $product)
                                             @php
                                                 $sellingPrice = (float) $product->selling_price;
-                                                $discountPrice = $product->discount_price ? (float) $product->discount_price : null;
+                                                $discountPrice = $product->has_valid_discount ? (float) $product->discount_price : null;
                                                 $finalPrice = $discountPrice ? $discountPrice : $sellingPrice;
                                                 $defaultColor = $product->colors?->first()?->color_name ?? '';
                                                 $defaultSize  = $product->sizes?->first()?->size_name ?? '';
@@ -225,7 +225,7 @@
                                                             <ul class="list_none pr_action_btn">
                                                                 <!-- Add to Cart Action -->
                                                                 <li>
-                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
+                                                                    <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->final_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                         <i class="icon-basket-loaded"></i>
                                                                     </a>
                                                                 </li>
@@ -248,7 +248,7 @@
                                                     <div class="product_info">
                                                         <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                         <div class="product_price">
-                                                            @if ($product->discount_price == null)
+                                                            @if (!$product->has_valid_discount)
                                                                 <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                             @else
                                                                 <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -410,8 +410,7 @@
                                 |--------------------------------------------------------------------------
                                 */
 
-                                $price = $product->discount_price
-                                    ?? $product->selling_price;
+                                $price = $product->final_price;
 
 
                                 /*
@@ -423,7 +422,7 @@
                                 $discount = null;
 
                                 if (
-                                    $product->discount_price &&
+                                    $product->has_valid_discount &&
                                     $product->selling_price > 0
                                 ) {
 
@@ -544,7 +543,7 @@
 
                                             <div class="product_price">
 
-                                                @if($product->discount_price == null)
+                                                @if(!$product->has_valid_discount)
 
                                                     <span class="price">
 
@@ -686,7 +685,7 @@
                     <div class="col-xl-3 d-none d-xl-block">
                         <div class="banner">
                             {{-- Discount Calculation --}}
-                            @if (!empty($trendy_product_new->discount_price) && $trendy_product_new->selling_price > 0)
+                            @if ($trendy_product_new->has_valid_discount)
                                 @php
                                     $sellingPrice = (float) $trendy_product_new->selling_price;
                                     $discountPrice = (float) $trendy_product_new->discount_price;
@@ -753,7 +752,7 @@
                                             }
 
                                             $sellingPrice = (float) $product->selling_price;
-                                            $discountPrice = $product->discount_price ? (float) $product->discount_price : null;
+                                            $discountPrice = $product->has_valid_discount ? (float) $product->discount_price : null;
                                         @endphp
                                         <div class="item">
                                             <div class="product_wrap">
@@ -770,7 +769,7 @@
                                                             {{-- Buy Now Direct Link (No JS Loading Class) --}}
                                                             <!-- Add to Cart Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
+                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->final_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                     <i class="icon-basket-loaded"></i>
                                                                 </a>
                                                             </li>
@@ -881,7 +880,7 @@
                                                             {{-- Buy Now Button (Direct Link, No JS Loading Class) --}}
                                                             <!-- Add to Cart Action -->
                                                             <li>
-                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
+                                                                <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->final_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                     <i class="icon-basket-loaded"></i>
                                                                 </a>
                                                             </li>
@@ -903,7 +902,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency ?? '$' }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency ?? '$' }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -1003,7 +1002,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -1064,7 +1063,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -1124,7 +1123,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>

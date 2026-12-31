@@ -117,7 +117,7 @@
 
               <!-- PRICE -->
               <div class="product_price"> 
-                @if ($product->discount_price == Null) 
+                @if (!$product->has_valid_discount)
                   <span class="price">{{ $setting->currency }}{{ $product->selling_price }}</span>
                   <del></del> 
                 @else 
@@ -192,7 +192,7 @@
                       <i class="icon-bag"></i> {{ __('site.product.stock_out') }}
                     </button>
                   @else
-                    <button type="button" class="btn btn-fill-out add-to-cart em-big-btn em-add-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
+                    <button type="button" class="btn btn-fill-out add-to-cart em-big-btn em-add-cart" data-id="{{ $product->id }}" data-price="{{ $product->final_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
                       ADD TO CART
                     </button>
                     <button class="btn btn-fill-out buy-now-btn em-big-btn em-order-now" type="submit" id="buy_now_btn">
@@ -309,7 +309,7 @@
 
 @if($product->stock_quantity >= 1)
 <div class="em-sticky-bar">
-  <button type="button" class="em-sticky-cart add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty') ? document.getElementById('product-qty').value || 1 : 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">ADD TO CART</button>
+  <button type="button" class="em-sticky-cart add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->final_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty') ? document.getElementById('product-qty').value || 1 : 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">ADD TO CART</button>
   <button type="button" class="em-sticky-order" onclick="document.getElementById('buy_now_form').requestSubmit();">ORDER NOW</button>
 </div>
 @endif

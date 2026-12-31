@@ -40,6 +40,23 @@ class Product extends Model
         'month'
     ];
 
+    // Discount price শুধু selling-এর চেয়ে কম হলেই আসল দাম হবে;
+    // না হলে selling price-ই দেখাবে ও cart/checkout-এ যাবে।
+    public function getHasValidDiscountAttribute(): bool
+    {
+        return $this->discount_price !== null
+            && (float) $this->discount_price > 0
+            && (float) $this->selling_price > 0
+            && (float) $this->discount_price < (float) $this->selling_price;
+    }
+
+    public function getFinalPriceAttribute(): float
+    {
+        return $this->has_valid_discount
+            ? (float) $this->discount_price
+            : (float) $this->selling_price;
+    }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -183,7 +200,9 @@ class Product extends Model
             $request->selling_price;
 
         $product->discount_price =
-            $request->discount_price;
+            $request->filled('discount_price')
+                ? $request->discount_price
+                : null;
 
 
         /*

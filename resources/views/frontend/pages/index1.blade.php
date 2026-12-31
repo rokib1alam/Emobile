@@ -84,7 +84,7 @@
                             <a href="{{ route('product.details', $featur->product_slug) }}">{{ $featur->product_name }}</a>
                             </h6>
                             <div class="product_price">
-                                @if ($featur->discount_price == null)
+                                @if (!$featur->has_valid_discount)
                                     <span class="price">{{ $setting->currency }}{{ number_format((float) $featur->selling_price, 2) }}</span>
                                 @else
                                     <span class="price">{{ $setting->currency }}{{ number_format((float) $featur->discount_price, 2) }}</span>
@@ -114,13 +114,13 @@
                             $colors = explode(',', $featur->color);
                             $defaultSize = $sizes[0] ?? '';
                             $defaultColor = $colors[0] ?? '';
-                            $price = $featur->discount_price ?? $featur->selling_price;
+                            $price = $featur->final_price;
                         @endphp
 
                         <div class="add-to-cart">
                             <button class="btn btn-fill-out btn-radius add-to-cart"
                                     data-id="{{ $featur->id }}"
-                                    data-price="{{ $featur->discount_price ?? $featur->selling_price }}"
+                                    data-price="{{ $featur->final_price }}"
                                     data-color="{{ explode(',', $featur->color)[0] ?? '' }}"
                                     data-size="{{ explode(',', $featur->size)[0] ?? '' }}"
                                     data-qty="1">
@@ -147,7 +147,7 @@
                             <h3 class="single_bn_title">{{ Str::limit($today_deal->product_name, 30) }}</h3>
 
                             <h4 class="single_bn_title1 text_default">
-                                @if ($today_deal->discount_price)
+                                @if ($today_deal->has_valid_discount)
                                     Sale {{ round((($today_deal->selling_price - $today_deal->discount_price) / $today_deal->selling_price) * 100) }}% Off
                                 @else
                                     Special Offer
@@ -202,8 +202,8 @@
                             $colors = explode(',', $product->color);
                             $defaultSize = $sizes[0] ?? '';
                             $defaultColor = $colors[0] ?? '';
-                            $price = $product->discount_price ?? $product->selling_price;
-                            $discount = $product->discount_price
+                            $price = $product->final_price;
+                            $discount = $product->has_valid_discount
                                 ? round(($product->selling_price - $product->discount_price) / $product->selling_price * 100)
                                 : null;
                         @endphp
@@ -227,7 +227,7 @@
                                     </h6>
                                     <div class="product_price">
                                         <span class="price">{{ $setting->currency }}{{ number_format($price, 2) }}</span>
-                                        @if($product->discount_price)
+                                        @if($product->has_valid_discount)
                                             <del>{{ $setting->currency }}{{ number_format($product->selling_price, 2) }}</del>
                                         @endif
                                     </div>
@@ -243,7 +243,7 @@
                                     <div class="add-to-cart">
                                         <button class="btn btn-fill-out btn-radius add-to-cart"
                                                 data-id="{{ $product->id }}"
-                                                data-price="{{ $product->discount_price ?? $product->selling_price }}"
+                                                data-price="{{ $product->final_price }}"
                                                 data-color="{{ explode(',', $product->color)[0] ?? '' }}"
                                                 data-size="{{ explode(',', $product->size)[0] ?? '' }}"
                                                 data-qty="1">
@@ -328,7 +328,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -392,7 +392,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
@@ -455,7 +455,7 @@
                                                 <div class="product_info">
                                                     <h6 class="product_title"><a href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a></h6>
                                                     <div class="product_price">
-                                                        @if ($product->discount_price == null)
+                                                        @if (!$product->has_valid_discount)
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</span>
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>

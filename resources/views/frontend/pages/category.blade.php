@@ -135,7 +135,7 @@
                                 <a href="{{ route('product.details', $featur->product_slug) }}">{{ $featur->product_name }}</a>
                             </h6>
                             <div class="product_price">
-                                @if ($featur->discount_price == null)
+                                @if (!$featur->has_valid_discount)
                                     <span class="price">{{ $setting->currency ?? '$' }}{{ number_format((float) $featur->selling_price, 2) }}</span>
                                 @else
                                     <span class="price">{{ $setting->currency ?? '$' }}{{ number_format((float) $featur->discount_price, 2) }}</span>
@@ -160,7 +160,7 @@
                             <div class="d-flex gap-2 mt-3">
                                 <button class="btn btn-fill-out btn-radius add-to-cart flex-fill"
                                     data-id="{{ $featur->id }}"
-                                    data-price="{{ $featur->discount_price ?? $featur->selling_price }}"
+                                    data-price="{{ $featur->final_price }}"
                                     data-qty="1">
                                     <i class="icon-basket-loaded me-1"></i> Add To Cart
                                 </button>

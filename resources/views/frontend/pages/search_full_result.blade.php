@@ -27,8 +27,7 @@
                         ->whereNotNull('thumbnail')
                         ->first();
 
-                    $price = $product->discount_price
-                        ?? $product->selling_price;
+                    $price = $product->final_price;
                 @endphp
 
                 <div class="col-md-3 mb-4">
@@ -80,7 +79,7 @@
 
                                 </span>
 
-                                @if($product->discount_price)
+                                @if($product->has_valid_discount)
 
                                     <del>
 

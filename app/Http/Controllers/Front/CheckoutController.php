@@ -48,7 +48,7 @@ class CheckoutController extends Controller
         $product = Product::findOrFail($request->product_id);
 
         // মূল্য ও ডেলিভারি চার্জ হিসাব (ঢাকার ভেতরে ১০০ টাকা, বাইরে ১৫০ টাকা)
-        $unitPrice = $product->discount_price ?? $product->selling_price;
+        $unitPrice = $product->final_price;
         $productTotal = $unitPrice * $request->quantity;
         $deliveryCharge = $request->shipping_area === 'inside' ? 100 : 150;
         $totalAmount = $productTotal + $deliveryCharge;

@@ -65,7 +65,7 @@ class CartController extends Controller
             'id' => $product->id . '-' . ($request->size ?? 'default') . '-' . ($request->color ?? 'default'),
             'name' => $product->product_name,
             'qty' => $request->qty ?? 1,
-            'price' => $request->price ?? $product->selling_price,
+            'price' => $product->final_price,
             'weight' => '1',
             'options' => [
                 'size' => $request->size,

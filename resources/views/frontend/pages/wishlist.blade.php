@@ -62,7 +62,7 @@
                                         </a>
                                     </td>
                                     <td class="product-price" data-title="Price">
-                                        {{ $setting->currency ?? '$' }}{{ number_format((float) ($item->product->discount_price ?? $item->product->selling_price), 2) }}
+                                        {{ $setting->currency ?? '$' }}{{ number_format((float) ($item->product->final_price), 2) }}
                                     </td>
 
                                     <td class="product-stock-status" data-title="Stock Status">
@@ -78,7 +78,7 @@
                                         </a> --}}
                                         <button class="btn btn-fill-out btn-radius add-to-cart"
                                                 data-id="{{ $item->product->id }}"
-                                                data-price="{{ $item->product->discount_price ?? $item->product->selling_price }}"
+                                                data-price="{{ $item->product->final_price }}"
                                                 data-color="{{ explode(',', $item->product->color)[0] ?? '' }}"
                                                 data-size="{{ explode(',', $item->product->size)[0] ?? '' }}"
                                                 data-qty="1">

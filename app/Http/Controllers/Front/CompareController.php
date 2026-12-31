@@ -30,7 +30,7 @@ class CompareController extends Controller
                 'name' => $product->product_name,
                 'slug' => $product->product_slug,
                 'image' => $product->thumbnail,
-                'price' => $product->discount_price ?? $product->selling_price,
+                'price' => $product->final_price,
                 'rating' => $product->reviews->avg('rating') ?? 0,
                 'description' => $product->description,
                 'colors' => $product->color,

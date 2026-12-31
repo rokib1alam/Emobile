@@ -44,7 +44,7 @@
                 <br>
 
                 <small>
-                    {{ $product->selling_price ?? 0 }}৳
+                    {{ $product->final_price }}৳
                 </small>
 
             </div>

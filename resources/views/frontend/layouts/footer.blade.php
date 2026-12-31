@@ -175,7 +175,7 @@ var t=setInterval(function(){n++;if(ins&&(ins.getAttribute('data-ad-status')==='
         '@type' => 'Offer',
         'url' => url()->current(),
         'priceCurrency' => 'BDT',
-        'price' => (string) ($product->discount_price ?? $product->selling_price),
+        'price' => (string) ($product->final_price),
         'availability' => ($product->stock_quantity > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         'itemCondition' => 'https://schema.org/NewCondition',
     ],

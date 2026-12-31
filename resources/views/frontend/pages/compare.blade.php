@@ -63,7 +63,7 @@
                                         <td class="row_title">Price</td>
                                         @foreach ($compareProducts as $product)
                                             <td class="product_price" data-product-id="{{ $product->id }}">
-                                                <span class="price">{{ $setting->currency }}{{ number_format($product->selling_price, 2) }}</span>
+                                                <span class="price">{{ $setting->currency }}{{ number_format($product->final_price, 2) }}</span>
                                             </td>
                                         @endforeach
                                     </tr>
@@ -93,7 +93,7 @@
                                             <td class="row_btn" data-product-id="{{ $product->id }}">
                                                 <button class="btn btn-fill-out btn-radius add-to-cart"
                                                     data-id="{{ $product->id }}"
-                                                    data-price="{{ $product->discount_price ?? $product->selling_price }}"
+                                                    data-price="{{ $product->final_price }}"
                                                     data-color="{{ explode(',', $product->color)[0] ?? '' }}"
                                                     data-size="{{ explode(',', $product->size)[0] ?? '' }}"
                                                     data-qty="1">

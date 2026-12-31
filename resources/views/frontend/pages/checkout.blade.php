@@ -31,7 +31,7 @@
                 <input type="hidden" name="quantity" value="1">
                 
                 @php
-                    $unitPrice = $product->discount_price ?? $product->selling_price;
+                    $unitPrice = $product->final_price;
                 @endphp
 
                 <input type="hidden" name="amount" id="totalAmountInput" value="{{ $unitPrice + 150 }}">
