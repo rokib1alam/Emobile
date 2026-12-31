@@ -207,7 +207,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script type="text/javascript">
-$(.loader).ready(function(){
+$(document).ready(function(){
     setTimeout(function() {
         $('.product_view').removeClass("d-none")
         $('.loader').css("display", "none");
@@ -215,43 +215,10 @@ $(.loader).ready(function(){
 });
 </script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    $(document).on('click', '.remove-cart-item', function(e) {
-        e.preventDefault();
-
-        var $this = $(this);
-        var rowId = $this.data('id');
-
-        if (!rowId) {
-            toastr.error('Invalid product selected.');
-            return;
-        }
-
-        $.ajax({
-            url: '{{ route("cart.remove", ":rowId") }}'.replace(':rowId', rowId),
-            type: 'DELETE',
-            data: {
-                _token: '{{ csrf_token() }}'
-            },
-            success: function(data) {
-                if (data.success) {
-                    toastr.success(data.message);
-
-                    // Row remove
-                    $this.closest('tr').remove();
-
-                    // Update totals
-                    updateCartTotals();
-                } else {
-                    toastr.error('Something went wrong!');
-                }
-            },
-            error: function() {
-                toastr.error('Server error occurred!');
-            }
-        });
-    });
+    // Cart remove handler শুধু global script-এ (frontend.layouts.script) আছে।
+    // এখানে আবার থাকায় এক click-এ দুইবার DELETE যেত — প্রথমটা success,
+    // দ্বিতীয়টা row না পেয়ে server error toast দেখাত।
 
     function updateCartTotals() {
         $.ajax({

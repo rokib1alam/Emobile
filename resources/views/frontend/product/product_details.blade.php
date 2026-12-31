@@ -3,7 +3,7 @@
 @section('meta_description'){{ mb_substr(strip_tags($product->description ?? ''), 0, 160) }}@endsection
 @section('og_title'){{ $product->product_name }}@endsection
 @section('og_description'){{ mb_substr(strip_tags($product->description ?? ''), 0, 160) }}@endsection
-@section('og_type')product@endsection
+@section('og_type', 'product')
 @section('og_image'){{ asset($product->thumbnail ?? 'frontend/assets/images/no-image.png') }}@endsection
 @section('title','Product')
 @section('content')

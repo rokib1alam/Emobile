@@ -104,8 +104,25 @@ class CartController extends Controller
 
     public function destroy($rowId)
     {
-        Cart::remove($rowId);
-        return response()->json(['success' => true, 'message' => 'Product removed from cart successfully.']);
+        // Row আগেই সরানো থাকলে error নয় — একই remove দুইবার এলেও success
+        if (Cart::content()->has($rowId)) {
+            Cart::remove($rowId);
+        }
+
+        $cartSubtotal = (float)Cart::subtotal(2, '.', '');
+        $cartTax = $cartSubtotal * 0.005;
+        $shipping = 0;
+        $cartTotal = $cartSubtotal + $cartTax + $shipping;
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Product removed from cart successfully.',
+            'cart' => Cart::content()->values(),
+            'cartSubtotal' => number_format($cartSubtotal, 2, '.', ''),
+            'cartTax' => number_format($cartTax, 2, '.', ''),
+            'cartShipping' => number_format($shipping, 2, '.', ''),
+            'cartTotal' => number_format($cartTotal, 2, '.', ''),
+        ]);
     }
 
     public function update(Request $request)

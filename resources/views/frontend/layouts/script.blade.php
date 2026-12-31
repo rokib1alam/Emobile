@@ -159,8 +159,21 @@ $(document).ready(function() {
                   toastr.success(data.message);
                   $('#cart-item-' + cartItemId).remove(); // Remove the item from the DOM
                   updateCart();
-                  updateCartTable(data.cart); // Call the function to update cart count and total
+                  if (data.cart) {
+                      updateCartTable(data.cart); // Call the function to update cart count and total
+                  }
+                  // Cart page-এর মোট হিসাব থাকলে সেটাও বদলে দাও
+                  if (data.cartSubtotal !== undefined && $('#cart-subtotal').length) {
+                      var currency = $('#cart-subtotal').data('currency') || '';
+                      $('#cart-subtotal').text(currency + data.cartSubtotal);
+                      $('#cart-tax').text(currency + data.cartTax);
+                      $('#cart-shipping').text(currency + data.cartShipping);
+                      $('#cart-amount').text(currency + data.cartTotal);
+                  }
               }
+          },
+          error: function() {
+              toastr.error('Server error occurred!');
           }
       });
   });
