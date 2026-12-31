@@ -41,8 +41,8 @@
                 <div class="heading_s1">
                     <h2>Who We are</h2>
                 </div>
-                <p>{{ $about->paragraph_1 }}</p>
-                <p>{{ $about->paragraph_2 }}</p>
+                <p>{!! nl2br(e($about->paragraph_1)) !!}</p>
+                <p>{!! nl2br(e($about->paragraph_2)) !!}</p>
             </div>
         </div>
     @endforeach
