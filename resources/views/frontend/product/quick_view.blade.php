@@ -196,9 +196,6 @@
                             <button type="button" class="btn btn-fill-out add-to-cart em-icon-btn" title="কার্টে যোগ করুন" aria-label="কার্টে যোগ করুন" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="var q=this.closest('.cart_extra').querySelector('.qty'); if(q) this.setAttribute('data-qty', q.value||1); var c=document.getElementById('selected-color'); if(c) this.setAttribute('data-color', c.value||'');">
                                 <i class="icon-basket-loaded"></i>
                             </button>
-                            <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out em-icon-btn" title="তুলনা করুন" aria-label="তুলনা করুন">
-                                <i class="icon-shuffle"></i>
-                            </a>
                             <a href="{{ route('checkout', ['product_id' => $product->id]) }}" id="buy_now_btn" class="btn btn-fill-out buy-now-btn em-icon-btn" title="এখনই কিনুন" aria-label="এখনই কিনুন">
                                 <i class="icon-bag"></i>
                             </a>

@@ -156,12 +156,6 @@
                                                                         <i class="icon-basket-loaded"></i>
                                                                     </a>
                                                                 </li>
-                                                                <!-- Compare Action -->
-                                                                <li>
-                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" title="{{ __('site.product.compare') }}">
-                                                                        <i class="icon-shuffle"></i>
-                                                                    </a>
-                                                                </li>
                                                                 <!-- Buy Now Action -->
                                                                 <li>
                                                                     <a href="{{ route('checkout', ['product_id' => $featur->id]) }}" class="buy-now-btn" title="{{ __('site.product.buy_now') }}">
@@ -233,12 +227,6 @@
                                                                 <li>
                                                                     <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                         <i class="icon-basket-loaded"></i>
-                                                                    </a>
-                                                                </li>
-                                                                <!-- Compare Action -->
-                                                                <li>
-                                                                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
-                                                                        <i class="icon-shuffle"></i>
                                                                     </a>
                                                                 </li>
                                                                 <!-- Buy Now Action -->
@@ -786,12 +774,6 @@
                                                                     <i class="icon-basket-loaded"></i>
                                                                 </a>
                                                             </li>
-                                                            <!-- Compare Action -->
-                                                            <li>
-                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
-                                                                    <i class="icon-shuffle"></i>
-                                                                </a>
-                                                            </li>
                                                             <li class="buy-now-item">
                                                                 <a href="{{ route('checkout', ['product_id' => $product->id, 'qty' => 1]) }}" class="btn-buy-now" title="{{ __('site.product.buy_now') }}">
                                                                     <i class="icon-bag"></i>
@@ -901,12 +883,6 @@
                                                             <li>
                                                                 <a href="javascript:void(0)" class="add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" title="{{ __('site.product.add_to_cart') }}">
                                                                     <i class="icon-basket-loaded"></i>
-                                                                </a>
-                                                            </li>
-                                                            <!-- Compare Action -->
-                                                            <li>
-                                                                <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" title="{{ __('site.product.compare') }}">
-                                                                    <i class="icon-shuffle"></i>
                                                                 </a>
                                                             </li>
                                                             <li class="buy-now-item">

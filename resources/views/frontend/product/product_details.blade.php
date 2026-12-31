@@ -195,9 +195,6 @@
                     <button type="button" class="btn btn-fill-out add-to-cart em-big-btn em-add-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
                       ADD TO CART
                     </button>
-                    <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out em-icon-btn" title="তুলনা করুন" aria-label="তুলনা করুন">
-                      <i class="icon-shuffle"></i>
-                    </a>
                     <button class="btn btn-fill-out buy-now-btn em-big-btn em-order-now" type="submit" id="buy_now_btn">
                       ORDER NOW
                     </button>
@@ -268,6 +265,12 @@
                   .em-sticky-bar button{flex:1;border:0;padding:16px 0;font-size:17px;font-weight:800;letter-spacing:.5px;color:#fff}
                   .em-sticky-bar .em-sticky-cart{background:#111}
                   .em-sticky-bar .em-sticky-order{background:#e51b23}
+                  @if($product->stock_quantity >= 1)
+                  /* Mobile-এ sticky bar থাকলে উপরের মূল ADD TO CART / ORDER NOW লুকানো */
+                  .em-action-btns{display:none !important}
+                  /* WhatsApp sticky bar (58px bottom + প্রায় 52px) ও bottom nav-এর উপরে */
+                  .whatsapp-widget{bottom:128px !important}
+                  @endif
                   body{padding-bottom:130px}
                 }
               </style>

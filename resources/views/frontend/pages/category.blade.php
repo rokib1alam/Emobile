@@ -115,12 +115,6 @@
                             </a>
                             <div class="product_action_box">
                                 <ul class="list_none pr_action_btn">
-                                    <!-- Compare Action -->
-                                    <li>
-                                        <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" title="Compare">
-                                            <i class="icon-shuffle"></i>
-                                        </a>
-                                    </li>
                                     {{-- Quick View Button --}}
                                     <li>
                                         <a href="#" id="{{ $featur->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal" title="Quick View">

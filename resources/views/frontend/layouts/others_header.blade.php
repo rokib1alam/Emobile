@@ -88,7 +88,6 @@
                         @php
                             $wishlist= \App\Models\Wishlist::where('user_id', Auth::id())->count();
                         @endphp
-                        <li><a href="{{ route('compare.page') }}"><i class="ti-control-shuffle"></i></a></li>
                         <li><a href="{{ route('wishlist') }}" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
                         @if(Auth::check())
                             <li class="nav-item dropdown">

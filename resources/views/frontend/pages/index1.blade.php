@@ -74,11 +74,6 @@
                             </a>
                             <div class="product_action_box">
                             <ul class="list_none pr_action_btn">
-                                <li>
-                                    <a href="javascript:void(0)" onclick="addToCompare({{ $featur->id }})" >
-                                        <i class="icon-shuffle"></i> Compare
-                                    </a>
-                                </li>
                                 <li><a href="#" id="{{$featur->id}}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="icon-magnifier-add"></i></a></li>
                                 <li><a href="{{ route('wishlist.add', $featur->id) }}"><i class="icon-heart"></i></a></li>
                             </ul>
@@ -221,7 +216,6 @@
                                     </a>
                                     <div class="product_action_box">
                                         <ul class="list_none pr_action_btn">
-                                            <li><a href="shop-compare.html" class="popup-ajax"><i class="icon-shuffle"></i></a></li>
                                             <li><a href="#" id="{{ $product->id }}" class="Quickview" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="icon-magnifier-add"></i></a></li>
                                             <li><a href="{{ route('wishlist.add', $product->id) }}"><i class="icon-heart"></i></a></li>
                                         </ul>
