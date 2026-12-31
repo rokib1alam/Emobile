@@ -67,7 +67,7 @@ public function update(Request $request)
         'gender' => 'nullable|string',
         'religion' => 'nullable|string',
         'blood_group' => 'nullable|string',
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
     ]);
 
     Admin::updateAdmin($request, $admin->id);

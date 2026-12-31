@@ -47,16 +47,25 @@ class Admin extends Authenticatable
     {
         $image = $request->file('image'); // Changed from profile_picture to image
         if ($image) {
-            $imageName = time() . '_' . $image->getClientOriginalName(); // Unique image name
-            $directory = "uploads/profile_pictures/";
-            $image->move(public_path($directory), $imageName);
+            $imageName = time() . '_' . Str::random(8) . '.' . $image->getClientOriginalExtension(); // Unique image name
+            // বাকি সব upload (product/brand/category) যেমন relative "upload/..."
+            // folder-এ যায়, profile image-ও সেখানেই যাবে। আগে
+            // public_path("uploads/profile_pictures/") ব্যবহার হতো — এই
+            // hosting-এ app folder (emobile-app) আর web root (public_html)
+            // আলাদা, তাই ছবি app-এর ভেতরে জমা হলেও browser সেটা পেত না,
+            // image change হয়েছে বলে দেখাত না।
+            $directory = "upload/profile_pictures/";
+            if (!file_exists($directory)) {
+                mkdir($directory, 0777, true);
+            }
+            $image->move($directory, $imageName);
 
             // Resize the image using Intervention Image
 
             $imageManager = new ImageManager(new Driver());
-            $image = $imageManager->read(public_path($directory . $imageName)); // Using read() method to load the image
+            $image = $imageManager->read($directory . $imageName); // Using read() method to load the image
             $image->resize(300, 300); // Resize to required dimensions
-            $image->save(public_path($directory . $imageName)); // Save the resized image
+            $image->save($directory . $imageName); // Save the resized image
 
             return $directory . $imageName; // Return the path to the image
         }
@@ -92,6 +101,8 @@ class Admin extends Authenticatable
         if ($request->hasFile('image')) {
             if ($admin->image && file_exists($admin->image)) {
                 unlink($admin->image); // Delete old image
+            } elseif ($admin->image && file_exists(public_path($admin->image))) {
+                unlink(public_path($admin->image)); // আগের ভুল জায়গায় থাকলে সেখান থেকে মুছবে
             }
             $admin->image = self::uploadImage($request);
         }

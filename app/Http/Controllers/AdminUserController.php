@@ -6,7 +6,7 @@ use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Foundation\Validation\ValidatesRequests; // for get permissions
 use Flasher\Toastr\Prime\ToastrInterface;
 use Illuminate\Http\Request;
-use app\Models\Admin;
+use App\Models\Admin;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
 // use Spatie\Permission\Models\Permission;
@@ -53,6 +53,7 @@ class AdminUserController extends BaseController
             'password' => 'required|string|min:8|confirmed',
             'roles' => 'required|array',
             'roles.*' => 'exists:roles,name,guard_name,admin', // Validate role by name and guard_name
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         // Create the admin
@@ -63,9 +64,10 @@ class AdminUserController extends BaseController
         //     'is_approved' => false, // Admin is not approved by default
         // ]);
 
-        // Assign multiple roles by name to the admin
+        // আগে user তৈরি, তারপর role — আগে উল্টো ছিল ($user তৈরি হওয়ার
+        // আগেই syncRoles ডাকা হতো), তাই নতুন user/image তৈরি হতো না
+        $user = Admin::newAdmin($request);
         $user->syncRoles($request->roles); // Pass role names, not IDs
-        Admin::newAdmin($request);
         // Redirect with success message
         $this->toastr->success('User created successfully!');
         return redirect()->route('users.index');
@@ -92,6 +94,7 @@ class AdminUserController extends BaseController
             'roles' => 'required|array', // Ensure roles are selected
             'roles.*' => 'exists:roles,name', // Validate that each role exists by name
             'password' => 'nullable|string|min:8|confirmed', // Optional password field with confirmation
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         // Find the user by ID
