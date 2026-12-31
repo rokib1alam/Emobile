@@ -68,6 +68,7 @@
                 @foreach ($featured as $featur)
                     <div class="col-lg-3 col-md-4 col-6">
                         <div class="product_box text-center">
+                            @include('frontend.partials.off_badge', ['badgeProduct' => $featur])
                         <div class="product_img">
                             <a href="{{ route('product.details', $featur->product_slug) }}">
                             <img src="{{ asset($featur->thumbnail) }}" alt="{{ $featur->product_name }}">
@@ -89,15 +90,6 @@
                                 @else
                                     <span class="price">{{ $setting->currency }}{{ number_format((float) $featur->discount_price, 2) }}</span>
                                     <del>{{ $setting->currency }}{{ number_format((float) $featur->selling_price, 2) }}</del>
-                                    @php
-                                    $sellingPrice = (float) $featur->selling_price;
-                                    $discountPrice = (float) $featur->discount_price;
-                                    $discount = round(($sellingPrice - $discountPrice) / $sellingPrice * 100);
-                                    @endphp
-                                    <br>
-                                    <div class="on_sale">
-                                    <span>{{ $discount }}% Off</span>
-                                    </div>
                                 @endif
                             </div>
                             <div class="rating_wrap">
@@ -210,6 +202,7 @@
 
                         <div class="item">
                             <div class="product_box text-center">
+                                @include('frontend.partials.off_badge', ['badgeProduct' => $product])
                                 <div class="product_img">
                                     <a href="{{ route('product.details', $product->product_slug) }}">
                                         <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->product_name }}">
@@ -319,6 +312,7 @@
                                     <div class="item">
                                         @foreach ($productChunk as $product)
                                             <div class="product_wrap">
+                                                @include('frontend.partials.off_badge', ['badgeProduct' => $product])
                                                 <div class="product_img">
                                                     <a href="{{ route('product.details', $product->product_slug) }}">
                                                         <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->product_name }}">
@@ -333,15 +327,6 @@
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
                                                             <del>{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</del>
-                                                            @php
-                                                                $sellingPrice = (float) $product->selling_price;
-                                                                $discountPrice = (float) $product->discount_price;
-                                                                $discount = round(($sellingPrice - $discountPrice) / $sellingPrice * 100);
-                                                            @endphp
-                                                            <br>
-                                                            <div class="on_sale">
-                                                                <span>{{ $discount }}% Off</span>
-                                                            </div>
                                                         @endif
                                                     </div>
                                                     <div class="rating_wrap">
@@ -383,6 +368,7 @@
                                     <div class="item">
                                         @foreach ($productChunk as $product)
                                             <div class="product_wrap">
+                                                @include('frontend.partials.off_badge', ['badgeProduct' => $product])
                                                 <div class="product_img">
                                                     <a href="{{ route('product.details', $product->product_slug) }}">
                                                         <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->product_name }}">
@@ -397,15 +383,6 @@
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
                                                             <del>{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</del>
-                                                            @php
-                                                                $sellingPrice = (float) $product->selling_price;
-                                                                $discountPrice = (float) $product->discount_price;
-                                                                $discount = round(($sellingPrice - $discountPrice) / $sellingPrice * 100);
-                                                            @endphp
-                                                            <br>
-                                                            <div class="on_sale">
-                                                                <span>{{ $discount }}% Off</span>
-                                                            </div>
                                                         @endif
                                                     </div>
                                                     <div class="rating_wrap">
@@ -446,6 +423,7 @@
                                     <div class="item">
                                         @foreach ($productChunk as $product)
                                             <div class="product_wrap">
+                                                @include('frontend.partials.off_badge', ['badgeProduct' => $product])
                                                 <div class="product_img">
                                                     <a href="{{ route('product.details', $product->product_slug) }}">
                                                         <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->product_name }}">
@@ -460,15 +438,6 @@
                                                         @else
                                                             <span class="price">{{ $setting->currency }}{{ number_format((float) $product->discount_price, 2) }}</span>
                                                             <del>{{ $setting->currency }}{{ number_format((float) $product->selling_price, 2) }}</del>
-                                                            @php
-                                                                $sellingPrice = (float) $product->selling_price;
-                                                                $discountPrice = (float) $product->discount_price;
-                                                                $discount = round(($sellingPrice - $discountPrice) / $sellingPrice * 100);
-                                                            @endphp
-                                                            <br>
-                                                            <div class="on_sale">
-                                                                <span>{{ $discount }}% Off</span>
-                                                            </div>
                                                         @endif
                                                     </div>
                                                     <div class="rating_wrap">

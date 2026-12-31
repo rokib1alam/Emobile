@@ -94,4 +94,33 @@
         font-weight: bold;
         z-index: 2; /* Ensure the vertical text is in front of the image */
     }
+
+    /* বড় গোল discount badge — product card-এর ছবির ডানদিকের উপরের কোণে */
+    .product_box { position: relative; }
+    .off_round_badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background-color: #FF324D;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.05;
+        text-align: center;
+        z-index: 3;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        pointer-events: none;
+    }
+    .off_round_badge small { font-size: 12px; font-weight: 600; }
+    @media (max-width: 767px) {
+        .off_round_badge { width: 56px; height: 56px; font-size: 15px; top: 8px; right: 8px; }
+        .off_round_badge small { font-size: 11px; }
+    }
 </style>

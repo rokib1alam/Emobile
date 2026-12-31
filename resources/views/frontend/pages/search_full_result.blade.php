@@ -32,7 +32,9 @@
 
                 <div class="col-md-3 mb-4">
 
-                    <div class="card h-100">
+                    <div class="card h-100 position-relative">
+
+                        @include('frontend.partials.off_badge', ['badgeProduct' => $product])
 
                         <a href="{{ route('product.details', $product->product_slug) }}">
 
