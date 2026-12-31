@@ -183,20 +183,79 @@ class FrontendController extends Controller
         ));
     }
 
-    // Brand-এ click করলে ওই brand-এর product list
+    // Brand-এ click করলে shop/category product page-এর মতোই page আসবে:
+    // একই layout, বামে filter sidebar, ডানে একই product card grid।
+    // শুরুতে ওই brand tick করা থাকে; অন্য brand tick/untick করলেও filter কাজ করে।
     public function brandProducts($slug)
     {
         $brand = Brand::where('brand_slug', $slug)
             ->orWhere('id', $slug)
             ->firstOrFail();
 
-        $products = Product::where('brand_id', $brand->id)
-            ->where('status', 1)
-            ->with('colors')
-            ->orderBy('id', 'DESC')
-            ->paginate(12);
+        $brands = Brand::where('front_page', 1)
+            ->orWhere('id', $brand->id)
+            ->get();
 
-        return view('frontend.pages.brand_products', compact('brand', 'products'));
+        $sizes = Product::whereNotNull('size')->pluck('size')->flatMap(function($item){
+            return explode(',', $item);
+        })->unique()->values();
+
+        $colors = Product::whereNotNull('color')->pluck('color')->flatMap(function($item){
+            return explode(',', $item);
+        })->unique()->values();
+
+        $sort = request('sort');
+        $perPage = request('perPage') ?? 12;
+        $minPrice = request('min_price');
+        $maxPrice = request('max_price');
+
+        // প্রথমবার এলে এই brand-ই tick করা; filter form submit হলে
+        // (brand_filter markerসহ) tick করা brand গুলোই চলবে —
+        // সব tick তুলে দিলে সব product দেখাবে।
+        if (request()->has('brand_filter') || request()->has('brands')) {
+            $selectedBrandIds = $this->selectedBrandIds();
+        } else {
+            $selectedBrandIds = [$brand->id];
+        }
+
+        $query = Product::where('status', 1)->with('colors');
+
+        if (!empty($selectedBrandIds)) {
+            $query->whereIn('brand_id', $selectedBrandIds);
+        }
+
+        if ($minPrice !== null && $maxPrice !== null) {
+            $query->whereBetween('selling_price', [$minPrice, $maxPrice]);
+        }
+
+        if ($sort === 'popularity') {
+            $query->orderBy('product_views', 'DESC');
+        } elseif ($sort === 'newness') {
+            $query->orderBy('created_at', 'DESC');
+        } elseif ($sort === 'low_to_high') {
+            $query->orderBy('selling_price', 'ASC');
+        } elseif ($sort === 'high_to_low') {
+            $query->orderBy('selling_price', 'DESC');
+        } else {
+            $query->orderBy('id', 'DESC');
+        }
+
+        $products = $query->paginate($perPage)->appends(request()->query());
+        $this->calculateAndSortRatings($products);
+
+        return view('frontend.pages.category', [
+            'brand' => $brand,
+            'brands' => $brands,
+            'selectedBrandIds' => $selectedBrandIds,
+            'sizes' => $sizes,
+            'colors' => $colors,
+            'products' => $products,
+            'breadcrumb' => [
+                ['name' => 'Home', 'url' => route('index')],
+                ['name' => $brand->brand_name, 'url' => ''],
+            ],
+            'title' => $brand->brand_name,
+        ]);
     }
 
     // Shop page-এ tick করা brand গুলোর id (brands[] query থেকে)

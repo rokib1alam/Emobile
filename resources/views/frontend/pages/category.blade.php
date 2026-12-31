@@ -4,6 +4,13 @@
 @section('og_title'){{ $title ?? 'Products' }}@endsection
 @section('title','Product')
 @section('content')
+@php
+    // Brand page থেকে এলে controller tick করা brand পাঠায়;
+    // অন্য page-এ query-র brands[]-ই tick অবস্থা।
+    $effectiveBrandIds = isset($selectedBrandIds)
+        ? array_map('intval', (array) $selectedBrandIds)
+        : array_map('intval', (array) request('brands', []));
+@endphp
 <!-- START HEADER -->
 @include('frontend.layouts.nheader')
 <!-- END HEADER -->
@@ -39,7 +46,8 @@
             	<div class="row align-items-center mb-4 pb-1">
                     <div class="col-12">
                         <form method="GET">
-                            @foreach ((array) request('brands', []) as $selectedBrand)
+                            <input type="hidden" name="brand_filter" value="1">
+                            @foreach ($effectiveBrandIds as $selectedBrand)
                                 <input type="hidden" name="brands[]" value="{{ $selectedBrand }}">
                             @endforeach
                             @if (request('min_price') !== null)
@@ -79,7 +87,7 @@
                 </div>
                 <div class="row shop_container">
 
-                @foreach ($products as $featur)
+                @forelse ($products as $featur)
                     @php
                         $imgSrc = $featur->colors?->first()?->thumbnail 
                                 ?? $featur->thumbnail 
@@ -167,7 +175,11 @@
                         </div>
                     </div>
                 </div>
-                @endforeach
+                @empty
+                <div class="col-12 text-center py-5">
+                    <p>কোনো product পাওয়া যায়নি।</p>
+                </div>
+                @endforelse
                 </div>
         		<div class="row">
                     <div class="col-12">
@@ -198,6 +210,7 @@
                     <div class="widget">
                         <h5 class="widget_title">Brand</h5>
                         <form method="GET">
+                            <input type="hidden" name="brand_filter" value="1">
                             @if (request('sort'))
                                 <input type="hidden" name="sort" value="{{ request('sort') }}">
                             @endif
@@ -214,7 +227,7 @@
                                 @foreach($brands as $brand)
                                 <li>
                                     <div class="custome-checkbox">
-                                        <input class="form-check-input" type="checkbox" id="brand_{{ $brand->id }}" name="brands[]" value="{{ $brand->id }}" onchange="this.form.submit()" {{ in_array($brand->id, array_map('intval', (array) request('brands', []))) ? 'checked' : '' }}>
+                                        <input class="form-check-input" type="checkbox" id="brand_{{ $brand->id }}" name="brands[]" value="{{ $brand->id }}" onchange="this.form.submit()" {{ in_array($brand->id, $effectiveBrandIds) ? 'checked' : '' }}>
                                         <label class="form-check-label" for="brand_{{ $brand->id}}">
                                             <span>{{ $brand->brand_name}}</span>
                                         </label>
