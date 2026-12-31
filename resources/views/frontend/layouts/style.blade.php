@@ -123,4 +123,20 @@
         .off_round_badge { width: 56px; height: 56px; font-size: 15px; top: 8px; right: 8px; }
         .off_round_badge small { font-size: 11px; }
     }
+
+    /* Menu bar-এর ডানদিকে wishlist/cart icon (phone number-এর জায়গায়) */
+    .bottom_header .navbar { display: flex; align-items: center; }
+    .bottom_header .menu_bar_icons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .bottom_header .menu_bar_icons > li { position: relative; }
+    .bottom_header .menu_bar_icons > li > .nav-link { padding: 14px 10px; }
+    @media (max-width: 767px) {
+        .bottom_header .menu_bar_icons > li > .nav-link { padding: 10px 7px; }
+        .bottom_header .menu_bar_icons .amount { display: none; }
+    }
 </style>

@@ -66,63 +66,27 @@
                         </div>
                     </form>
                 </div>
-                @php
-                    $wishlist= \App\Models\Wishlist::where('user_id', Auth::id())->count();
-                @endphp
-    
+
                 <ul class="navbar-nav attr-nav align-items-center">
                     <li><a href="{{ route('login') }}" class="nav-link"><i class="linearicons-user"></i></a></li>
-                    <li><a href="#" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
-                    <li class="dropdown cart_dropdown">
-                        <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
-                            <i class="linearicons-bag2"></i>
-                            <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
-                            <span class="amount" id="cart-total-amount">
-                                <span class="currency_symbol">{{ $setting->currency }}</span>{{ Cart::subtotal() }}
-                            </span>
-                        </a>
-                        
-                        <div class="cart_box cart_right dropdown-menu dropdown-menu-right">
-                            <ul id="cart-list" class="cart_list">
-                                @forelse(Cart::content() as $item)
-                                    <li>
-                                        <a href="javascript:void(0);" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a>
-                                        <a href="#">
-                                            <img src="{{ asset($item->options->thumbnail) }}" alt="cart_thumb"> 
-                                            {{ Str::limit($item->name, 20) }}
-                                        </a>
-                                        <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
-                                    </li>
-                                @empty
-                                    <li>No items in cart.</li>
-                                @endforelse
-                            </ul>
-                            
-                            <div class="cart_footer">
-                                <p id="cart-total" style="text-align: center;"><strong >Subtotal:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
-                                <p class="cart_buttons">
-                                    <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">View Cart</a>
-                                    <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">Checkout</a>
-                                </p>
-                            </div>
-                        </div>
-                    </li>
+
+
                 </ul>
-                
+
             </div>
         </div>
     </div>
     <!--Category Header Start-->
     <div class="bottom_header dark_skin main_menu_uppercase border-top border-bottom">
     	<div class="custom-container">
-            <div class="row"> 
+            <div class="row">
             	<div class="col-lg-3 col-md-4 col-sm-6 col-3">
                 	<div class="categories_wrap">
                         <button type="button" data-bs-toggle="collapse" data-bs-target="#navCatContent" aria-expanded="false" class="categories_btn">
                             <i class="linearicons-menu"></i><span>All Categories </span>
                         </button>
                         <div id="navCatContent" class="nav_cat navbar nav collapse">
-                            
+
                             <ul>
                                 @foreach($categories as $category)
                                 <li class="dropdown dropdown-mega-menu">
@@ -171,25 +135,25 @@
                                     </ul>
                                 </li> --}}
                             </ul>
-                            
+
                             <div class="more_categories">More Categories</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-9 col-md-8 col-sm-6 col-9">
                 	<nav class="navbar navbar-expand-lg">
-                        <button class="navbar-toggler side_navbar_toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSidetoggle" aria-expanded="false"> 
+                        <button class="navbar-toggler side_navbar_toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSidetoggle" aria-expanded="false">
                              <span class="ion-android-menu"></span>
                          </button>
                          <div class="pr_search_icon">
                              <a href="javascript:;" class="nav-link pr_search_trigger"><i class="linearicons-magnifier"></i></a>
-                         </div> 
+                         </div>
                          <div class="collapse navbar-collapse mobile_side_menu" id="navbarSidetoggle">
                             <ul class="navbar-nav">
                                  <li class="dropdown">
                                      <a data-bs-toggle="dropdown" class="nav-link dropdown-toggle active" href="#">Home</a>
                                      <div class="dropdown-menu">
-                                         <ul> 
+                                         <ul>
                                              <li><a class="dropdown-item nav-link nav_item" href="index.html">Fashion 1</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="index-2.html">Fashion 2</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="index-3.html">Furniture 1</a></li>
@@ -197,14 +161,14 @@
                                              <li><a class="dropdown-item nav-link nav_item active" href="index-5.html">Electronics 1</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="index-6.html">Electronics 2</a></li>
                                          </ul>
-                                     </div>   
+                                     </div>
                                  </li>
                                  <li class="dropdown">
                                      <a class="dropdown-toggle nav-link" href="#" data-bs-toggle="dropdown">Pages</a>
                                      <div class="dropdown-menu">
-                                         <ul> 
-                                             <li><a class="dropdown-item nav-link nav_item" href="{{ url('about') }}">About Us</a></li> 
-                                             <li><a class="dropdown-item nav-link nav_item" href="contact.html">Contact Us</a></li> 
+                                         <ul>
+                                             <li><a class="dropdown-item nav-link nav_item" href="{{ url('about') }}">About Us</a></li>
+                                             <li><a class="dropdown-item nav-link nav_item" href="contact.html">Contact Us</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="faq.html">Faq</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="404.html">404 Error Page</a></li>
                                              <li><a class="dropdown-item nav-link nav_item" href="{{route('login')}}">Login</a></li>
@@ -218,7 +182,7 @@
                                      <div class="dropdown-menu">
                                          <ul class="mega-menu d-lg-flex">
                                              <li class="mega-menu-col col-lg-3">
-                                                 <ul> 
+                                                 <ul>
                                                      <li class="dropdown-header">Woman's</li>
                                                      <li><a class="dropdown-item nav-link nav_item" href="shop-list-left-sidebar.html">Vestibulum sed</a></li>
                                                      <li><a class="dropdown-item nav-link nav_item" href="shop-left-sidebar.html">Donec porttitor</a></li>
@@ -286,12 +250,12 @@
                                              <li>
                                                  <a class="dropdown-item menu-link dropdown-toggler" href="#">Grids</a>
                                                  <div class="dropdown-menu">
-                                                     <ul> 
+                                                     <ul>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-three-columns.html">3 columns</a></li>
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-four-columns.html">4 columns</a></li> 
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-left-sidebar.html">Left Sidebar</a></li> 
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-four-columns.html">4 columns</a></li>
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-left-sidebar.html">Left Sidebar</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-right-sidebar.html">right Sidebar</a></li>
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-standard-left-sidebar.html">Standard Left Sidebar</a></li> 
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-standard-left-sidebar.html">Standard Left Sidebar</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-standard-right-sidebar.html">Standard right Sidebar</a></li>
                                                      </ul>
                                                  </div>
@@ -299,10 +263,10 @@
                                              <li>
                                                  <a class="dropdown-item menu-link dropdown-toggler" href="#">Masonry</a>
                                                  <div class="dropdown-menu">
-                                                     <ul> 
+                                                     <ul>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-three-columns.html">3 columns</a></li>
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-four-columns.html">4 columns</a></li> 
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-left-sidebar.html">Left Sidebar</a></li> 
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-four-columns.html">4 columns</a></li>
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-left-sidebar.html">Left Sidebar</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-masonry-right-sidebar.html">right Sidebar</a></li>
                                                      </ul>
                                                  </div>
@@ -310,11 +274,11 @@
                                              <li>
                                                  <a class="dropdown-item menu-link dropdown-toggler" href="#">Single Post</a>
                                                  <div class="dropdown-menu">
-                                                     <ul> 
+                                                     <ul>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-single.html">Default</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-single-left-sidebar.html">left sidebar</a></li>
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-single-slider.html">slider post</a></li> 
-                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-single-video.html">video post</a></li> 
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-single-slider.html">slider post</a></li>
+                                                         <li><a class="dropdown-item nav-link nav_item" href="blog-single-video.html">video post</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-single-audio.html">audio post</a></li>
                                                      </ul>
                                                  </div>
@@ -322,7 +286,7 @@
                                              <li>
                                                  <a class="dropdown-item menu-link dropdown-toggler" href="#">List</a>
                                                  <div class="dropdown-menu">
-                                                     <ul> 
+                                                     <ul>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-list-left-sidebar.html">left sidebar</a></li>
                                                          <li><a class="dropdown-item nav-link nav_item" href="blog-list-right-sidebar.html">right sidebar</a></li>
                                                      </ul>
@@ -338,7 +302,7 @@
                                              <li class="mega-menu-col col-lg-9">
                                                  <ul class="d-lg-flex">
                                                      <li class="mega-menu-col col-lg-4">
-                                                         <ul> 
+                                                         <ul>
                                                              <li class="dropdown-header">Shop Page Layout</li>
                                                              <li><a class="dropdown-item nav-link nav_item" href="shop-list.html">shop List view</a></li>
                                                              <li><a class="dropdown-item nav-link nav_item" href="shop-list-left-sidebar.html">shop List Left Sidebar</a></li>
@@ -375,7 +339,7 @@
                                                          <div class="shop_banner">
                                                              <div class="banner_img overlay_bg_40">
                                                                  <img src="{{asset('/')}}frontend/assets/images/shop_banner3.jpg" alt="shop_banner"/>
-                                                             </div> 
+                                                             </div>
                                                              <div class="shop_bn_content">
                                                                  <h5 class="text-uppercase shop_subtitle">New Collection</h5>
                                                                  <h3 class="text-uppercase shop_title">Sale 30% Off</h3>
@@ -388,13 +352,49 @@
                                          </ul>
                                      </div>
                                  </li>
-                                 <li><a class="nav-link nav_item" href="contact.html">Contact Us</a></li> 
+                                 <li><a class="nav-link nav_item" href="contact.html">Contact Us</a></li>
                             </ul>
                          </div>
-                         <div class="contact_phone contact_support">
-                             <i class="linearicons-phone-wave"></i>
-                             <span>123-456-7689</span>
-                         </div>
+                         <ul class="navbar-nav attr-nav align-items-center menu_bar_icons">
+                            @php
+                                $wishlist = \App\Models\Wishlist::where('user_id', Auth::id())->count();
+                            @endphp
+                            <li><a href="{{ route('wishlist') }}" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
+                            <li class="dropdown cart_dropdown">
+                        <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
+                            <i class="linearicons-bag2"></i>
+                            <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
+                            <span class="amount" id="cart-total-amount">
+                                <span class="currency_symbol">{{ $setting->currency }}</span>{{ Cart::subtotal() }}
+                            </span>
+                        </a>
+
+                        <div class="cart_box cart_right dropdown-menu dropdown-menu-right">
+                            <ul id="cart-list" class="cart_list">
+                                @forelse(Cart::content() as $item)
+                                    <li>
+                                        <a href="javascript:void(0);" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a>
+                                        <a href="#">
+                                            <img src="{{ asset($item->options->thumbnail) }}" alt="cart_thumb">
+                                            {{ Str::limit($item->name, 20) }}
+                                        </a>
+                                        <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
+                                    </li>
+                                @empty
+                                    <li>No items in cart.</li>
+                                @endforelse
+                            </ul>
+
+                            <div class="cart_footer">
+                                <p id="cart-total" style="text-align: center;"><strong >Subtotal:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
+                                <p class="cart_buttons">
+                                    <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">View Cart</a>
+                                    <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">Checkout</a>
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                        </ul>
                     </nav>
                 </div>
             </div>
