@@ -139,7 +139,7 @@
       $('body').on('click', '.deactive_featurd', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/not-featured') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/not-featured') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',
@@ -156,7 +156,7 @@
       $('body').on('click', '.active_featurd', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/active-featured') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/active-featured') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',
@@ -173,12 +173,12 @@
       $('body').on('click', '.deactive_deal', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/not-deal') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/not-deal') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',
               success: function(data) {
-                  toastr.success('Product is no longer featured.');
+                  toastr.success('Product is no longer in Today Deal.');
                   table.ajax.reload(); // Reload DataTable on success
               },
               error: function(xhr) {
@@ -190,7 +190,7 @@
       $('body').on('click', '.active_deal', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/active-deal') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/active-deal') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',
@@ -207,12 +207,12 @@
       $('body').on('click', '.deactive_status', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/not-status') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/not-status') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',
               success: function(data) {
-                  toastr.success('Product is no longer featured.');
+                  toastr.success('Product Status Inactive.');
                   table.ajax.reload(); // Reload DataTable on success
               },
               error: function(xhr) {
@@ -224,7 +224,7 @@
       $('body').on('click', '.active_status', function(e) {
         e.preventDefault();
           var id = $(this).data('id');
-          var url = "{{ url('/product/active-status') }}/" + id; // Assuming your route is correctly defined
+          var url = "{{ url('/admin/product/active-status') }}/" + id; // Assuming your route is correctly defined
           $.ajax({
               url: url,
               type: 'GET',

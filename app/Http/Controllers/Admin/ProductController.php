@@ -152,7 +152,7 @@ class ProductController extends BaseController
                         } else {
 
                             return '<a
-                                href=""
+                                href="javascript:void(0)"
                                 data-id="' . $row->id . '"
                                 class="active_featurd">
 
@@ -189,7 +189,7 @@ class ProductController extends BaseController
                         } else {
 
                             return '<a
-                                href=""
+                                href="javascript:void(0)"
                                 data-id="' . $row->id . '"
                                 class="active_deal">
 
@@ -226,7 +226,7 @@ class ProductController extends BaseController
                         } else {
 
                             return '<a
-                                href=""
+                                href="javascript:void(0)"
                                 data-id="' . $row->id . '"
                                 class="active_status">
 
