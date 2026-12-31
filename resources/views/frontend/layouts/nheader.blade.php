@@ -187,13 +187,6 @@
                             </a>
                         @endif
                     </li>
-                    <li>
-                        <a href="{{ route('cart.view') }}" class="nav-link" title="Cart">
-                            <i class="linearicons-bag2"></i>
-                            <span>Cart</span>
-                            <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
-                        </a>
-                    </li>
                     @include('frontend.layouts.language-selector')
                 </ul>
 
