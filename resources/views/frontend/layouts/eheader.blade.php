@@ -73,12 +73,11 @@
                 <ul class="navbar-nav attr-nav align-items-center">
                     <li><a href="{{ route('login') }}" class="nav-link"><i class="linearicons-user"></i></a></li>
                     <li><a href="#" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
-                    {{-- Cart icon: ভাই নিজে ঠিক করবেন বলে comment করে রাখা
                     <li class="dropdown cart_dropdown">
                         <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
                             <i class="linearicons-bag2"></i>
                             <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
-                            <span class="amount" id="cart-total">
+                            <span class="amount" id="cart-total-amount">
                                 <span class="currency_symbol">{{ $setting->currency }}</span>{{ Cart::subtotal() }}
                             </span>
                         </a>
@@ -87,9 +86,6 @@
                             <ul id="cart-list" class="cart_list">
                                 @forelse(Cart::content() as $item)
                                     <li>
-                    --}}
-                                        {{-- <a href="{{ route('cart.remove', $item->rowId) }}" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a> --}}
-                    {{--
                                         <a href="javascript:void(0);" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a>
                                         <a href="#">
                                             <img src="{{ asset($item->options->thumbnail) }}" alt="cart_thumb"> 
@@ -111,7 +107,6 @@
                             </div>
                         </div>
                     </li>
-                    --}}
                 </ul>
                 
             </div>

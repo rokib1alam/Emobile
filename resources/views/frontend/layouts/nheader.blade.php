@@ -96,73 +96,44 @@
                 </script>
 
 
-                {{-- RIGHT ICONS --}}
-                {{-- <ul class="navbar-nav attr-nav align-items-center">
-                    
-                    <li>
-                        @if(Auth::check())
-                            <a href="{{ route('dashboard') }}"
-                               class="nav-link">
-                                @if(Auth::user()->image)
-
-                                    <img src="{{ asset(Auth::user()->image) }}"
-                                         alt="{{ Auth::user()->name }}"
-                                         style="width:30px;height:30px;border-radius:50%;object-fit:cover;">
-                                @else
-                                    <i class="linearicons-user"></i>
-                                @endif
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}"
-                               class="nav-link">
-                                <i class="linearicons-user"></i>
-                            </a>
-                        @endif
-                    </li>
-                   
-                        @php
-                            $wishlist= \App\Models\Wishlist::where('user_id', Auth::id())->count();
-                        @endphp
-                    <li><a href="{{ route('wishlist') }}" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
-                    
-                    <li class="dropdown cart_dropdown">
-                            <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
-                                <i class="linearicons-bag2"></i>
-                                <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
-                                <span class="amount" id="cart-total">
-                                    <span class="currency_symbol">{{ $setting->currency }}</span>{{ Cart::subtotal() }}
-                                </span>
-                            </a>
-                            
-                            <div class="cart_box cart_right dropdown-menu dropdown-menu-right">
-                                <ul id="cart-list" class="cart_list">
-                                    @forelse(Cart::content() as $item)
-                                        <li>
-                                            <a href="javascript:void(0);" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a>
-                                            <a href="#">
-                                                <img src="{{ asset($item->options->thumbnail) }}" alt="cart_thumb">
-                                                {{ Str::limit($item->name, 20) }}
-                                            </a>
-                                            <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
-                                        </li>
-                                    @empty
-                                        <li>{{ __('site.cart.no_items') }}</li>
-                                    @endforelse
-                                </ul>
-
-                                <div class="cart_footer">
-                                    <p id="cart-total" style="text-align: center;"><strong>{{ __('site.cart.subtotal') }}:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
-                                    <p class="cart_buttons">
-                                        <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">{{ __('site.cart.view_cart') }}</a>
-                                        <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">{{ __('site.cart.checkout') }}</a>
-                                    </p>
-                                </div>
-                            </div>
-                    </li>
-                </ul> --}}
-
                 {{-- ACCOUNT: অ্যাডমিন লগইন থাকলে অ্যাডমিনের নাম, ইউজার লগইন থাকলে ইউজারের নাম --}}
                 <ul class="navbar-nav attr-nav align-items-center">
+                    @php
+                        $wishlist = \App\Models\Wishlist::where('user_id', Auth::id())->count();
+                    @endphp
+                    <li><a href="{{ route('wishlist') }}" class="nav-link"><i class="linearicons-heart"></i><span class="wishlist_count">{{ $wishlist }}</span></a></li>
+                    <li class="dropdown cart_dropdown">
+                        <a class="nav-link cart_trigger" href="#" data-bs-toggle="dropdown">
+                            <i class="linearicons-bag2"></i>
+                            <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
+                            <span class="amount" id="cart-total-amount">
+                                <span class="currency_symbol">{{ $setting->currency }}</span>{{ Cart::subtotal() }}
+                            </span>
+                        </a>
+                        <div class="cart_box cart_right dropdown-menu dropdown-menu-right">
+                            <ul id="cart-list" class="cart_list">
+                                @forelse(Cart::content() as $item)
+                                    <li id="cart-item-{{ $item->rowId }}">
+                                        <a href="javascript:void(0);" class="item_remove remove-cart-item" data-id="{{ $item->rowId }}"><i class="ion-close"></i></a>
+                                        <a href="#">
+                                            <img src="{{ asset($item->options->thumbnail) }}" alt="cart_thumb">
+                                            {{ Str::limit($item->name, 20) }}
+                                        </a>
+                                        <span class="cart_quantity">{{ $item->qty }} x <span class="cart_amount"><span class="price_symbole">{{ $setting->currency }}</span>{{ $item->price }}</span></span>
+                                    </li>
+                                @empty
+                                    <li>{{ __('site.cart.no_items') }}</li>
+                                @endforelse
+                            </ul>
+                            <div class="cart_footer">
+                                <p id="cart-total" style="text-align: center;"><strong>{{ __('site.cart.subtotal') }}:</strong> <span class="cart_price"><span class="price_symbole">{{ $setting->currency }}</span>{{ Cart::subtotal() }}</span></p>
+                                <p class="cart_buttons">
+                                    <a href="{{ route('cart.view') }}" class="btn btn-fill-line view-cart">{{ __('site.cart.view_cart') }}</a>
+                                    <a href="{{ route('checkout') }}" class="btn btn-fill-out checkout">{{ __('site.cart.checkout') }}</a>
+                                </p>
+                            </div>
+                        </div>
+                    </li>
                     <li>
                         @if(Auth::guard('admin')->check())
                             <a href="{{ url('/admin/dashboard') }}" class="nav-link">

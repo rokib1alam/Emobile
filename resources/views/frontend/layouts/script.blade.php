@@ -109,13 +109,21 @@ $(document).ready(function() {
             type: 'GET',
             success: function(data) {
                 $('#cart-count').text(data.cartCount);
+                $('.cart_count').text(data.cartCount);
 
-                // Only update the inner price, not the whole <p>
+                // Header-এর bag icon-এর পাশের amount আর mini-cart-এর subtotal — দুটোই বদলাও
+                $('#cart-total-amount').html(
+                    '<span class="currency_symbol">{{ $setting->currency }}</span>' + data.subtotal
+                );
                 $('#cart-total .cart_price').html(
                     '<span class="price_symbole">{{ $setting->currency }}</span>' + data.subtotal
                 );
 
                 $('#cart-list').empty();
+
+                if (!data.cartItems || data.cartItems.length === 0) {
+                    $('#cart-list').append('<li>{{ __('site.cart.no_items') }}</li>');
+                }
 
                 $.each(data.cartItems, function(index, item) {
                     $('#cart-list').append(
