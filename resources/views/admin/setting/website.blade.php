@@ -184,6 +184,17 @@
                                     </div>
                                 </div>
 
+                                @if(auth('admin')->user() && auth('admin')->user()->hasAnyRole(['super-admin', 'superadmin']))
+                                <strong class="text-center text-success"> -- Contact Page Map -- </strong> <br>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Google Map Embed Code / Link</label>
+                                        <textarea id="map_embed" name="map_embed" rows="3" class="form-control" placeholder="Google Maps থেকে Share > Embed a map-এর iframe code অথবা embed link বসান। খালি রাখলে default ঠিকানার map দেখাবে।">{{ $website->map_embed ?? '' }}</textarea>
+                                        <small class="text-muted">শুধু Super Admin এই ঘর বদলাতে পারবে।</small>
+                                    </div>
+                                </div>
+                                @endif
+
                                 <strong class="text-center text-success"> -- Logo and Favicon -- </strong> <br>
                                 <div class="col-md-6">
                                     @if(isset($website) && $website->logo)

@@ -17,7 +17,7 @@ class Setting extends Model
         'currency', 'phone_one', 'phone_two', 'main_email',
         'support_email', 'logo', 'favicon', 'address','opening_time',
         'facebook', 'twitter', 'instragram', 'linkedin', 'youtube',
-        'bank_name', 'account_name', 'account_number', 'branch'
+        'bank_name', 'account_name', 'account_number', 'branch', 'map_embed'
     ];
 
     private static function getImageUrl($imageFile, $directory, $resizeWidth = null, $resizeHeight = null)
@@ -94,6 +94,11 @@ class Setting extends Model
         $setting->account_name = $request->account_name;
         $setting->account_number = $request->account_number;
         $setting->branch = $request->branch;
+        // Map embed শুধু Super Admin বসাতে পারবে (controller-এ যাচাই হয়);
+        // request-এ না থাকলে আগের মানই থাকবে
+        if ($request->has('map_embed')) {
+            $setting->map_embed = $request->map_embed;
+        }
 
         $setting->save();
     }

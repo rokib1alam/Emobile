@@ -110,35 +110,6 @@
                                 </div>
 
 
-                                <!-- Product Code -->
-                                <div class="col-md-6">
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Product Code
-                                            <sup class="text-size-20 top-1">*</sup>
-                                        </label>
-
-                                        <div class="input-group">
-
-                                            <input
-                                                id="product_code"
-                                                type="text"
-                                                name="product_code"
-                                                class="form-control"
-                                                value="{{ $product->product_code }}"
-                                                required
-                                                placeholder="Product Code"
-                                            >
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
                                 <!-- Category / Subcategory -->
                                 <div class="col-md-6">
 
@@ -188,37 +159,6 @@
                                                     @endforeach
 
                                                 @endforeach
-
-                                            </select>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- Child Category -->
-                                <div class="col-md-6">
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Child Category
-                                            <sup class="text-size-20 top-1">*</sup>
-                                        </label>
-
-                                        <div class="input-group">
-
-                                            <select
-                                                name="childcategory_id"
-                                                id="childcategory_id"
-                                                class="form-control"
-                                            >
-
-                                                <option value="">
-                                                    == Select Child Category ==
-                                                </option>
 
                                             </select>
 
@@ -296,55 +236,6 @@
                                             </select>
 
                                         </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- Unit -->
-                                <div class="col-md-6">
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Unit
-                                            <sup class="text-size-20 top-1">*</sup>
-                                        </label>
-
-                                        <div class="input-group">
-
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                name="unit"
-                                                value="{{ $product->unit }}"
-                                                required
-                                            >
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- Tags -->
-                                <div class="col-md-6">
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Tags
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="tags"
-                                            class="form-control"
-                                            value="{{ $product->tags }}"
-                                            data-role="tagsinput"
-                                        >
 
                                     </div>
 
@@ -971,95 +862,6 @@
 <script>
 
 $(document).ready(function () {
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Child Category
-    |--------------------------------------------------------------------------
-    */
-
-    function loadChildCategories(
-        subcategoryId,
-        selectedChildId = "{{ $product->childcategory_id }}"
-    ) {
-
-        if (!subcategoryId) {
-            return;
-        }
-
-        $.ajax({
-
-            url:
-                "{{ url('/get-child-category/') }}/" +
-                subcategoryId,
-
-            type: 'GET',
-
-            success: function (data) {
-
-                $('#childcategory_id').empty();
-
-                $('#childcategory_id').append(
-                    '<option value="">== Select Child Category ==</option>'
-                );
-
-                $.each(
-                    data,
-                    function (key, item) {
-
-                        $('#childcategory_id').append(
-
-                            '<option value="' +
-                            item.id +
-                            '"' +
-                            (
-                                selectedChildId ==
-                                item.id
-                                    ? ' selected'
-                                    : ''
-                            ) +
-                            '>' +
-                            item.childcategory_name +
-                            '</option>'
-
-                        );
-
-                    }
-                );
-
-            }
-
-        });
-
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Load Existing Child Category
-    |--------------------------------------------------------------------------
-    */
-
-    loadChildCategories(
-        $('#subcategory_id').val()
-    );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Change Subcategory
-    |--------------------------------------------------------------------------
-    */
-
-    $('#subcategory_id').change(function () {
-
-        loadChildCategories(
-            $(this).val(),
-            ''
-        );
-
-    });
 
 
     /*

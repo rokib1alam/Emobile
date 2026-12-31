@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Subcategory;
 use App\Models\About;
 use App\Models\ContactMessage;
-use App\Models\Childcategory;
 use App\Models\Product;
 use App\Models\ProductColor;
 use App\Models\Slider;
@@ -65,7 +64,7 @@ class FrontendController extends Controller
             ->get();
         $top_rated_products = $this->calculateAndSortRatings($top_rated_products); // Assign Return Value
 
-        $home_category = Category::where('home_page', 1)->with(['subcategories.childCategories', 'ads'])->orderBy('category_name', 'DESC')->get();
+        $home_category = Category::where('home_page', 1)->with(['subcategories', 'ads'])->orderBy('category_name', 'DESC')->get();
         $settings = Setting::all();
 
         return view('frontend.pages.index', compact(
@@ -90,7 +89,7 @@ class FrontendController extends Controller
     //Single Page
     public function product_details($slug){
         // Fetch categories with subcategories and child categories
-            $categories=Category::with('subcategories.childCategories')->get();
+            $categories=Category::with('subcategories')->get();
         // Fetch the product details based on the slug
             $product=Product::where('product_slug',$slug)->with('colors')->first();
                      Product::where('product_slug',$slug)->increment('product_views');
@@ -184,6 +183,22 @@ class FrontendController extends Controller
         ));
     }
 
+    // Brand-এ click করলে ওই brand-এর product list
+    public function brandProducts($slug)
+    {
+        $brand = Brand::where('brand_slug', $slug)
+            ->orWhere('id', $slug)
+            ->firstOrFail();
+
+        $products = Product::where('brand_id', $brand->id)
+            ->where('status', 1)
+            ->with('colors')
+            ->orderBy('id', 'DESC')
+            ->paginate(12);
+
+        return view('frontend.pages.brand_products', compact('brand', 'products'));
+    }
+
     public function slugHandler($slug)
     {
         // Common values
@@ -230,19 +245,6 @@ class FrontendController extends Controller
             }
         }
 
-        // ChildCategory check
-        if (!isset($query)) {
-            $childcategory = Childcategory::where('childcategory_slug', $slug)->first();
-            if ($childcategory) {
-                $query = Product::where('childcategory_id', $childcategory->id);
-                $title = $childcategory->childcategory_name;
-                $breadcrumb = [
-                    ['name' => 'Home', 'url' => route('index')],
-                    ['name' => $childcategory->childcategory_name, 'url' => ''],
-                ];
-                $type = 'childcategory';
-            }
-        }
 
         if (isset($query)) {
             // Apply price filtering
@@ -271,7 +273,7 @@ class FrontendController extends Controller
                 'products' => $products,
                 'breadcrumb' => $breadcrumb,
                 'title' => $title,
-                $type => $$type, // dynamically pass category/subcategory/childcategory
+                $type => $$type, // dynamically pass category/subcategory
             ]);
         }
         abort(404);
@@ -295,11 +297,6 @@ class FrontendController extends Controller
             "%{$query}%"
         )->pluck('id');
 
-        $childcategory_ids = Childcategory::where(
-            'childcategory_name',
-            'LIKE',
-            "%{$query}%"
-        )->pluck('id');
 
 
         $products = Product::with('colors')
@@ -320,10 +317,6 @@ class FrontendController extends Controller
             ->orWhereIn(
                 'subcategory_id',
                 $subcategory_ids
-            )
-            ->orWhereIn(
-                'childcategory_id',
-                $childcategory_ids
             )
             ->limit(10)
             ->get();
@@ -409,11 +402,6 @@ class FrontendController extends Controller
             "%{$query}%"
         )->pluck('id');
 
-        $childcategory_ids = Childcategory::where(
-            'childcategory_name',
-            'LIKE',
-            "%{$query}%"
-        )->pluck('id');
 
 
         $products = Product::with('colors')
@@ -434,10 +422,6 @@ class FrontendController extends Controller
             ->orWhereIn(
                 'subcategory_id',
                 $subcategory_ids
-            )
-            ->orWhereIn(
-                'childcategory_id',
-                $childcategory_ids
             )
             ->orderBy(
                 'id',

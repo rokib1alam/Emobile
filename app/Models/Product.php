@@ -107,8 +107,11 @@ class Product extends Model
         $product->subcategory_id =
             $request->subcategory_id;
 
-        $product->childcategory_id =
-            $request->childcategory_id ?: null;
+        // Child Category বাদ — আগের data যেমন আছে থাকবে, নতুন করে বসবে না
+        if ($request->has('childcategory_id')) {
+            $product->childcategory_id =
+                $request->childcategory_id ?: null;
+        }
 
 
         /*
@@ -139,14 +142,23 @@ class Product extends Model
                 '-'
             );
 
-        $product->product_code =
-            $request->product_code;
+        // Product Code / Unit / Tags form থেকে বাদ — আগের মান থাকবে,
+        // নতুন product-এ খালি থাকলে নিরাপদ default বসবে
+        if ($request->filled('product_code')) {
+            $product->product_code = $request->product_code;
+        } elseif (!$product->exists && empty($product->product_code)) {
+            $product->product_code = 'SKU-' . strtoupper(Str::random(8));
+        }
 
-        $product->unit =
-            $request->unit;
+        if ($request->filled('unit')) {
+            $product->unit = $request->unit;
+        } elseif (!$product->exists && empty($product->unit)) {
+            $product->unit = 'pcs';
+        }
 
-        $product->tags =
-            $request->tags;
+        if ($request->has('tags')) {
+            $product->tags = $request->tags;
+        }
 
         $product->material =
             $request->material;
@@ -183,8 +195,9 @@ class Product extends Model
         $product->stock_quantity =
             $request->stock_quantity;
 
-        $product->warehouse =
-            $request->warehouse;
+        if ($request->has('warehouse')) {
+            $product->warehouse = $request->warehouse;
+        }
 
 
         /*

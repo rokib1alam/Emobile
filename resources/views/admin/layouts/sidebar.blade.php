@@ -91,11 +91,6 @@
                                 href="{{route('subcategory.index')}}">{{ __('admin.subcategories') }}</a>
                             </li>
                         @endcan
-                        @can('view childcategory')
-                            <li class="pc-item"><a class="pc-link"
-                                href="{{route('childcategory.index')}}">{{ __('admin.childcategories') }}</a>
-                            </li>
-                        @endcan
                         @can('view ads')
                             <li class="pc-item"><a class="pc-link"
                                 href="{{route('ads.index')}}">{{ __('admin.ads_manager') }}</a>

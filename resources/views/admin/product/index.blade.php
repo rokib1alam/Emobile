@@ -50,16 +50,6 @@
                   @endforeach
                 </select>
               </div>
-              {{-- For Warehouse --}}
-              <div class="form-group col-3">
-                <label for="">Warehouse</label>
-                <select name="warehouse" id="warehouse" class="form-control submitable">
-                  <option value="">All</option>
-                  @foreach ($warehouses as $warehouse )
-                    <option value="{{$warehouse->id}}">{{$warehouse->warehouse_name}}</option>
-                  @endforeach
-                </select>
-              </div>
               {{-- For Status --}}
               <div class="form-group col-3">
                 <label for="">Status</label>
@@ -78,7 +68,6 @@
                       <th>SL</th>
                       <th>Thumbnail</th>
                       <th>Name</th>
-                      <th>Code</th>
                       <th>Category</th>
                       <th>Subcategory</th>
                       <th>Brand</th>
@@ -96,7 +85,6 @@
                       <th>SL</th>
                       <th>Thumbnail</th>
                       <th>Name</th>
-                      <th>Code</th>
                       <th>Category</th>
                       <th>Subcategory</th>
                       <th>Brand</th>
@@ -131,14 +119,12 @@
               e.category_id=$("#category_id").val();              
               e.brand_id=$("#brand_id").val();              
               e.status=$("#status").val();              
-              e.warehouse=$("#warehouse").val();              
             }
           },
           columns: [
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'thumbnail', name: 'thumbnail' },
                 { data: 'product_name', name: 'product_name' },
-                { data: 'product_code', name: 'product_code' },
                 { data: 'category_name', name: 'category_name' },
                 { data: 'subcategory_name', name: 'subcategory_name' },
                 { data: 'brand_name', name: 'brand_name' },  

@@ -147,6 +147,9 @@ Route::group([], function () {
         return 'Sitemap generated!';
     });
 
+    // Brand অনুযায়ী product list
+    Route::get('/brand-products/{slug}', [FrontendController::class, 'brandProducts'])->name('brand.products');
+
     // Catch-all slug route (must be last)
     Route::get('{slug}', [FrontendController::class, 'slugHandler'])->name('slug.handler');
 });

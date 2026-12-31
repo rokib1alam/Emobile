@@ -138,9 +138,6 @@
                                                     <li class="mega-menu-col col-lg-6">
                                                         <ul>
                                                             <li class="dropdown-header">{{ $subcategory->subcategory_name }}</li>
-                                                            @foreach($subcategory->childcategories as $childcategory)
-                                                            <li><a class="dropdown-item nav-link nav_item" href="#">{{ $childcategory->childcategory_name }}</a></li>
-                                                            @endforeach
                                                         </ul>
                                                     </li>
                                                     @endforeach

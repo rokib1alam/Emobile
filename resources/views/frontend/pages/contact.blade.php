@@ -70,6 +70,43 @@
 </div>
 <!-- END SECTION CONTACT -->
 
+<!-- START SECTION LOCATION / MAP -->
+<div class="section pt-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="heading_s1">
+                    <h2>Our Location</h2>
+                </div>
+                <p class="leads">{{ $setting->address ?: 'Anupom Super Market (4th Floor), Chandona Chourasta, Gazipur' }}</p>
+                @php
+                    // Admin setting-এ embed code/link থাকলে সেটা, না হলে default ঠিকানার map
+                    $mapEmbed = trim((string) ($setting->map_embed ?? ''));
+                    $mapSrc = null;
+                    if ($mapEmbed !== '') {
+                        if (preg_match('/src=["\']([^"\']+)["\']/', $mapEmbed, $m)) {
+                            $mapSrc = html_entity_decode($m[1]);
+                        } elseif (str_starts_with($mapEmbed, 'http')) {
+                            $mapSrc = $mapEmbed;
+                        }
+                        // শুধু Google Maps embed-ই চলবে
+                        if ($mapSrc && !preg_match('#^https://(www\.)?google\.[^/]+/maps#', $mapSrc)) {
+                            $mapSrc = null;
+                        }
+                    }
+                    if (!$mapSrc) {
+                        $mapSrc = 'https://www.google.com/maps?q=' . urlencode($setting->address ?: 'Anupom Super Market, Chandona Chourasta, Gazipur') . '&output=embed';
+                    }
+                @endphp
+                <div class="ratio ratio-16x9" style="min-height:350px;">
+                    <iframe src="{{ $mapSrc }}" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Our Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END SECTION LOCATION / MAP -->
+
 <!-- START SECTION CONTACT -->
 <div class="section pt-0">
 	<div class="container">

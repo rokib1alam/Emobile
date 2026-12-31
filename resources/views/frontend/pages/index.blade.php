@@ -978,7 +978,7 @@
                         @foreach ($brands as $brand)
                             <div class="item">
                                 <div class="cl_logo">
-                                    <a href="" title="{{$brand->brand_name}}">
+                                    <a href="{{ route('brand.products', $brand->brand_slug ?: $brand->id) }}" title="{{$brand->brand_name}}">
                                         <img src="{{asset($brand->brand_logo)}}" alt="{{$brand->brand_name}}" style="width: 163px; height: 85px; object-fit: contain; display: block; margin: 0 auto;"/>
                                     </a>
                                     

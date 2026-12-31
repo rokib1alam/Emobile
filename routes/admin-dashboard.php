@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\AdsManagerController;
 use App\Http\Controllers\Admin\CampaingController;
 use App\Http\Controllers\Admin\CategorieController;
-use App\Http\Controllers\Admin\ChildcategorieController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\PickupController;
 use App\Http\Controllers\Admin\ProductController;
@@ -70,7 +69,6 @@ Route::prefix('admin')->middleware(['auth:admin', 'role:super-admin|admin'])->gr
 
     Route::resource('category', CategorieController::class)->except(['show', 'create']);
     Route::resource('subcategory', SubcategorieController::class)->except(['show', 'create']);
-    Route::resource('childcategory', ChildcategorieController::class)->except(['show', 'create']);
     Route::resource('campaing', CampaingController::class)->except(['show', 'create']);
     Route::resource('brand', BrandController::class)->except(['show', 'create']);
     Route::resource('ads', AdsManagerController::class)->except(['show', 'create']);
@@ -87,8 +85,6 @@ Route::prefix('admin')->middleware(['auth:admin', 'role:super-admin|admin'])->gr
     Route::get('product/not-deal/{id}', [ProductController::class, 'notdeal']);
     Route::get('product/active-status/{id}', [ProductController::class, 'activestatus']);
     Route::get('product/not-status/{id}', [ProductController::class, 'notstatus']);
-    //Get Child Category
-    Route::get('/get-child-category/{id}', [CategorieController::class, 'GetChildCategory']);
 
     // Front Page Management
     Route::resource('slider', SliderController::class);

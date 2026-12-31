@@ -109,7 +109,7 @@
                 <a href="#">{{ $product->product_name }}</a>
               </h4>
               <h6 class="product_title">
-                <a href="#">Brand: {{ optional($product->brand)->brand_name }}</a>
+                @if($product->brand)<a href="{{ route('brand.products', $product->brand->brand_slug ?: $product->brand->id) }}">Brand: {{ $product->brand->brand_name }}</a>@endif
               </h6>
               <h6 class="product_title">
                 <a href="#">Stock: {{ $product->stock_quantity }}</a>
@@ -155,7 +155,7 @@
                       <span class="color_option {{ $loop->first ? 'active' : '' }}" 
                             data-color-id="{{ $productColor->id }}" 
                             data-color="{{ $productColor->color }}" 
-                            data-thumbnail="{{ $productColor->thumbnail }}" 
+                            data-thumbnail="{{ $productColor->thumbnail }}" data-image="{{ $productColor->thumbnail ? asset($productColor->thumbnail) : '' }}" 
                             data-images='@json($productColor->images)' 
                             title="{{ $productColor->color }}" 
                             style="background-color: {{ $productColor->color }}; cursor: pointer;">
@@ -192,14 +192,14 @@
                       <i class="icon-bag"></i> {{ __('site.product.stock_out') }}
                     </button>
                   @else
-                    <button type="button" class="btn btn-fill-out add-to-cart em-icon-btn" title="কার্টে যোগ করুন" aria-label="কার্টে যোগ করুন" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
-                      <i class="icon-basket-loaded"></i>
+                    <button type="button" class="btn btn-fill-out add-to-cart em-big-btn em-add-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty').value || 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">
+                      ADD TO CART
                     </button>
                     <a href="javascript:void(0)" onclick="addToCompare({{ $product->id }})" class="btn btn-fill-out em-icon-btn" title="তুলনা করুন" aria-label="তুলনা করুন">
                       <i class="icon-shuffle"></i>
                     </a>
-                    <button class="btn btn-fill-out buy-now-btn em-icon-btn" type="submit" id="buy_now_btn" title="এখনই কিনুন" aria-label="এখনই কিনুন">
-                      <i class="icon-bag"></i>
+                    <button class="btn btn-fill-out buy-now-btn em-big-btn em-order-now" type="submit" id="buy_now_btn">
+                      ORDER NOW
                     </button>
                   @endif
                 </div>
@@ -210,17 +210,7 @@
 
             <!-- PRODUCT META -->
             <ul class="product-meta">
-              <li>{{ __('site.product.product_code') }}: <a href="#">{{ $product->product_code }}</a></li>
               <li>{{ __('site.product.category') }}: <a href="#">{{ optional($product->category)->category_name }}</a></li>
-              <li>{{ __('site.product.tags') }}: 
-                @if(!empty($tags) && is_array($tags)) 
-                  @foreach ($tags as $tag) 
-                    <a href="#" rel="tag">{{ $tag }}</a>@if (!$loop->last), @endif 
-                  @endforeach 
-                @else 
-                  <span>{{ __('site.product.no_tags') }}</span> 
-                @endif 
-              </li>
             </ul>
 
             <!-- SHARE -->
@@ -262,6 +252,24 @@
                 .em-action-btns{display:flex !important;flex-wrap:wrap;gap:8px;align-items:center}
                 .em-action-btns .btn.em-icon-btn{width:40px;height:40px;min-width:0;margin:0 !important;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:8px}
                 .em-action-btns .btn.em-icon-btn i{font-size:17px;margin:0 !important}
+                /* Product page বড় লেখা (reference মানের) */
+                .pr_detail .product_title{font-size:28px;line-height:1.35;font-weight:700}
+                .pr_detail h6.product_title{font-size:17px;font-weight:600}
+                .pr_detail .product_price .price{font-size:32px;font-weight:800}
+                .pr_detail .product_price del{font-size:20px}
+                .pr_detail .pr_desc p,.pr_detail .product_sort_info li,.pr_detail .product-meta li,.pr_detail .product_share{font-size:16px}
+                .em-big-btn{font-size:17px;font-weight:700;padding:14px 28px;border-radius:8px;letter-spacing:.5px}
+                .em-add-cart{background:#111 !important;border-color:#111 !important;color:#fff !important}
+                .em-order-now{background:#e51b23 !important;border-color:#e51b23 !important;color:#fff !important}
+                /* Mobile sticky ADD TO CART / ORDER NOW bar (bottom nav-এর উপরে) */
+                .em-sticky-bar{display:none}
+                @media (max-width:767px){
+                  .em-sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:58px;z-index:999;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+                  .em-sticky-bar button{flex:1;border:0;padding:16px 0;font-size:17px;font-weight:800;letter-spacing:.5px;color:#fff}
+                  .em-sticky-bar .em-sticky-cart{background:#111}
+                  .em-sticky-bar .em-sticky-order{background:#e51b23}
+                  body{padding-bottom:130px}
+                }
               </style>
               <div class="tab-pane fade show active" id="Description" role="tabpanel" aria-labelledby="Description-tab">
                 <p>{!! $product->description !!}</p>
@@ -271,10 +279,6 @@
                   <tr>
                     <td>Stock:</td>
                     <td>{{ $product->stock_quantity }}</td>
-                  </tr>
-                  <tr>
-                    <td>Unit:</td>
-                    <td>{{ $product->unit }}</td>
                   </tr>
                   <tr>
                     <td>Color:</td>
@@ -300,6 +304,13 @@
 </div>
 <!-- END SECTION SHOP -->
 
+@if($product->stock_quantity >= 1)
+<div class="em-sticky-bar">
+  <button type="button" class="em-sticky-cart add-to-cart" data-id="{{ $product->id }}" data-price="{{ $product->discount_price ?? $product->selling_price }}" data-qty="1" onclick="this.setAttribute('data-qty', document.getElementById('product-qty') ? document.getElementById('product-qty').value || 1 : 1); this.setAttribute('data-color', document.getElementById('product-color') ? document.getElementById('product-color').value : '');">ADD TO CART</button>
+  <button type="button" class="em-sticky-order" onclick="document.getElementById('buy_now_form').requestSubmit();">ORDER NOW</button>
+</div>
+@endif
+
 <!-- START SECTION SUBSCRIBE NEWSLETTER --> 
 @include('frontend.layouts.subscribe')
 <!-- END SECTION SUBSCRIBE NEWSLETTER -->
@@ -321,6 +332,7 @@
           let colorId = $(this).data('color-id');
           let colorName = $(this).data('color');
           let thumbnail = $(this).data('thumbnail');
+          let colorImage = $(this).data('image');
           let images = $(this).attr('data-images');
 
           $('.color_option').removeClass('active');
@@ -329,7 +341,9 @@
           $('#product-color-id').val(colorId);
           $('#product-color').val(colorName);
 
-          if (thumbnail) {
+          if (colorImage) {
+              $('#product_img').attr('src', colorImage).attr('data-zoom-image', colorImage);
+          } else if (thumbnail) {
               $('#product_img').attr('src', '{{ asset("") }}' + thumbnail).attr('data-zoom-image', '{{ asset("") }}' + thumbnail);
           }
 

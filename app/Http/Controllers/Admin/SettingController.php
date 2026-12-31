@@ -29,6 +29,12 @@ class SettingController extends BaseController
     {
         // Use dd() to dump and die to see the request data
         // dd($request->all());
+        // Map embed setting শুধু Super Admin-এর অধীনে
+        $admin = auth('admin')->user();
+        if (!$admin || !$admin->hasAnyRole(['super-admin', 'superadmin'])) {
+            $request->request->remove('map_embed');
+        }
+
         Setting::updateSetting($request, $website);
 
         $this->toastr->addSuccess('Setting updated successfully!');

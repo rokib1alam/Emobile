@@ -80,7 +80,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Categories ডেটা শেয়ার (with relations)
-        $categories = Category::with('subcategories.childCategories')->withCount('products')->get();
+        $categories = Category::with('subcategories')->withCount('products')->get();
         view()->share('categories', $categories);
 
         // Super-admin অটো সব permission পাবে — নতুন permission বানালেই super-admin role-এ যোগ হয়ে যাবে,

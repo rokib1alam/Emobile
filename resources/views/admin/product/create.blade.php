@@ -46,14 +46,6 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Product Code <sup class="text-size-20 top-1">*</sup></label>
-                                        <div class="input-group">
-                                            <input id="product_code" type="text" name="product_code" class="form-control" value="{{old('product_code')}}" required placeholder="Product Code">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
                                         <label class="form-label">Category/Subcategory <sup class="text-size-20 top-1">*</sup></label>
                                         <div class="input-group">
                                             <select class="form-control" name="subcategory_id" id="subcategory_id" required>
@@ -67,17 +59,6 @@
                                                   @endforeach
                                                 @endforeach
                                               </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Child Category <sup class="text-size-20 top-1">*</sup></label>
-                                        <div class="input-group">
-                                            <select name="childcategory_id" id="childcategory_id" class="form-control">
-                                                <!-- Options will be dynamically loaded -->
-                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -106,29 +87,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Unit <sup class="text-size-20 top-1">*</sup></label>
-                                        <div class="input-group">
-                                            <input type="text" class="form-control" name="unit" value="{{old('unit')}}" required>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Tags</label>
-                                        <input type="text" name="tags" class="form-control" value="{{old('tags')}}" data-role="tagsinput">
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="mb-3">
-                                        <label class="form-label">Purchase Price</label>
-                                        <div class="input-group">
-                                            <input id="purchase_price" type="text" name="purchase_price" value="{{old('purchase_price')}}" class="form-control" placeholder="Purchase Price">
-                                        </div>
-                                    </div>
-                                </div>
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label">Selling Price <sup class="text-size-20 top-1">*</sup></label>
@@ -147,29 +105,42 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Warehouse <sup class="text-size-20 top-1">*</sup></label>
-                                        <div class="input-group">
-                                            <select name="warehouse" class="form-control">
-                                                @foreach ($warehouses as $warehouse)
-                                                <option value="{{$warehouse->id}}">{{$warehouse->warehouse_name}}</option>
-                                            @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
                                         <label class="form-label">Stock</label>
                                         <div class="input-group">
                                             <input id="stock_quantity" type="text" name="stock_quantity" {{old('stock_quantity')}} class="form-control" >
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Color</label>
-                                            <input id="color" type="text" name="color" value="{{old('color')}}" class="form-control" data-role="tagsinput">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <label class="form-label">Color ও ছবি <sup class="text-size-20 top-1">*</sup></label>
+                                            <button type="button" id="addColor" class="btn btn-primary btn-sm">+ Add Color</button>
+                                        </div>
+                                        <small class="text-muted d-block mb-2">প্রতিটা color-এর জন্য আলাদা thumbnail ও gallery ছবি দিন। Frontend-এ ওই color select করলে সেই ছবিই দেখাবে।</small>
+                                        <div id="colorContainer">
+                                            <div class="color-box border rounded p-3 mb-3" data-index="0">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <label class="form-label">Color</label>
+                                                        <button type="button" class="btn btn-danger btn-sm remove-color"><i class="fa fa-trash"></i></button>
+                                                    </div>
+                                                    <input type="text" name="colors[0][color]" class="form-control" placeholder="Color name / code (e.g. Black or #000000)" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">এই color-এর Thumbnail ছবি</label>
+                                                    <input type="file" name="colors[0][thumbnail]" accept="image/*" class="form-control color-thumbnail">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">এই color-এর Gallery ছবি</label>
+                                                    <div class="color-images">
+                                                        <div class="input-group mb-2">
+                                                            <input type="file" name="colors[0][images][]" accept="image/*" class="form-control">
+                                                            <button type="button" class="btn btn-secondary add-image">Add</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -195,19 +166,6 @@
                 <div class="col-sm-4">
                     <div class="card">
                         <div class="card-body">
-                            <div class="form-group">
-                                <label for=" thumbnail" class="col-form-label pt-0">Main Thumbnail  <sup class="text-size-20 text-denger">*</sup></label>
-                                <input type="file" class="dropify" data-height="200" name="thumbnail" />
-                            </div>
-                            <div class="form-group">
-                                <table class="table table-bordered" id="dynamicTable">
-                                    <small class="card-title">More Images (Click Add For More Image)</small>
-                                    <tr>
-                                      <td><input type="file" accept="image/*" name="images[]" class="form-control name_list"></td>
-                                      <td><button type="button" name="add" id="add" class="btn btn-primary">Add</button></td>
-                                    </tr>
-                                </table>
-                            </div>
                             <div class="card p-4">
                                 <h6>Featured Product</h6>
                                 <input type="checkbox" name="featured" id="featured" value="1" data-toggle="switchbutton" checked data-onstyle="primary">
@@ -243,48 +201,62 @@
     </div>
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-{{-- <script>
-    $(document).ready(function() {
-        $("#subcategory_id").change(function(){
-            var id = $(this).val();
-            // alert(id);
-            $.ajax({
-                url: "{{url("/get-child-category/")}}/" + id,
-                type: 'GET',
-                success: function(data) {
-                    $('select[name="childcategory_id"]').empty();
-                    $.each(data, function(key, data){
-                        $('select[name="childcategory_id"]').append('<option value="'+ data.id +'">'+ data.childcategory_name +'</option>');
-                    });
-                }
-            });
-        });
-    });
-</script> --}}
+
+
+
 
 <script>
     $(document).ready(function() {
-        $("#subcategory_id").change(function(){
-            var id = $(this).val();
-            if(id) {
-                $.ajax({
-                    url: "{{ url('admin/get-child-category') }}/" + id,
-                    type: 'GET',
-                    dataType: 'json',
-                    success: function(data) {
-                        $('#childcategory_id').empty();
-                        $('#childcategory_id').append('<option selected disabled>== Select Child Category ==</option>');
-                        $.each(data, function(key, value){
-                            $('#childcategory_id').append('<option value="'+ value.id +'">'+ value.childcategory_name +'</option>');
-                        });
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('AJAX Error:', status, error);
-                    }
-                });
+        var colorIndex = $('#colorContainer .color-box').length;
+
+        $('#addColor').click(function() {
+            var index = colorIndex++;
+            var html = `
+            <div class="color-box border rounded p-3 mb-3" data-index="${index}">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <label class="form-label">Color</label>
+                        <button type="button" class="btn btn-danger btn-sm remove-color"><i class="fa fa-trash"></i></button>
+                    </div>
+                    <input type="text" name="colors[${index}][color]" class="form-control" placeholder="Color name / code (e.g. Black or #000000)" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">এই color-এর Thumbnail ছবি</label>
+                    <input type="file" name="colors[${index}][thumbnail]" accept="image/*" class="form-control color-thumbnail">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">এই color-এর Gallery ছবি</label>
+                    <div class="color-images">
+                        <div class="input-group mb-2">
+                            <input type="file" name="colors[${index}][images][]" accept="image/*" class="form-control">
+                            <button type="button" class="btn btn-secondary add-image">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            $('#colorContainer').append(html);
+        });
+
+        $(document).on('click', '.remove-color', function() {
+            if ($('#colorContainer .color-box').length > 1) {
+                $(this).closest('.color-box').remove();
             } else {
-                $('#childcategory_id').empty();
+                alert('কমপক্ষে একটা color থাকতে হবে।');
             }
+        });
+
+        $(document).on('click', '.add-image', function() {
+            var box = $(this).closest('.color-box');
+            var index = box.data('index');
+            box.find('.color-images').append(`
+                <div class="input-group mb-2">
+                    <input type="file" name="colors[${index}][images][]" accept="image/*" class="form-control">
+                    <button type="button" class="btn btn-danger remove-image">Remove</button>
+                </div>`);
+        });
+
+        $(document).on('click', '.remove-image', function() {
+            $(this).closest('.input-group').remove();
         });
     });
 </script>

@@ -34,23 +34,13 @@
                                                             </a>
                                                         </li>
 
-                                                        @if($sub->childCategories->isNotEmpty())
-                                                            @foreach($sub->childCategories as $child)
-                                                                <li>
-                                                                    <a class="dropdown-item nav-link nav_item"
-                                                                    href="{{ route('slug.handler', $child->childcategory_slug) }}">
-                                                                        {{ $child->childcategory_name }}
-                                                                    </a>
-                                                                </li>
-                                                            @endforeach
-                                                        @else
-                                                            <li>
+                                                        <li>
                                                                 <a class="dropdown-item nav-link nav_item"
                                                                     href="{{ route('slug.handler', $sub->subcategory_slug) }}">
                                                                     {{ __('site.nav.view_all') }} {{ $sub->subcategory_name }}
                                                                 </a>
                                                             </li>
-                                                        @endif
+                                                        
                                                     </ul>
                                                 </li>
                                             @endforeach

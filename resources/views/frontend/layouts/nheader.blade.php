@@ -187,6 +187,13 @@
                             </a>
                         @endif
                     </li>
+                    <li>
+                        <a href="{{ route('cart.view') }}" class="nav-link" title="Cart">
+                            <i class="linearicons-bag2"></i>
+                            <span>Cart</span>
+                            <span class="cart_count" id="cart-count">{{ Cart::count() }}</span>
+                        </a>
+                    </li>
                     @include('frontend.layouts.language-selector')
                 </ul>
 
@@ -234,7 +241,7 @@
                                         <span>{{ $category->category_name ?? $category->name }}</span>
                                     </a>
 
-                                    {{-- SUBCATEGORY + CHILD CATEGORY --}}
+                                    {{-- SUBCATEGORY --}}
                                     @if($category->subcategories->isNotEmpty())
                                         <div class="dropdown-menu">
                                             <ul class="mega-menu d-lg-flex">
@@ -256,24 +263,12 @@
                                                                         </a>
                                                                     </li>
 
-                                                                    {{-- CHILD CATEGORY --}}
-                                                                    @if($subcategory->childCategories->isNotEmpty())
-                                                                        @foreach($subcategory->childCategories as $childcategory)
-                                                                            <li>
+                                                                    <li>
                                                                                 <a class="dropdown-item nav-link nav_item"
-                                                                                href="{{ route('slug.handler', $childcategory->childcategory_slug ?? $childcategory->slug) }}">
-                                                                                    {{ $childcategory->childcategory_name ?? $childcategory->name }}
+                                                                                href="{{ route('slug.handler', $subcategory->subcategory_slug ?? $subcategory->slug) }}">
+                                                                                    {{ __('site.nav.view_all') }} {{ $subcategory->subcategory_name ?? $subcategory->name }}
                                                                                 </a>
                                                                             </li>
-                                                                        @endforeach
-                                                                    @else
-                                                                        <li>
-                                                                            <a class="dropdown-item nav-link nav_item"
-                                                                            href="{{ route('slug.handler', $subcategory->subcategory_slug ?? $subcategory->slug) }}">
-                                                                                {{ __('site.nav.view_all') }} {{ $subcategory->subcategory_name ?? $subcategory->name }}
-                                                                            </a>
-                                                                        </li>
-                                                                    @endif
                                                                 </ul>
                                                             </li>
                                                         @endforeach
@@ -403,7 +398,7 @@
                                                     </a>
 
 
-                                                    {{-- SUBCATEGORY + CHILD CATEGORY --}}
+                                                    {{-- SUBCATEGORY --}}
                                                     @if($category->subcategories->isNotEmpty())
 
                                                         <div class="dropdown-menu">
@@ -411,7 +406,7 @@
                                                             <ul class="mega-menu d-lg-flex">
 
                                                                 {{-- ========================= --}}
-                                                                {{-- SUBCATEGORY + CHILD CATEGORY --}}
+                                                                {{-- SUBCATEGORY --}}
                                                                 {{-- ========================= --}}
 
                                                                 <li class="mega-menu-col col-lg-7">
@@ -440,39 +435,12 @@
                                                                                     </li>
 
 
-                                                                                    {{-- CHILD CATEGORY --}}
-                                                                                    @if($subcategory->childCategories->isNotEmpty())
-
-                                                                                        @foreach($subcategory->childCategories as $childcategory)
-
-                                                                                            <li>
-
-                                                                                                <a class="dropdown-item nav-link nav_item"
-                                                                                                href="{{ route('slug.handler', $childcategory->childcategory_slug) }}">
-
-                                                                                                    {{ $childcategory->childcategory_name }}
-
-                                                                                                </a>
-
-                                                                                            </li>
-
-                                                                                        @endforeach
-
-                                                                                    @else
-
-                                                                                        {{-- NO CHILD CATEGORY --}}
-                                                                                        <li>
-
+                                                                                    <li>
                                                                                             <a class="dropdown-item nav-link nav_item"
                                                                                             href="{{ route('slug.handler', $subcategory->subcategory_slug) }}">
-
                                                                                                 {{ __('site.nav.view_all') }} {{ $subcategory->subcategory_name }}
-
                                                                                             </a>
-
                                                                                         </li>
-
-                                                                                    @endif
 
                                                                                 </ul>
 

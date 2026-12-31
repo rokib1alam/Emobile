@@ -9,7 +9,6 @@ use App\Models\Pickup;
 use App\Models\Product;
 use App\Models\ProductColor;
 use App\Models\Subcategory;
-use App\Models\Warehouse;
 use Flasher\Toastr\Prime\ToastrInterface;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
@@ -70,12 +69,6 @@ class ProductController extends BaseController
                 );
             }
 
-            if ($request->warehouse) {
-                $query->where(
-                    'warehouse',
-                    $request->warehouse
-                );
-            }
 
             $products = $query->get();
 
@@ -351,15 +344,12 @@ class ProductController extends BaseController
         $brands =
             Brand::all();
 
-        $warehouses =
-            Warehouse::all();
 
         return view(
             'admin.product.index',
             compact(
                 'categories',
                 'brands',
-                'warehouses'
             )
         );
     }
@@ -378,8 +368,6 @@ class ProductController extends BaseController
         $pickuppoints =
             Pickup::all();
 
-        $warehouses =
-            Warehouse::all();
 
         return view(
             'admin.product.create',
@@ -388,7 +376,6 @@ class ProductController extends BaseController
                 'brands',
                 'pickuppoints',
                 'subcategories',
-                'warehouses'
             )
         );
     }
@@ -399,8 +386,6 @@ class ProductController extends BaseController
             'product_name' =>
                 'required',
 
-            'product_code' =>
-                'required|string|max:255',
 
             'subcategory_id' =>
                 'required',
@@ -408,8 +393,6 @@ class ProductController extends BaseController
             'brand_id' =>
                 'required',
 
-            'unit' =>
-                'required',
 
             'selling_price' =>
                 'required',
@@ -549,8 +532,6 @@ class ProductController extends BaseController
         $pickuppoints =
             Pickup::all();
 
-        $warehouses =
-            Warehouse::all();
 
         /*
         |--------------------------------------------------------------------------
@@ -568,7 +549,6 @@ class ProductController extends BaseController
                 'brands',
                 'pickuppoints',
                 'subcategories',
-                'warehouses'
             )
         );
     }
@@ -582,8 +562,6 @@ class ProductController extends BaseController
             'product_name' =>
                 'required',
 
-            'product_code' =>
-                'required|string|max:255',
 
             'subcategory_id' =>
                 'required',
@@ -591,8 +569,6 @@ class ProductController extends BaseController
             'brand_id' =>
                 'required',
 
-            'unit' =>
-                'required',
 
             'selling_price' =>
                 'required',
