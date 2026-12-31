@@ -199,6 +199,28 @@ class FrontendController extends Controller
         return view('frontend.pages.brand_products', compact('brand', 'products'));
     }
 
+    // Shop page-এ tick করা brand গুলোর id (brands[] query থেকে)
+    private function selectedBrandIds(): array
+    {
+        $ids = request('brands', []);
+        if (!is_array($ids)) {
+            $ids = [$ids];
+        }
+
+        return array_values(array_unique(array_filter(array_map('intval', $ids), fn ($id) => $id > 0)));
+    }
+
+    // এক বা একাধিক brand tick থাকলে শুধু ওই brand-গুলোর product
+    private function applyBrandFilter($query)
+    {
+        $brandIds = $this->selectedBrandIds();
+        if (!empty($brandIds)) {
+            $query->whereIn('brand_id', $brandIds);
+        }
+
+        return $query;
+    }
+
     public function slugHandler($slug)
     {
         // Common values
@@ -247,6 +269,9 @@ class FrontendController extends Controller
 
 
         if (isset($query)) {
+            // Brand filter (category/subcategory-র সঙ্গে মিলিয়ে)
+            $this->applyBrandFilter($query);
+
             // Apply price filtering
             if ($minPrice !== null && $maxPrice !== null) {
                 $query->whereBetween('selling_price', [$minPrice, $maxPrice]);
@@ -479,6 +504,8 @@ class FrontendController extends Controller
             ->where('trendy_product', 1)
             ->with('colors');
 
+        $this->applyBrandFilter($query);
+
         if ($minPrice !== null && $maxPrice !== null) {
             $query->where(function($q) use ($minPrice, $maxPrice) {
 
@@ -542,9 +569,11 @@ class FrontendController extends Controller
             ->unique()
             ->values();
 
-        $products = Product::where('status', 1)
+        $query = Product::where('status', 1)
             ->where('featured', 1)
-            ->with('colors')
+            ->with('colors');
+        $this->applyBrandFilter($query);
+        $products = $query
             ->orderBy('id', 'DESC')
             ->paginate(12)
             ->appends(request()->query());
@@ -584,8 +613,10 @@ class FrontendController extends Controller
             ->unique()
             ->values();
 
-        $products = Product::where('status', 1)
-            ->with('colors')
+        $query = Product::where('status', 1)
+            ->with('colors');
+        $this->applyBrandFilter($query);
+        $products = $query
             ->orderBy('product_views', 'DESC')
             ->paginate(12)
             ->appends(request()->query());
@@ -624,8 +655,10 @@ class FrontendController extends Controller
             ->unique()
             ->values();
 
-        $products = Product::where('status', 1)
-            ->with('colors')
+        $query = Product::where('status', 1)
+            ->with('colors');
+        $this->applyBrandFilter($query);
+        $products = $query
             ->orderBy('product_views', 'DESC')
             ->paginate(12)
             ->appends(request()->query());

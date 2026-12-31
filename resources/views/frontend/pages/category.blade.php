@@ -39,6 +39,15 @@
             	<div class="row align-items-center mb-4 pb-1">
                     <div class="col-12">
                         <form method="GET">
+                            @foreach ((array) request('brands', []) as $selectedBrand)
+                                <input type="hidden" name="brands[]" value="{{ $selectedBrand }}">
+                            @endforeach
+                            @if (request('min_price') !== null)
+                                <input type="hidden" name="min_price" value="{{ request('min_price') }}">
+                            @endif
+                            @if (request('max_price') !== null)
+                                <input type="hidden" name="max_price" value="{{ request('max_price') }}">
+                            @endif
                             <div class="product_header">
                                 <div class="product_header_left">
                                     <div class="custom_select">
@@ -188,18 +197,32 @@
                     <!-- Brand Filter -->
                     <div class="widget">
                         <h5 class="widget_title">Brand</h5>
-                        <ul class="list_brand">
-                            @foreach($brands as $brand)
-                            <li>
-                                <div class="custome-checkbox">
-                                    <input class="form-check-input" type="checkbox" id="brand_{{ $brand->id }}" name="brands[]" value="{{ $brand->id }}">
-                                    <label class="form-check-label" for="brand_{{ $brand->id}}">
-                                        <span>{{ $brand->brand_name}}</span>
-                                    </label>
-                                </div>
-                            </li>
-                            @endforeach
-                        </ul>
+                        <form method="GET">
+                            @if (request('sort'))
+                                <input type="hidden" name="sort" value="{{ request('sort') }}">
+                            @endif
+                            @if (request('perPage'))
+                                <input type="hidden" name="perPage" value="{{ request('perPage') }}">
+                            @endif
+                            @if (request('min_price') !== null)
+                                <input type="hidden" name="min_price" value="{{ request('min_price') }}">
+                            @endif
+                            @if (request('max_price') !== null)
+                                <input type="hidden" name="max_price" value="{{ request('max_price') }}">
+                            @endif
+                            <ul class="list_brand">
+                                @foreach($brands as $brand)
+                                <li>
+                                    <div class="custome-checkbox">
+                                        <input class="form-check-input" type="checkbox" id="brand_{{ $brand->id }}" name="brands[]" value="{{ $brand->id }}" onchange="this.form.submit()" {{ in_array($brand->id, array_map('intval', (array) request('brands', []))) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="brand_{{ $brand->id}}">
+                                            <span>{{ $brand->brand_name}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                @endforeach
+                            </ul>
+                        </form>
                     </div>
 
                 </div>
