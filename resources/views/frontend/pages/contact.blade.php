@@ -74,7 +74,7 @@
 <div class="section pt-0">
 	<div class="container">
     	<div class="row">
-        	<div class="col-lg-6">
+        	<div class="col-lg-8 mx-auto">
             	<div class="heading_s1">
                 	<h2>Get In touch</h2>
                 </div>
@@ -106,9 +106,6 @@
                         </div>
                     </form>		
                 </div>
-            </div>
-            <div class="col-lg-6 pt-2 pt-lg-0 mt-4 mt-lg-0">
-            	<div id="map" class="contact_map2" data-zoom="12" data-latitude="40.680" data-longitude="-73.945" data-icon="assets/images/marker.png"></div>
             </div>
         </div>
     </div>
